@@ -279,7 +279,7 @@
 
 /* ------------------------------------------------------------ 结论卡 / 邀请码 / 对比表 / 专辑 */
 .pa-vd{
-  margin:18px 0 4px; padding:2px 16px;
+  margin:18px 0 12px; padding:2px 16px;
   border:1px solid var(--pa-line-2); border-left:4px solid var(--pa-accent);
   background:var(--pa-card-2); border-radius:var(--pa-r);
 }
@@ -325,7 +325,10 @@
   overflow-x:auto; margin-top:12px; border:1px solid var(--pa-line-2);
   border-radius:var(--pa-r); background:var(--pa-card);
 }
-.pa-cmp{ width:100%; border-collapse:collapse; font-size:13px; min-width:760px; }
+.pa-cmp{ width:100%; border-collapse:collapse; font-size:13px; min-width:980px; table-layout:fixed; }
+.pa-cmp col.c-1{ width:30%; } .pa-cmp col.c-2{ width:16%; } .pa-cmp col.c-3{ width:18%; }
+.pa-cmp col.c-4{ width:20%; } .pa-cmp col.c-5{ width:11%; } .pa-cmp col.c-6{ width:5%; }
+.pa-cmp td:nth-child(5){ white-space:nowrap; }
 .pa-cmp caption{ caption-side:top; }
 .pa-cmp th,.pa-cmp td{ padding:9px 11px; text-align:left; vertical-align:top; border-bottom:1px solid var(--pa-line); }
 .pa-cmp thead th{

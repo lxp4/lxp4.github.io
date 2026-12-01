@@ -4531,6 +4531,8 @@ def render_compare_page(deals: list[dict], en_map: dict, today, lang: str) -> st
             table = (
                 f'<div class="pa-cmp__scroll"><table class="pa-cmp">'
                 f'<caption class="pa-sr">{e(ui("cmp_caption", c=label, n=len(rows), d=today.isoformat()))}</caption>'
+                '<colgroup><col class="c-1"><col class="c-2"><col class="c-3">'
+                '<col class="c-4"><col class="c-5"><col class="c-6"></colgroup>'
                 '<thead><tr>'
                 f'<th scope="col">{ui("cmp_col_item")}</th>'
                 f'<th scope="col">{ui("cmp_col_value")}</th>'
