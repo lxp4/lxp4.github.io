@@ -793,8 +793,27 @@ KYC.update(
         "autoclaw-weekly-100m-tokens-nov23": "cn_ok",
     }
 )
+# 2026-12-01：GitHub 同类项目调研新增的 7 条，逐条按正文条件标定
+KYC.update(
+    {
+        "binance-pay-apac-holiday-cashback": "foreign_only",
+        "aws-activate-credits-200000": "cn_ok_extra",
+        "microsoft-startups-150k-credits": "cn_ok_extra",
+        "raenest-global-bounty-13000": "none",
+        "multihopper-build-route-challenge": "none",
+        "figma-education-free-pro": "none",
+        "canva-education-free": "none",
+    }
+)
 KYC_NOTES.update(
     {
+        "raenest-global-bounty-13000": "报名只要 Raenest 账号；领 USDC 奖金时按平台要求做身份核验",
+        "multihopper-build-route-challenge": "报名与上线产品免费；领奖与分成结算时需身份与钱包核验",
+        "binance-pay-apac-holiday-cashback": "需完成 Binance KYC 的亚太区账号；中国大陆不在可服务范围",
+        "aws-activate-credits-200000": "需公司实体与融资信息；AWS 账户须升级付费计划（要绑卡）",
+        "microsoft-startups-150k-credits": "需公司实体与 Azure 订阅；申请页会核对公司与产品信息",
+        "figma-education-free-pro": "需学校邮箱或学籍/在职证明，非实名证件",
+        "canva-education-free": "需教育邮箱或在职证明，非实名证件",
         "ecos-trial-mining-s21xp-30d": "注册仅需邮箱；提现需KYC，大陆访问可能受限",
         "purevpn-130-cashback-topcashback-au": "需TopCashback AU账户与澳洲提现方式",
         "gate-us-35-usdt-new-user": "需美国支持州地址与 KYC，纽约等地不可参加",

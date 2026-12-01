@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T03:45:00+08:00",
+  "generated_at": "2026-12-01T13:20:00+08:00",
   "_meta": {
     "title": "优惠星图采集源表（P0/P1/P2 分层调度）",
-    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。第十九轮（2026-11-30，Zov 拍板 #24059：拆 huluohu/global-deal-hunter-feed 与 mumingfang 后的信源入库）：①Zov 指定接入一定会自由 Alpha 线报局 yidinghuiziyou.com/alpha（P0 3h，list，站点在 Cloudflare 托管挑战后、裸 curl（含浏览器 UA）全 403，必须浏览器会话；列表页 /alpha/ 20 条/页、服务端直出，可带 ?type=直接套利|基建红利&date=7d 筛选，但列表页无外链、须进详情页 /alpha/<id>/ 取「查看原文」；/sitemap.xml 直连 200 只适合一次性回捞历史）；②由该 feed 仓库 362 条 sourceUrl 去重后实测新增 6 个直连 RSS 源：taofai.com（P1，免费 GPU/VPS/API/eSIM 实测库，314 条已核实、feed 30 条/3 天）、doctorofcredit.com（P1，美国银行开户礼，15 条/次、日均 5-8）、freetierfinder.com（P1，432 个已核实免费档 + 102 促销，feed 534 条）、freetokens.custats.info（P2，293 条免费 AI 额度）、hustlermoneyblog.com（P2，FeedBurner feed 只留 10 条，需常驻页兜底）、airdropnxt.com（P2，加密空投线索、连接间歇不稳）；③另收 1 个中文 AI 优惠聚合站（源见其快照，非本库已有源）：buguoshixc.github.io/ai-deals-aggregator（P2 168h，list，sitemap 带 lastmod 438 条，53 优惠 + 51 SaaS 折扣，主打国产模型免费额度与 OpenRouter 免费模型）；④明确排除 smzdm / 逛丢（国内消费导购，非六大类）/ 9zdc（死链）/ 各类 SEO 内容农场与新闻站（k.sina.com.cn、techiexpert、sawahits、droidharvest、unleash.com.ng、topasiafx、usa.ntlivenews、panews、odaily、coinstats、coinedition、mpost、financefeeds）/ themoneyninja（Bot Verification）/ groupon（403）/ simplycodes（Cloudflare 403）/ keylol（游戏 key）/ pointsyeah、wallstreetzen（工具与股票分析）/ southernsavers、cheapskat、dannydealguru（美国杂货与消费券，六类覆盖低）/ bestreferrallinks（联盟链接表）/ hao.itis.chat（自述 Pi 生成、人工兜底 0，属二手 AI 搬运层）。P0 26→27、P1 36→39、P2 45→49，每轮 35 个源位与 P2 上限 56 均在限内。 第二十轮（2026-11-30，Zov 拍板 #25012「11 个站加入 P0」）：①已有 3 个 P1 升 P0 3h——pepper-pl、preisjaeger（两者用户同轮给出的 /search?q=esim 直达实测均 200，但 robots.txt 都有 `Disallow: /search`，且 preisjaeger 另有 `Disallow: */feed/`，故只作人工/浏览器核验链接，调度入口仍走 /rss/wszystkie、/rss/alle）、taofai（/feed.xml 30 条）；②新接 8 个站：server-map.com（日文服务器/VPS 比价，入口活动一览 /guide/campaign-ichiran/，增量看 /log/ 与 /guide/，sitemap 无 lastmod）、hostlist.kr（韩国托管比价，SSR 分类页直读，robots 禁 /search /compare /api /go，sitemap lastmod 全为构建日不可用）、discountesim.com（入口取 /promo-codes，用户给的 /blog/promo-esim 是静态长文，无 RSS，sitemap_fr.xml 带文章 lastmod）、technovice.net（Wix blog-feed.xml 200/20 条）、esimaddict.com（首页 SSR 直读：95 个已核验折扣码 + 每 GB 最低价；/feed/ 恒 403、/deals/ 不响应、sitemap 超时，robots 禁 /go/）、himiao.cc（HIMIAO Picks，入口 /deals/ 已核验好价 7 条 + /freebies/ 267；/feed.xml 跳去 himiao.ai 的 AI 新闻、/deals/feed.xml 空频道，故走 list）、41vps.com（入口 /data/deals.json，103 条 LET/LEB 优惠结构化记录、每日刷新一次）、dealdoktor.de（德区优惠社区，/feed/ 10 条且约 15 分钟一条，需 /feed/?paged=2,3 回补；/deals/feed/ 返回的是 JPEG 不是 feed）。P0 38、P1 36、P2 49（另 5 个 manual），每轮源位 35→45，P0 38 个全部进每轮、余 6 个 P1 + 1 个 P2。 第二十一轮（2026-11-30，Zov 拍板 #25514）：mydealz 由 P1（24h）升 P0（3h）——德区 Pepper 家族主 feed /rss/alles 直连 200、每轮都能进；P0 38→39、P1 36→35，仍在每轮 45 个源位内（P0 39 个全部进每轮，余 5 个 P1 + 1 个 P2）。 第二十二轮（2026-11-30，Zov 拍板 #25590「Yvn 推荐的 7 个新站全部接入 P0，每轮 45→55」）：接入 esimtao.com（P0 3h，list，入口 /zh/deals/free-trials，SSR 直读、无 RSS、robots 全站 Allow 但禁带 sort/kyc 等查询参数）、esimguide.com（P0 3h，list，入口改 /deals：19 个已实测折扣码 / 18 家，指定页 /free-esims 留作免费额度核对，无 RSS，robots 禁 /go/）、kostenlos.de（P0 3h，list，德区总站，入口取 post-sitemap.xml 的 783 条 lastmod 做增量，站点以抽奖与实物小样为主，只筛六类线上优惠）、smartzone.de（P0 3h，list，入口就是那条 eSIM 报价总览文，无 eSIM 标签 feed、全站 feed 2.3MB 太重）、freebiesupermarket.com（P0 3h，list，英国免费样目录，只取六类线上可领、不收线下博物馆与实物试用，无 RSS、sitemap 带 lastmod）、jidan.si（P0 3h，rss /rss.xml 40 条，AI 免费额度与低价 VPS，当天就能发 6 条）、nitanribao.com（P0 3h，list，uscardforum 每日 AI 摘要，无 RSS，sitemap lastmod 全为生成日）。P0 39→46、P1 35、P2 49，每轮源位 45→55（P0 46 个全跑，余 8 个 P1 + 1 个 P2）。 第二十三轮（2026-11-30，Zov 拍板 #25623「Yvn 下一批 9 个站全部 P0，每轮 55→65」）：①3 个 P2 升 P0 3h——milelion（/feed 200 /10 条，robots 禁 /?s= 与 /search/，故 ?s=esim 只作人工核验）、soyacincau（改走 eSIM 标签 feed /tag/esim/feed/ 200 /10 条，全站 feed 作补充）、lowyat（robots 明确 Disallow /feed/，**入口由 RSS 改为 news-sitemap.xml + 首页**，这是本轮唯一的抓取方式纠正）；②新接 6 站：digimaga.jp（P0，rss /tag/esim/feed/ 20 条，日文 eSIM 活动）、appbank.net（P0，rss /tag/esim/feed/ 40 条，标签页未被 robots 禁）、tecnoblog.net（P0，list /sobre/esim/ 专题页按 URL 增量，站内无标签 feed）、milesopedia.com（P0，rss /feed/ 20 条，加拿大法语里程与卡礼）、ispreview.co.uk（P0，rss /index.php/feed/ 8 条；HTML 在 Cloudflare 后 503/人机验证，正文本轮未读到，只靠 feed）、travel-dealz.com（P0，rss /tag/esim/feed/ 20 条现行 eSIM 码，指定页 /blog/free-esim/ 留作对照）。P0 46→55（新增 6 + 升级 3）、P1 35、P2 49→46，每轮源位 55→65：每日 520 源位 = P0 440 + P1 72 + P2 8。",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。第十九轮（2026-11-30，Zov 拍板 #24059：拆 huluohu/global-deal-hunter-feed 与 mumingfang 后的信源入库）：①Zov 指定接入一定会自由 Alpha 线报局 yidinghuiziyou.com/alpha（P0 3h，list，站点在 Cloudflare 托管挑战后、裸 curl（含浏览器 UA）全 403，必须浏览器会话；列表页 /alpha/ 20 条/页、服务端直出，可带 ?type=直接套利|基建红利&date=7d 筛选，但列表页无外链、须进详情页 /alpha/<id>/ 取「查看原文」；/sitemap.xml 直连 200 只适合一次性回捞历史）；②由该 feed 仓库 362 条 sourceUrl 去重后实测新增 6 个直连 RSS 源：taofai.com（P1，免费 GPU/VPS/API/eSIM 实测库，314 条已核实、feed 30 条/3 天）、doctorofcredit.com（P1，美国银行开户礼，15 条/次、日均 5-8）、freetierfinder.com（P1，432 个已核实免费档 + 102 促销，feed 534 条）、freetokens.custats.info（P2，293 条免费 AI 额度）、hustlermoneyblog.com（P2，FeedBurner feed 只留 10 条，需常驻页兜底）、airdropnxt.com（P2，加密空投线索、连接间歇不稳）；③另收 1 个中文 AI 优惠聚合站（源见其快照，非本库已有源）：buguoshixc.github.io/ai-deals-aggregator（P2 168h，list，sitemap 带 lastmod 438 条，53 优惠 + 51 SaaS 折扣，主打国产模型免费额度与 OpenRouter 免费模型）；④明确排除 smzdm / 逛丢（国内消费导购，非六大类）/ 9zdc（死链）/ 各类 SEO 内容农场与新闻站（k.sina.com.cn、techiexpert、sawahits、droidharvest、unleash.com.ng、topasiafx、usa.ntlivenews、panews、odaily、coinstats、coinedition、mpost、financefeeds）/ themoneyninja（Bot Verification）/ groupon（403）/ simplycodes（Cloudflare 403）/ keylol（游戏 key）/ pointsyeah、wallstreetzen（工具与股票分析）/ southernsavers、cheapskat、dannydealguru（美国杂货与消费券，六类覆盖低）/ bestreferrallinks（联盟链接表）/ hao.itis.chat（自述 Pi 生成、人工兜底 0，属二手 AI 搬运层）。P0 26→27、P1 36→39、P2 45→49，每轮 35 个源位与 P2 上限 56 均在限内。 第二十轮（2026-11-30，Zov 拍板 #25012「11 个站加入 P0」）：①已有 3 个 P1 升 P0 3h——pepper-pl、preisjaeger（两者用户同轮给出的 /search?q=esim 直达实测均 200，但 robots.txt 都有 `Disallow: /search`，且 preisjaeger 另有 `Disallow: */feed/`，故只作人工/浏览器核验链接，调度入口仍走 /rss/wszystkie、/rss/alle）、taofai（/feed.xml 30 条）；②新接 8 个站：server-map.com（日文服务器/VPS 比价，入口活动一览 /guide/campaign-ichiran/，增量看 /log/ 与 /guide/，sitemap 无 lastmod）、hostlist.kr（韩国托管比价，SSR 分类页直读，robots 禁 /search /compare /api /go，sitemap lastmod 全为构建日不可用）、discountesim.com（入口取 /promo-codes，用户给的 /blog/promo-esim 是静态长文，无 RSS，sitemap_fr.xml 带文章 lastmod）、technovice.net（Wix blog-feed.xml 200/20 条）、esimaddict.com（首页 SSR 直读：95 个已核验折扣码 + 每 GB 最低价；/feed/ 恒 403、/deals/ 不响应、sitemap 超时，robots 禁 /go/）、himiao.cc（HIMIAO Picks，入口 /deals/ 已核验好价 7 条 + /freebies/ 267；/feed.xml 跳去 himiao.ai 的 AI 新闻、/deals/feed.xml 空频道，故走 list）、41vps.com（入口 /data/deals.json，103 条 LET/LEB 优惠结构化记录、每日刷新一次）、dealdoktor.de（德区优惠社区，/feed/ 10 条且约 15 分钟一条，需 /feed/?paged=2,3 回补；/deals/feed/ 返回的是 JPEG 不是 feed）。P0 38、P1 36、P2 49（另 5 个 manual），每轮源位 35→45，P0 38 个全部进每轮、余 6 个 P1 + 1 个 P2。 第二十一轮（2026-11-30，Zov 拍板 #25514）：mydealz 由 P1（24h）升 P0（3h）——德区 Pepper 家族主 feed /rss/alles 直连 200、每轮都能进；P0 38→39、P1 36→35，仍在每轮 45 个源位内（P0 39 个全部进每轮，余 5 个 P1 + 1 个 P2）。 第二十二轮（2026-11-30，Zov 拍板 #25590「Yvn 推荐的 7 个新站全部接入 P0，每轮 45→55」）：接入 esimtao.com（P0 3h，list，入口 /zh/deals/free-trials，SSR 直读、无 RSS、robots 全站 Allow 但禁带 sort/kyc 等查询参数）、esimguide.com（P0 3h，list，入口改 /deals：19 个已实测折扣码 / 18 家，指定页 /free-esims 留作免费额度核对，无 RSS，robots 禁 /go/）、kostenlos.de（P0 3h，list，德区总站，入口取 post-sitemap.xml 的 783 条 lastmod 做增量，站点以抽奖与实物小样为主，只筛六类线上优惠）、smartzone.de（P0 3h，list，入口就是那条 eSIM 报价总览文，无 eSIM 标签 feed、全站 feed 2.3MB 太重）、freebiesupermarket.com（P0 3h，list，英国免费样目录，只取六类线上可领、不收线下博物馆与实物试用，无 RSS、sitemap 带 lastmod）、jidan.si（P0 3h，rss /rss.xml 40 条，AI 免费额度与低价 VPS，当天就能发 6 条）、nitanribao.com（P0 3h，list，uscardforum 每日 AI 摘要，无 RSS，sitemap lastmod 全为生成日）。P0 39→46、P1 35、P2 49，每轮源位 45→55（P0 46 个全跑，余 8 个 P1 + 1 个 P2）。 第二十三轮（2026-11-30，Zov 拍板 #25623「Yvn 下一批 9 个站全部 P0，每轮 55→65」）：①3 个 P2 升 P0 3h——milelion（/feed 200 /10 条，robots 禁 /?s= 与 /search/，故 ?s=esim 只作人工核验）、soyacincau（改走 eSIM 标签 feed /tag/esim/feed/ 200 /10 条，全站 feed 作补充）、lowyat（robots 明确 Disallow /feed/，**入口由 RSS 改为 news-sitemap.xml + 首页**，这是本轮唯一的抓取方式纠正）；②新接 6 站：digimaga.jp（P0，rss /tag/esim/feed/ 20 条，日文 eSIM 活动）、appbank.net（P0，rss /tag/esim/feed/ 40 条，标签页未被 robots 禁）、tecnoblog.net（P0，list /sobre/esim/ 专题页按 URL 增量，站内无标签 feed）、milesopedia.com（P0，rss /feed/ 20 条，加拿大法语里程与卡礼）、ispreview.co.uk（P0，rss /index.php/feed/ 8 条；HTML 在 Cloudflare 后 503/人机验证，正文本轮未读到，只靠 feed）、travel-dealz.com（P0，rss /tag/esim/feed/ 20 条现行 eSIM 码，指定页 /blog/free-esim/ 留作对照）。P0 46→55（新增 6 + 升级 3）、P1 35、P2 49→46，每轮源位 55→65：每日 520 源位 = P0 440 + P1 72 + P2 8。 第二十轮（2026-12-01，用户「去 GitHub 研究同类项目做补充」）：按 free-for-dev（144,540★）、awesome-free-llm-apis（14,511★）、awesome-freellm-apis（6,312★）、awesome-hosting、free-for-life、awesome-student-software-deals、SuperteamDAO/earn、agntn/puzzles、vdp-platform-data 等仓库拆解其一手信源，新增 17 个源：P0 三个高时效一手源（Superteam Earn 赏金 JSON API、Binance 官方公告 CMS、LowEndTalk 闪购 RSS），P1 八个（LowEndBox、free-for-dev / awesome-free-llm-apis 的 commits Atom、GitHub Changelog、Head for Points 英国、Point Hacks 澳洲、Prince of Travel 加拿大、OKX 公告 API），P2 六个（Giveaway of the Day、SharewareOnSale、Cloudflare Blog、JetBrains Blog、agntn 赏金库、Australian Frequent Flyer）；同时修错：uscardforum 入口 latest.md→latest.json、nodeloc 入口改自建 API /api/v1/topics、withgoddess 改 apex（www DNS 已删）；暂停 gmail-submissions（Gmail 未连接、投稿走 GitHub Issue）与 naixi（www 证书过期 + apex Cloudflare 挑战、P0 空转）。P0 56 / P1 43 / P2 52，每轮 65 源位仍够排。",
     "cadence": {
       "rounds_per_day": 8,
       "round_times_local": [
@@ -201,30 +201,6 @@
   ],
   "sources": [
     {
-      "id": "gmail-submissions",
-      "name": "访客投稿与纠错队列（Gmail）",
-      "url": "https://mail.google.com/",
-      "tier": "P0",
-      "entry_type": "search",
-      "cadence_h": 3,
-      "categories": [
-        "ai",
-        "bank",
-        "cloud",
-        "crypto",
-        "esim",
-        "software"
-      ],
-      "lang": "zh",
-      "status": "active",
-      "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T07:32:05Z",
-      "last_hit_at": "2026-11-27T12:20:03Z",
-      "tool": "gog-gmail",
-      "query": "in:anywhere (subject:\"[羊毛情报投稿]\" OR subject:\"[投稿]\" OR from:tally.so) newer_than:2d",
-      "zero_streak": 0
-    },
-    {
       "id": "x-deals",
       "name": "X 公开线索（@donniy520 等中英文博主 + 关键词）",
       "url": "https://x.com/search",
@@ -389,8 +365,9 @@
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-11-29T19:15:07Z",
       "last_hit_at": "2026-11-26T16:29:05Z",
-      "entry_url": "https://www.uscardforum.com/latest.md",
-      "zero_streak": 0
+      "entry_url": "https://www.uscardforum.com/latest.json",
+      "zero_streak": 0,
+      "note": "美卡论坛（Discourse）。2026-12-01 实测：原 /latest.md 返回 403（Cloudflare 挑战页 5.5KB），/latest.json 直连 200（62.6KB，含 topics 列表与 last_posted_at），已改 JSON 入口。"
     },
     {
       "id": "banknav",
@@ -459,7 +436,7 @@
       "name": "NodeLoc",
       "url": "https://www.nodeloc.com/",
       "tier": "P0",
-      "entry_type": "md",
+      "entry_type": "list",
       "cadence_h": 3,
       "categories": [
         "cloud",
@@ -470,8 +447,9 @@
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-11-30T09:01:19Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
-      "entry_url": "https://www.nodeloc.com/latest.md",
-      "zero_streak": 0
+      "entry_url": "https://www.nodeloc.com/api/v1/topics?page=1",
+      "zero_streak": 0,
+      "note": "中文主机/羊毛社区。2026-12-01 实测：原 /latest.md 返回 404，/latest 是 JS 渲染壳；自建 API /api/v1/topics?page=1 直连 200（37KB，30 条/页，最新游标 2026-12-01 11:41 +08，字段含 title/excerpt/node_name/author），已改为 list 走该接口；分页用返回的 next_cursor。"
     },
     {
       "id": "hostloc",
@@ -616,28 +594,6 @@
       "last_zero_at": "2026-11-27T07:47:32Z"
     },
     {
-      "id": "naixi",
-      "name": "奶昔论坛",
-      "url": "https://www.naixi.net/",
-      "tier": "P0",
-      "entry_type": "search",
-      "cadence_h": 3,
-      "categories": [
-        "cloud",
-        "ai"
-      ],
-      "lang": "zh",
-      "status": "active",
-      "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
-      "last_hit_at": "2026-11-29T10:08:46Z",
-      "search_domains": [
-        "www.naixi.net"
-      ],
-      "zero_streak": 0,
-      "last_zero_at": "2026-11-25T19:46:46Z"
-    },
-    {
       "id": "2libra",
       "name": "2Libra",
       "url": "https://2libra.com/",
@@ -777,7 +733,7 @@
     {
       "id": "withgoddess",
       "name": "WithGoddess",
-      "url": "https://www.withgoddess.com/",
+      "url": "https://withgoddess.com/",
       "tier": "P0",
       "entry_type": "search",
       "cadence_h": 3,
@@ -794,7 +750,8 @@
         "www.withgoddess.com"
       ],
       "zero_streak": 0,
-      "last_zero_at": "2026-11-25T19:46:46Z"
+      "last_zero_at": "2026-11-25T19:46:46Z",
+      "note": "书签论坛（VPS / 服务器 / AI / eSIM 技术社区，Discourse）。2026-12-01 实测：www.withgoddess.com DNS 返回 NXDOMAIN（dns.google Status=3），apex https://withgoddess.com/ 直连 200（178KB，标题「WithGoddess - VPS、服务器、AI 与 eSIM 技术社区」）；原 url 用 www 导致抓取失败，已改 apex。"
     },
     {
       "id": "usdailyrewards",
@@ -3033,6 +2990,301 @@
       "lang": "en",
       "entry_url": "https://travel-dealz.com/tag/esim/feed/",
       "note": "Zov 于 2026-11-30 指定 /blog/free-esim/ 接入 P0（#25623）。Travel-Dealz 英文站（德语母站 travel-dealz.de 的英文版）。**实测入口改用 eSIM 标签 feed**：/tag/esim/feed/ 200 / 20 条，全是本库最想要的现行码——Airalo Black Week 25%OFF（省最高 $20，11-20）、eSIM for U 全球 10%（11-17）、Yesim 新客 20%（11-02）、ETravelSim 25%（10-16，举例以色列 5GB €5）、Global YO 10%、Roamic 10%、GigSky 20%、Red Bull Mobile 新客 1GB 免费（100+ 国）。用户指定的 /blog/free-esim/（200 / 150KB）是免费 eSIM 汇总长文，作对照与「免费档」核对。**抓取**：robots 200，禁 */?s=、*/?*&s=$、/search/、/wp-admin/、ep_filter 参数；标签页与标签 feed 均可抓；全站 /feed/ 也是 200 / 20 条但以机票、酒店、火车为主（黑五酒店、Norse 破产、Cathay 里程贬值），**只挑 eSIM 标签里的码与折扣，机票酒店价不收**。**口径**：码多为联盟推广，必须在下单前于服务商结算页实测可用性与折扣上限；同一品牌与 discountesim / technovice 常有重复码，按 dedup_key 合并后保留可信度最高的来源。"
+    },
+    {
+      "id": "superteam-earn",
+      "name": "Superteam Earn 赏金榜（Solana 生态）",
+      "url": "https://earn.superteam.fun/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "entry_url": "https://earn.superteam.fun/api/listings/?take=60",
+      "note": "Solana 生态的官方赏金/招聘平台（源码 SuperteamDAO/earn，2026-12-01 仍有提交）。公开 JSON API：/api/listings/?take=60 直连 200（无需鉴权），返回 status/deadline/rewardAmount/token/标题/报名数；单条规则走 /api/listings/details/<slug>（完整规则 HTML、rewards 分档、region、eligibility）。2026-12-01 实读：OPEN 8 条，含 Raenest 内容赏金 $13,000（12-13 截止）、MultiHopper 最高 $50,000（2027-01-11）。收录注意：agentAccess=HUMAN_ONLY 的都是真人投稿（写文/视频/代码/评测），不是注册即得；奖金多为 USDC；获奖后结算需钱包与平台 KYC，规则以 details 正文为准。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "binance-announcements",
+      "name": "Binance 官方公告（活动 / 空投 / 上新 / 下架）",
+      "url": "https://www.binance.com/en/support/announcement",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=10",
+      "note": "交易所官方公告（一手，非媒体转述）。CMS 接口直连 200，按目录返回：Latest Activities（3,275 条）、Crypto Airdrop（53）、New Cryptocurrency Listing（2,308）、Latest News、Delisting、Maintenance。单条正文 /bapi/composite/v1/public/cms/article/detail/query?articleCode=<code>，正文是富文本树，条款、地区、KYC、截止时间都写全。2026-12-01 实读：APAC Binance Pay 假日返现（11-30~2027-01-02，满 5 USDT 立减 15% 上限 3 USDT + 净消费 30 USDT 起 1%~5% 返现、封顶 150 USDT）、Alpha 交易赛、HODLer 空投。收录注意：交易赛要真实交易量、空投要持仓 BNB，不采「注册即送」标题；只收公告写明条件的活动。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "lowendtalk",
+      "name": "LowEndTalk 主机社区（服务商一手闪购帖）",
+      "url": "https://www.lowendtalk.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.lowendtalk.com/discussions/feed.rss",
+      "note": "LowEndBox 的官方论坛（Vanilla），服务商在 Providers 版块自己发闪购帖。原生 RSS 直连 200，2026-12-01 04:49 最新，97 条/次，日更数十帖，黑五/网络星期一的限时配置最先出现在这里。收录注意：帖子是商家自述，价格、配置、库存必须回溯服务商官网购物车；超售、跑路、退款条款写进 risk；只收有独立官网与 WHOIS 的服务商，Telegram 私聊成交的一律不采。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "lowendbox",
+      "name": "LowEndBox 低价 VPS 优惠博客",
+      "url": "https://lowendbox.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "en",
+      "entry_url": "https://lowendbox.com/feed/",
+      "note": "2008 年起的老牌低价主机导购。WordPress RSS 直连 200，2026-11-30 20:00 最新，20 条/次，日均 3-6 篇；每篇给配置、机房、价格与商家购物车直链。2026-11-30 实读：RackNerd KVM $15.98/年、HostNamaste KVM $14.99/年、HostSailor 1GB <$18/年。收录注意：多为商家赞助帖，帖子只证明「当时这个价」，收录前须打开购物车确认现价与库存；HostNamaste 页面写明 offer 到 11-30 截止，过期即归档。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "free-for-dev-commits",
+      "name": "free-for-dev 新增条目流（GitHub 144k★）",
+      "url": "https://github.com/ripienaar/free-for-dev",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "cloud",
+        "software",
+        "ai"
+      ],
+      "lang": "en",
+      "entry_url": "https://github.com/ripienaar/free-for-dev/commits/master.atom",
+      "note": "GitHub 最大的免费档清单（144,540 星，按 Major Cloud / APIs / CI / Security / Domains 等 40+ 分类），每条指向厂商官方免费档页面。commits Atom 直连 200，2026-11-30 20:43 最新，20 条/次，每个 PR 合并就是一条「新增某服务」；2026-11-30 实读新增 Worklittle、SearchVitals、file.cafe。收录注意：清单只有一句话卖点，额度、是否绑卡、是否要信用卡必须回溯厂商定价页；小型新服务存活期短，收录前查域名年龄与隐私条款。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "awesome-free-llm-apis-commits",
+      "name": "awesome-free-llm-apis 变更流（GitHub 14.5k★）",
+      "url": "https://github.com/mnfst/awesome-free-llm-apis",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "entry_url": "https://github.com/mnfst/awesome-free-llm-apis/commits/main.atom",
+      "note": "永久免费 LLM API 清单（14,511 星），按 provider（Gemini / Cohere / Z AI / ModelScope）与 inference（Groq / Cloudflare Workers AI / NVIDIA NIM / OpenRouter / OVHcloud）两类给取 key 入口。commits Atom 直连 200，2026-11-30 12:53 最新，20 条/次。收录注意：仓库接受 sponsor 提交（2026-11-30 有一条 sponsor/codingpass），新增条目须回溯厂商定价与限速页，不采「永久免费」口号；免费额度缩水/取消是常态，收录时写清 RPM/RPD 与是否需要绑卡。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "github-changelog",
+      "name": "GitHub Changelog（官方变更日志）",
+      "url": "https://github.blog/changelog/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "en",
+      "entry_url": "https://github.blog/changelog/feed/",
+      "note": "GitHub 官方变更日志（一手）。RSS 直连 200，2026-11-30 23:04 最新，10 条/次，日更 1-3 条；Copilot 免费额度、Codespaces/Actions 分钟数、GitHub Education 学生包与安全功能调整都从这里首发。收录注意：多数是产品变更不是优惠，只取明确给免费额度、降价或学生/教育资格的条目，并回链到对应产品页确认限制（私有仓库数、并发、地区）。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "headforpoints",
+      "name": "Head for Points（英国信用卡与常旅客）",
+      "url": "https://www.headforpoints.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.headforpoints.com/feed/",
+      "note": "英国最大的常旅客/信用卡独立博客。RSS 直连 200，2026-12-01 04:11 最新，30 条/次，日更 5-8 篇；英区开户礼、Amex MR 转点加成（2026-12-01 实读「转 ALL Accor 40% 加成」）、联名卡史高都在此首发，每条都写条款与截止日。收录注意：站内使用返佣链接，收录一律回溯银行/航司官网；英区开户需英国地址、信用记录与（部分产品）£1 以上月入账，不能拿中国大陆身份直接套。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "pointhacks-au",
+      "name": "Point Hacks（澳洲信用卡与积分）",
+      "url": "https://www.pointhacks.com.au/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.pointhacks.com.au/feed/",
+      "note": "澳洲主流积分博客。RSS 直连 200，2026-11-30 06:00 最新，20 条/次，周更 2-4 篇；信用卡开卡礼、Flybuys / Everyday Rewards 礼品卡加成（2026-11-30 实读本周礼品卡 offer）是固定栏目，另有 CommBank / Amex 澳区政策解读。收录注意：澳区产品需澳洲税号/地址与本地信用记录；站内带返佣链接，收录回溯发卡行官网；「积分价值」按官方兑换表折算，不抄博主的估值。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "princeoftravel",
+      "name": "Prince of Travel（加拿大 / 北美信用卡）",
+      "url": "https://www.princeoftravel.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.princeoftravel.com/feed/",
+      "note": "加拿大最大的积分/信用卡博客。RSS 直连 200，2026-11-29 11:01 最新，20 条/次，日更 2-5 篇；Aeroplan / Amex / Chase 加区开卡礼、转点加成、酒店促销首发（2026-11-27 实读 Aeroplan 黑五 eStore 最高 10x、Chase Aeroplan 卡最高 80,000 分）。收录注意：加区产品需加拿大信用记录与地址；站内为返佣链接，金额与门槛回溯发卡行官网。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "okx-announcements",
+      "name": "OKX 官方公告（活动 / 上新 / 维护）",
+      "url": "https://www.okx.com/help/announcements",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.okx.com/api/v5/support/announcements?limit=20",
+      "note": "OKX 官方 v5 公告 API，直连 200，返回 annType / title / url / pTime，含上新、交易调整、活动与维护。2026-12-01 实读最新条目为 2026-11 下旬（其中「2026 Year-End Gift」只给 VIP1 且 10 月已截止，属已结束，不作收录）。收录注意：只取仍在期且写明条件（VIP 等级 / 交易量 / 地区）的活动；实物礼盒类不折算现金价值；大陆访问与 KYC 限制写进 risk。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "giveawayoftheday",
+      "name": "Giveaway of the Day（每日限免软件）",
+      "url": "https://www.giveawayoftheday.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.giveawayoftheday.com/feed/",
+      "note": "每天一款付费 Windows 软件限 24 小时免费（给注册码，须当日下载安装并激活）。RSS 直连 200，2026-11-30 08:00 最新，10 条/次。收录注意：仅 Windows、激活有时限、部分软件捆绑推广或只给旧版本；收录时写清原价、版本号与激活截止，风险栏注明「过期不可补」。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "sharewareonsale",
+      "name": "SharewareOnSale（限时免费软件）",
+      "url": "https://sharewareonsale.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "entry_url": "https://sharewareonsale.com/feed",
+      "note": "每天 1-3 款付费软件限免，注册邮箱领注册码，与 Giveaway of the Day 互补。RSS 直连 200，2026-11-30 08:03 最新，20 条/次。收录注意：许可只对当次版本、不可升级、不可商用（部分）；以厂商原始授权页为准，捆绑安装要写进 risk。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "cloudflare-blog",
+      "name": "Cloudflare Blog（官方）",
+      "url": "https://blog.cloudflare.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "en",
+      "entry_url": "https://blog.cloudflare.com/rss/",
+      "note": "Cloudflare 官方博客。RSS 直连 200，2026-12-01 01:04 最新，20 条/次；Workers / Pages / R2 免费额度调整、Startup 计划、免费安全功能都在这里首发。收录注意：多数是技术公告，只取明确涉及免费额度、免费计划或开放申请的条目，并回到定价页确认限额。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "jetbrains-blog",
+      "name": "JetBrains Blog（官方）",
+      "url": "https://blog.jetbrains.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "ai"
+      ],
+      "lang": "en",
+      "entry_url": "https://blog.jetbrains.com/feed/",
+      "note": "JetBrains 官方博客。RSS 直连 200，2026-11-30 16:05 最新，12 条/次；学生/教师免费许可、开源项目免费授权、限免插件与 EAP 活动都在此发布。收录注意：学生包需 edu 邮箱或学籍/在职证明，每年需重新验证；只收官方写明的免费许可，不转述第三方「永久激活」。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "agntn-puzzles",
+      "name": "agntn 加密赏金与解谜库（GitHub）",
+      "url": "https://puzzles.agntn.dev/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "entry_url": "https://github.com/agntn/puzzles/commits/main.atom",
+      "note": "开源库汇总进行中的加密赏金、解谜与挑战（奖金、链、截止时间，附发起方原始公告链接）。commits Atom 直连 200，2026-11-30 16:01 最新，20 条/次，仓库当日仍在更新。收录注意：单条奖金/规则以发起方公告为准；解谜类先确认是否已被解出、是否仍在链上可领；要求先充值或拉人头的「赏金」一律不采。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
+    },
+    {
+      "id": "afrequentflyer",
+      "name": "Australian Frequent Flyer（澳洲常旅客社区）",
+      "url": "https://www.australianfrequentflyer.com.au/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.australianfrequentflyer.com.au/feed/",
+      "note": "澳洲常旅客社区与资讯站。RSS 直连 200，2026-11-30 23:50 最新，10 条/次，周更 3-5 篇；KrisFlyer Spontaneous Escapes、双倍等级积分（DSC）、澳区信用卡转点活动是常客内容。收录注意：社区文章混个人经验与官方活动，金额与资格回溯航司/银行公告；只收仍在报名期内的活动。",
+      "status": "active",
+      "added_at": "2026-12-01T13:20:00+08:00",
+      "zero_streak": 0
     }
   ],
   "paused_sources": [
@@ -3231,6 +3483,58 @@
       "tier_before_pause": "P0",
       "paused_at": "2026-11-26T11:22:07Z",
       "paused_reason": "2026-11-26 起 /rss.json 与 latest.rss 全部返回 Discourse JS 登录壳（time.fly），直抓不到内容，先暂停待换端点"
+    },
+    {
+      "id": "gmail-submissions",
+      "name": "访客投稿与纠错队列（Gmail）",
+      "url": "https://mail.google.com/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "bank",
+        "cloud",
+        "crypto",
+        "esim",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T07:32:05Z",
+      "last_hit_at": "2026-11-27T12:20:03Z",
+      "tool": "gog-gmail",
+      "query": "in:anywhere (subject:\"[羊毛情报投稿]\" OR subject:\"[投稿]\" OR from:tally.so) newer_than:2d",
+      "zero_streak": 0,
+      "tier_before_pause": "P0",
+      "paused_at": "2026-12-01T13:10:00+08:00",
+      "paused_reason": "Gmail 未连接（本账号 external_sources 为空），gog-gmail 取不到件，P0 每 3 小时空转；投稿/失效反馈已由站点「投稿」弹窗直接开 GitHub Issue（SUBMIT_ISSUES_URL），不再依赖 Gmail。2026-12-01 复核后停用，待接入邮箱或改由 Issue 队列巡检时再恢复。"
+    },
+    {
+      "id": "naixi",
+      "name": "奶昔论坛",
+      "url": "https://www.naixi.net/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.naixi.net"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-25T19:46:46Z",
+      "tier_before_pause": "P0",
+      "paused_at": "2026-12-01T13:12:00+08:00",
+      "paused_reason": "2026-12-01 实测：https://www.naixi.net/ 证书已过期（curl 60），https://naixi.net/ 返回 Cloudflare「Just a moment...」托管挑战（403/5.4KB），web_fetch 与带 UA 的 curl 都读不到列表；P0 每 3 小时空转。等站点恢复证书或给出可直接读取的列表页（RSS/JSON）再恢复。"
     }
   ],
   "term_sets": {

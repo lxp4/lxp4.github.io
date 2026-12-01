@@ -10308,5 +10308,124 @@
     ],
     "risk": "One claim only, and none of the 13 destinations is mainland China, so it cannot connect there. 500MB covers maps, ride-hailing and messages but not video. Data stops when the allowance or the seven days run out, same-eSIM top-ups are not sold, and continuing means buying a separate paid plan with a new eSIM. The page says allocations can be used up or paused and that choosing a plan on the website reserves nothing, so availability is checked again in the app; install over Wi-Fi before the flight, stay in the app if delivery is delayed, and remember your regular carrier still bills calls and texts on your own line.",
     "source": "StayConnected365 official free-trial page and free-trial terms (read 2026-11-30: $0, no card, no purchase and no automatic renewal, one trial per customer, account, email and verified device, 13 destinations listed A–Z, seven days from the first supported connection, data only, no same-eSIM top-ups, a website selection does not reserve an allocation)"
+  },
+  "raenest-global-bounty-13000": {
+    "title": "[Global] Raenest content bounty: $13,000 for a written piece, video or animation",
+    "brand_en": "Raenest",
+    "highlight": "Sign up to Raenest with the invite code, then publish one long-form article, one demo video or one animated explainer; three tracks, one choice, and $13,000 shared by 25 people",
+    "regions": "[Global] Online submission, no region limits; a Raenest account opened with the code community is required",
+    "value": "$13,000 in USDC",
+    "content": "Pick one of three tracks: an article on Medium or Substack plus a post on X (LinkedIn optional), an original demo video, or an animated explainer, with the video and animation published on X, TikTok, Instagram and YouTube. The content must explain USDT and USDC deposits and withdrawals, sending SOL to the Raenest wallet, Vaults paying up to 7% APY, and spending with the virtual and physical cards, tagged #StablecoinsonRaenest and #RaenestBounty. The $13,000 is paid in USDC: $1,500, $1,400, $1,300, $1,200 and $1,000 for the top five, plus $330 each for twenty more. Submissions close 13 December 22:59 UTC and winners are announced on 21 December.",
+    "conditions": "Register a Raenest account with the invite code community and add your Raenest tag; one track per entrant; the work must be original and published publicly; receiving the USDC prize needs a wallet and identity verification.",
+    "steps": [
+      "Open the bounty on earn.superteam.fun, sign up to Raenest with the code community and add your Raenest tag",
+      "Choose one track: article, demo video or animated explainer, covering deposits, Vaults and card spending",
+      "Publish on the required platforms with #StablecoinsonRaenest and #RaenestBounty",
+      "Submit the links on the bounty page and complete the payout checks after the 21 December announcement"
+    ],
+    "risk": "The pool is fixed and split 25 ways, and 359 submissions are already in; the sponsor Raenest is not verified on the platform (isVerified=false) and the 7% APY is the platform's own marketing, so capital and platform risk are yours; crypto promotion is restricted in some regions.",
+    "source": "Superteam Earn official listing and detail API (read 1 December 2026: rewardAmount 13,000 USDC, rewards 1500/1400/1300/1200/1000 plus twenty at 330, deadline 2026-12-13 22:59:59 UTC, region Global, agentAccess HUMAN_ONLY, Raenest signup with code community)"
+  },
+  "multihopper-build-route-challenge": {
+    "title": "[Global] MultiHopper payment routing challenge: $5,000 guaranteed pool, up to $50,000 and 0.25% of volume",
+    "brand_en": "MultiHopper",
+    "highlight": "Ship a working Solana payment product on MultiHopper and bring real volume: the top three share a pool that starts at $5,000 and can reach $50,000, plus 0.25% of routed volume",
+    "regions": "[Global] Online, developers anywhere; prizes and revenue share settle in USDC",
+    "value": "Up to $50,000",
+    "content": "Build a real Solana payment product that routes through MultiHopper and generates onchain volume with real users. The pool starts at $5,000 and unlocks another $1,000 for every additional $400,000 of aggregate qualifying volume: $4 million funds $10,000, $8 million funds $20,000, and $20 million caps it at $50,000, with the top three sharing it in proportion to their qualifying volume. A single product must reach at least $100,000 of production volume to qualify; devnet volume does not count. Integration revenue is separate: of the 0.5% full-rate transfer fee, 0.25% goes to the developer, or $2,500 per $1 million routed. Entries close 11 January 2027 21:59 UTC.",
+    "conditions": "A live Solana product with at least $100,000 of production volume (devnet excluded); integration with MultiHopper and a signed revenue-share agreement; prizes paid in USDC after wallet and identity checks.",
+    "steps": [
+      "Register for the MultiHopper challenge on earn.superteam.fun and read the revenue-share terms",
+      "Integrate the MultiHopper payment routing into your Solana product and launch it to real users",
+      "Keep verifiable proof of production volume, with onchain addresses and dashboard figures",
+      "Collect the prize pool by qualifying volume after the challenge closes, with revenue share settled monthly"
+    ],
+    "risk": "The pool only unlocks as aggregate volume grows, and even the $5,000 award needs $2 million in total; the 0.25% applies to full-rate volume only, excluding per-hop fees; prizes and revenue share are paid after signing, and the terms are marked draft, so the organiser can change them.",
+    "source": "Superteam Earn official listing and detail API (read 1 December 2026: rewardAmount 5,000, rewards 3000/1250/750, description states up to $50,000, $100,000 per-product production volume threshold, 0.25% revenue share, deadline 2027-01-11 21:59:59 UTC)"
+  },
+  "binance-pay-apac-holiday-cashback": {
+    "title": "[APAC] Binance Pay holiday cashback: 15% off eSIM and gift cards, up to 5% back above 30 USDT",
+    "brand_en": "Binance",
+    "highlight": "Pay with Binance Pay at Eskimo for eSIM and Kryptomate for gift cards to get 15% off each order over 5 USDT, then earn 1% to 5% USDT back on net spend above 30 USDT, capped at 150 USDT",
+    "regions": "[APAC] Eligible APAC users only, KYC required; merchants vary by market",
+    "value": "Up to 150 USDT",
+    "content": "Two tiers stack. Instant discount: pay at Kryptomate, on the Binance Marketplace or its own site, and at Eskimo for eSIM with Binance Pay and every order over 5 USDT gets 15% off automatically, capped at 3 USDT per order, first come first served while each phase's pool lasts. Cashback: total net spend at any Binance Pay merchant reaching 30 USDT qualifies, and the rate for the highest tier applies to the whole spend, with 30 to 99.99 USDT paying 1%, 100 to 299.99 paying 2%, 300 to 399.99 paying 3% and 400 USDT and above paying 5%, capped at 150 USDT per user and paid 30 days after the campaign ends on 2 January 2027 23:59 UTC.",
+    "conditions": "A KYC-verified Binance account in APAC; only successful, non-refunded Binance Pay orders count; each order must reach 5 USDT for the discount; cashback uses net spend and is capped at 150 USDT per user.",
+    "steps": [
+      "Sign in to Binance, complete KYC and top up a USDT balance for Binance Pay",
+      "Open the campaign page and check which merchants are available in your market, such as Eskimo, Kryptomate and SEAGM",
+      "Choose Binance Pay at checkout and keep each order at 5 USDT or more for the 15% discount",
+      "Collect the USDT cashback within 30 days after the campaign ends"
+    ],
+    "risk": "Discount slots and phase pools are limited and go first come first served; refunded, reversed or flagged orders do not count; cashback arrives 30 days later and may be withheld on account issues; merchants differ by market and mainland China is outside Binance's service area.",
+    "source": "Binance official announcement APAC Exclusive: Shop the Holidays with Binance Pay (read 1 December 2026: campaign 2026-11-30 01:00 to 2027-01-02 23:59 UTC, 15% off orders over 5 USDT capped at 3 USDT, 1%/2%/3%/5% cashback on 30/100/300/400 USDT net spend, cap 150 USDT, paid 30 days after the end)"
+  },
+  "aws-activate-credits-200000": {
+    "title": "[Global] AWS Activate startup credits: $1,000 for self-funded teams, up to $200,000 through an accelerator",
+    "brand_en": "AWS",
+    "highlight": "Startups under ten years old and pre-Series B can apply for AWS Activate credits: self-funded teams start at $1,000 and can reach $5,000, while teams with an accelerator or VC Org ID can reach $200,000",
+    "regions": "[Global] Sanctioned regions excluded; a company entity and an AWS account on a paid plan are required",
+    "value": "Up to $200,000",
+    "content": "Credits follow your funding stage. Activate Founders is for bootstrapped teams and needs no provider: it starts with $1,000 and some participants qualify for up to $5,000. Activate Portfolio is for pre-Series B teams that hold an Org ID from an Activate Provider such as an accelerator, angel investor or VC, with up to $200,000. AI startups can be invited for $200,000 or more after Portfolio, scaled to workload. Eligibility requires a company founded within the last ten years, pre-Series B, an AWS account on the paid tier, and either no previous Activate credits or a request above what was already received. Apply with an AWS Builder ID, company and funding details, then link the AWS account; review takes five to ten business days.",
+    "conditions": "Company founded within ten years and not yet at Series B; the AWS account must be on the paid plan; the Portfolio tier needs an Org ID from a partner accelerator or VC; one award per company.",
+    "steps": [
+      "Create an AWS Builder ID with a work email and complete the company profile",
+      "Choose Activate Founders or Activate Portfolio, adding the accelerator or VC Org ID for the latter",
+      "Create or link an AWS account already upgraded to the paid plan and submit the application",
+      "Receive the decision in five to ten business days, with credits applied to the AWS account"
+    ],
+    "risk": "Credits only offset AWS service charges and cannot be withdrawn or transferred, and they expire under the promotional credit terms; the Founders top-up is not guaranteed; mainland China entities and international accounts differ in available services, regions and currency.",
+    "source": "AWS official Activate Credits page (read 1 December 2026: Founders starts at $1,000 and can reach $5,000; Portfolio up to $200,000 with an Activate Provider Org ID; AI startups $200,000-plus by invitation; eligibility pre-Series B, founded within ten years, paid AWS account, no duplicate award; five to ten business day review)"
+  },
+  "microsoft-startups-150k-credits": {
+    "title": "[Global] Microsoft for Startups: up to $150,000 in Azure credits that grow with usage",
+    "brand_en": "Microsoft",
+    "highlight": "Join Microsoft for Startups as a company to get up to $150,000 in Azure credits for AKS, Foundry model testing and GitHub to Azure pipelines, with more unlocked as usage grows",
+    "regions": "[Global] Online application; a company entity and an Azure subscription are required, and credits bind to that subscription",
+    "value": "Up to $150,000",
+    "content": "The official page states up to $150,000 in Startup credits covering Azure infrastructure, Azure Kubernetes Service, Foundry model testing and GitHub to Azure CI/CD, with more unlocked as your Azure usage grows. You apply through the Microsoft for Startups portal with company details and an Azure subscription, and credits are applied to that subscription once approved. The programme also includes Marketplace co-sell and partner distribution, which is business support rather than cash. Microsoft does not publish a single funding threshold; applications are reviewed case by case.",
+    "conditions": "Apply as a company with an Azure subscription; credits bind to that subscription; one application per entity; the funding and team thresholds are set by the application review.",
+    "steps": [
+      "Open microsoft.com/startups and create an account with a work email",
+      "Enter company details, product stage and the Azure subscription ID",
+      "Submit for review; approved credits and the eligible service list appear in the workspace",
+      "Provision Azure resources under the credits and request more as usage grows"
+    ],
+    "risk": "The page only promises up to $150,000, with the actual amount released in stages by review and usage; credits cannot be withdrawn and expire; mainland China Azure and the international cloud do not share subscriptions, and some services are region-limited.",
+    "source": "Microsoft for Startups official page (read 1 December 2026: access up to $150K USD in Startup credits for Azure and AI workloads, more unlocked as you grow; no single published funding threshold)"
+  },
+  "figma-education-free-pro": {
+    "title": "[Global] Figma for Education: free Professional tools and AI features for students and educators",
+    "brand_en": "Figma",
+    "highlight": "Verified students and educators get Figma free, including Figma Make, Dev Mode, Slides and FigJam, the features sold in paid Professional seats",
+    "regions": "[Global] A current student or educator status is required and verified through the school",
+    "value": "Free Pro seat",
+    "content": "Apply on the Figma education page with a school email or proof of enrolment and, once verified, use Figma Design, FigJam, Slides, Dev Mode and AI tools such as Figma Make at no cost, matching the paid Professional seat priced from $16 per editor per month. K-12 and higher education have separate entry points, and educators can open a classroom space that students join. Applications ask for the school, your role and proof of study or employment, and review usually takes a few business days.",
+    "conditions": "Be a current student or serving educator, verified with a school email or proof of study or employment; one account binds to one school; status is re-verified when it expires.",
+    "steps": [
+      "Open figma.com/education and choose the K-12 or higher education entry",
+      "Sign up with a school email or submit proof of study or employment",
+      "After approval, join the education team to use Professional features and Figma Make",
+      "Educators create a classroom and invite students to shared files"
+    ],
+    "risk": "The education plan is for teaching and study only, and commercial work needs a paid seat; rejected verification needs more documents; eligibility ends after graduation or leaving the school and files fall back to free-plan limits.",
+    "source": "Figma official education page (read 1 December 2026: verified students and educators get free access to Figma, including Figma Make, Dev Mode, Slides and FigJam, with classroom spaces for educators) and the Figma education verification help page"
+  },
+  "canva-education-free": {
+    "title": "[Global] Canva for Education: free Pro-level classroom account for teachers, students join by invitation",
+    "brand_en": "Canva",
+    "highlight": "Sign up with an education email or proof of employment and, after a one to three day review, get Canva for Education free, with Pro templates, the full asset library, classroom AI and class management",
+    "regions": "[Global] K-12 teachers and school staff only; students join through a teacher's invitation",
+    "value": "Free Education",
+    "content": "Teachers register on the Canva education page with an education email or proof of employment and are usually verified within one to three business days. Approval brings the education plan free: Pro templates and assets, unlimited whiteboards, classroom AI tools, assignment setting and class management, with integrations for Google Classroom, Canvas, Moodle, Blackboard and Teams. Students do not buy separately but join the classroom space through a teacher's invitation, and Canva states it does not train models on student data.",
+    "conditions": "Be a K-12 teacher or school staff member verified by an education email or proof of employment; students need a teacher's invitation; a personal email needs extra employment proof.",
+    "steps": [
+      "Open canva.com/education and register through the teacher entry",
+      "Sign in with an education email or upload proof of employment",
+      "Wait one to three business days for approval and enter the education team",
+      "Create a class, invite students and share templates and assignments"
+    ],
+    "risk": "The education plan is for teaching only and commercial use needs a paid plan; review depends on a school domain and employment proof, and non-school applicants are rejected; features and quotas change with the product.",
+    "source": "Canva official education page (read 1 December 2026: sign up with an education email or upload proof of employment, verification within a few days, classroom AI and class management, no student data used for model training) and the education eligibility page"
   }
 }

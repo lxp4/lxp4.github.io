@@ -1021,6 +1021,11 @@ KEEP_EXTRA = {
 # 它们不是凭空补的：值就是数据现状，列进 KEEP_EXTRA 才不会被下一次标定抹掉。
 KEEP_EXTRA.update(
     {
+    # 2026-12-01：GitHub 同类项目调研新增的 7 条（非 Bank / eSIM，但逐条按官方页挂了资格字段）
+    "raenest-global-bounty-13000", "multihopper-build-route-challenge",
+    "binance-pay-apac-holiday-cashback", "aws-activate-credits-200000",
+    "microsoft-startups-150k-credits", "figma-education-free-pro",
+    "canva-education-free",
     "adobe-for-startups-12m", "affine-open-source-workspace", "ai21-free-trial-10-credits",
     "amazon-apple-gift-card-15-bf2026", "arena-ai-50-starter-credits", "autoclaw-new-user-200m-tokens",
     "bt-panel-new-user-free-dv-ssl", "ccode-free-10-monthly-credits", "chatgpt-business-first-month-free-5seats",
