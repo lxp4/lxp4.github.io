@@ -3434,7 +3434,7 @@
   "regions": "[亚太发卡] 仅限亚太区合格用户，需完成 KYC；可用商户按地区不同",
   "start": "2026-11-30",
   "end": "2027-01-02",
-  "content": "两档可叠加。立减档：在 Kryptomate（Binance 商城及其官网）与 Eskimo（eSIM）用 Binance Pay 付款，每笔满 5 USDT 自动 15% 折扣、单笔上限 3 USDT，先到先得，阶段奖池用完即止。返现档：活动期内全部 Binance Pay 商户的净消费满 30 USDT 起，按最高档比例对全额返 USDT——30–99.99 返 1%、100–299.99 返 2%、300–399.99 返 3%、400 以上返 5%，每人封顶 150 USDT，结束后 30 天到账。活动期 2026-11-30 01:00 至 2027-01-02 23:59 UTC。",
+  "content": "两档可叠加。立减档：在 Kryptomate（Binance 商城及其官网）与 Eskimo（eSIM）用 Binance Pay 付款，每笔满 5 USDT 自动 15% 折扣、单笔上限 3 USDT，先到先得，阶段奖池用完即止。返现档：活动期内全部 Binance Pay 商户的净消费满 30 USDT 起，按最高档比例对全额返 USDT——30–99.99 返 1%、100–299.99 返 2%、300–399.99 返 3%、400 以上返 5%，每人封顶 150 USDT，结束后 30 天到账，返现池共 5,000 USDT，发完即止。活动期 2026-11-30 01:00 至 2027-01-02 23:59 UTC。",
   "conditions": "需为完成 Binance KYC 的亚太区用户；只计成功且未退款的 Binance Pay 付款；单笔满 5 USDT 才享立减；返现按净消费定档、每人封顶 150 USDT。",
   "steps": [
    "登录 Binance，完成 KYC，在 Binance Pay 备好 USDT 余额",
@@ -3444,7 +3444,7 @@
   ],
   "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c",
   "source": "Binance 官方公告《APAC Exclusive: Shop the Holidays with Binance Pay》（2026-12-01 实读：活动期 2026-11-30 01:00 至 2027-01-02 23:59 UTC、单笔满 5 USDT 立减 15% 上限 3 USDT、净消费 30/100/300/400 USDT 对应 1%/2%/3%/5% 返现、每人封顶 150 USDT、结束 30 天后发放）",
-  "risk": "立减名额与阶段奖池有限，先到先得；退款、撤销与风控标记的交易不计；返现 30 天后才到账，期间账户异常可能不发；各地可用商户不同，中国大陆用户受 Binance 服务限制，币价波动自负。",
+  "risk": "立减名额与阶段奖池有限，先到先得；退款、撤销与风控标记的交易不计；返现 30 天后才到账，且返现池仅 5,000 USDT、抢完不补，期间账户异常可能不发；各地可用商户不同，中国大陆用户受 Binance 服务限制，币价波动自负。",
   "kyc_level": "foreign_only",
   "utility": 0,
   "verified": true,
