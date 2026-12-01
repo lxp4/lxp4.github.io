@@ -1,0 +1,3340 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-30T03:45:00+08:00",
+  "_meta": {
+    "title": "优惠星图采集源表（P0/P1/P2 分层调度）",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。第十九轮（2026-11-30，Zov 拍板 #24059：拆 huluohu/global-deal-hunter-feed 与 mumingfang 后的信源入库）：①Zov 指定接入一定会自由 Alpha 线报局 yidinghuiziyou.com/alpha（P0 3h，list，站点在 Cloudflare 托管挑战后、裸 curl（含浏览器 UA）全 403，必须浏览器会话；列表页 /alpha/ 20 条/页、服务端直出，可带 ?type=直接套利|基建红利&date=7d 筛选，但列表页无外链、须进详情页 /alpha/<id>/ 取「查看原文」；/sitemap.xml 直连 200 只适合一次性回捞历史）；②由该 feed 仓库 362 条 sourceUrl 去重后实测新增 6 个直连 RSS 源：taofai.com（P1，免费 GPU/VPS/API/eSIM 实测库，314 条已核实、feed 30 条/3 天）、doctorofcredit.com（P1，美国银行开户礼，15 条/次、日均 5-8）、freetierfinder.com（P1，432 个已核实免费档 + 102 促销，feed 534 条）、freetokens.custats.info（P2，293 条免费 AI 额度）、hustlermoneyblog.com（P2，FeedBurner feed 只留 10 条，需常驻页兜底）、airdropnxt.com（P2，加密空投线索、连接间歇不稳）；③另收 1 个中文 AI 优惠聚合站（源见其快照，非本库已有源）：buguoshixc.github.io/ai-deals-aggregator（P2 168h，list，sitemap 带 lastmod 438 条，53 优惠 + 51 SaaS 折扣，主打国产模型免费额度与 OpenRouter 免费模型）；④明确排除 smzdm / 逛丢（国内消费导购，非六大类）/ 9zdc（死链）/ 各类 SEO 内容农场与新闻站（k.sina.com.cn、techiexpert、sawahits、droidharvest、unleash.com.ng、topasiafx、usa.ntlivenews、panews、odaily、coinstats、coinedition、mpost、financefeeds）/ themoneyninja（Bot Verification）/ groupon（403）/ simplycodes（Cloudflare 403）/ keylol（游戏 key）/ pointsyeah、wallstreetzen（工具与股票分析）/ southernsavers、cheapskat、dannydealguru（美国杂货与消费券，六类覆盖低）/ bestreferrallinks（联盟链接表）/ hao.itis.chat（自述 Pi 生成、人工兜底 0，属二手 AI 搬运层）。P0 26→27、P1 36→39、P2 45→49，每轮 35 个源位与 P2 上限 56 均在限内。 第二十轮（2026-11-30，Zov 拍板 #25012「11 个站加入 P0」）：①已有 3 个 P1 升 P0 3h——pepper-pl、preisjaeger（两者用户同轮给出的 /search?q=esim 直达实测均 200，但 robots.txt 都有 `Disallow: /search`，且 preisjaeger 另有 `Disallow: */feed/`，故只作人工/浏览器核验链接，调度入口仍走 /rss/wszystkie、/rss/alle）、taofai（/feed.xml 30 条）；②新接 8 个站：server-map.com（日文服务器/VPS 比价，入口活动一览 /guide/campaign-ichiran/，增量看 /log/ 与 /guide/，sitemap 无 lastmod）、hostlist.kr（韩国托管比价，SSR 分类页直读，robots 禁 /search /compare /api /go，sitemap lastmod 全为构建日不可用）、discountesim.com（入口取 /promo-codes，用户给的 /blog/promo-esim 是静态长文，无 RSS，sitemap_fr.xml 带文章 lastmod）、technovice.net（Wix blog-feed.xml 200/20 条）、esimaddict.com（首页 SSR 直读：95 个已核验折扣码 + 每 GB 最低价；/feed/ 恒 403、/deals/ 不响应、sitemap 超时，robots 禁 /go/）、himiao.cc（HIMIAO Picks，入口 /deals/ 已核验好价 7 条 + /freebies/ 267；/feed.xml 跳去 himiao.ai 的 AI 新闻、/deals/feed.xml 空频道，故走 list）、41vps.com（入口 /data/deals.json，103 条 LET/LEB 优惠结构化记录、每日刷新一次）、dealdoktor.de（德区优惠社区，/feed/ 10 条且约 15 分钟一条，需 /feed/?paged=2,3 回补；/deals/feed/ 返回的是 JPEG 不是 feed）。P0 38、P1 36、P2 49（另 5 个 manual），每轮源位 35→45，P0 38 个全部进每轮、余 6 个 P1 + 1 个 P2。 第二十一轮（2026-11-30，Zov 拍板 #25514）：mydealz 由 P1（24h）升 P0（3h）——德区 Pepper 家族主 feed /rss/alles 直连 200、每轮都能进；P0 38→39、P1 36→35，仍在每轮 45 个源位内（P0 39 个全部进每轮，余 5 个 P1 + 1 个 P2）。 第二十二轮（2026-11-30，Zov 拍板 #25590「Yvn 推荐的 7 个新站全部接入 P0，每轮 45→55」）：接入 esimtao.com（P0 3h，list，入口 /zh/deals/free-trials，SSR 直读、无 RSS、robots 全站 Allow 但禁带 sort/kyc 等查询参数）、esimguide.com（P0 3h，list，入口改 /deals：19 个已实测折扣码 / 18 家，指定页 /free-esims 留作免费额度核对，无 RSS，robots 禁 /go/）、kostenlos.de（P0 3h，list，德区总站，入口取 post-sitemap.xml 的 783 条 lastmod 做增量，站点以抽奖与实物小样为主，只筛六类线上优惠）、smartzone.de（P0 3h，list，入口就是那条 eSIM 报价总览文，无 eSIM 标签 feed、全站 feed 2.3MB 太重）、freebiesupermarket.com（P0 3h，list，英国免费样目录，只取六类线上可领、不收线下博物馆与实物试用，无 RSS、sitemap 带 lastmod）、jidan.si（P0 3h，rss /rss.xml 40 条，AI 免费额度与低价 VPS，当天就能发 6 条）、nitanribao.com（P0 3h，list，uscardforum 每日 AI 摘要，无 RSS，sitemap lastmod 全为生成日）。P0 39→46、P1 35、P2 49，每轮源位 45→55（P0 46 个全跑，余 8 个 P1 + 1 个 P2）。 第二十三轮（2026-11-30，Zov 拍板 #25623「Yvn 下一批 9 个站全部 P0，每轮 55→65」）：①3 个 P2 升 P0 3h——milelion（/feed 200 /10 条，robots 禁 /?s= 与 /search/，故 ?s=esim 只作人工核验）、soyacincau（改走 eSIM 标签 feed /tag/esim/feed/ 200 /10 条，全站 feed 作补充）、lowyat（robots 明确 Disallow /feed/，**入口由 RSS 改为 news-sitemap.xml + 首页**，这是本轮唯一的抓取方式纠正）；②新接 6 站：digimaga.jp（P0，rss /tag/esim/feed/ 20 条，日文 eSIM 活动）、appbank.net（P0，rss /tag/esim/feed/ 40 条，标签页未被 robots 禁）、tecnoblog.net（P0，list /sobre/esim/ 专题页按 URL 增量，站内无标签 feed）、milesopedia.com（P0，rss /feed/ 20 条，加拿大法语里程与卡礼）、ispreview.co.uk（P0，rss /index.php/feed/ 8 条；HTML 在 Cloudflare 后 503/人机验证，正文本轮未读到，只靠 feed）、travel-dealz.com（P0，rss /tag/esim/feed/ 20 条现行 eSIM 码，指定页 /blog/free-esim/ 留作对照）。P0 46→55（新增 6 + 升级 3）、P1 35、P2 49→46，每轮源位 55→65：每日 520 源位 = P0 440 + P1 72 + P2 8。",
+    "cadence": {
+      "rounds_per_day": 8,
+      "round_times_local": [
+        "00:00",
+        "03:00",
+        "06:00",
+        "09:00",
+        "12:00",
+        "15:00",
+        "18:00",
+        "21:00"
+      ],
+      "timezone": "Asia/Shanghai",
+      "sleep_window_local": "无（每 3 小时一轮，24 小时不停）",
+      "per_round_sources": 65,
+      "per_round_recheck": 4,
+      "p2_reserve_per_round": 1
+    },
+    "tier_policy": {
+      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 55 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛）、AI 优惠聚合站 aipromonow / itimo / yidinghuiziyou-alpha、海外优惠社区 pepper-pl / preisjaeger / dealdoktor / mydealz，server-map / hostlist-kr / discountesim / technovice / esimaddict / himiao-picks / 41vps / taofai，2026-11-30 两批新接的 esimtao / esimguide / kostenlos / smartzone / freebiesupermarket / jidan / nitanribao / digimaga / appbank / tecnoblog / milesopedia / ispreview / travel-dealz，以及由 P2 升上来的 milelion / soyacincau / lowyat",
+      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个，现 35 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
+      "P2": "每周轮换 1 次（cadence 168h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），调度中 46 个（另 5 个 status=manual 不调度），总数 ≤56",
+      "priority": "priority 由 tier 推导（P0=3 / P1=2 / P2=1），不单独存；本表不存主观可信度评语，也不存 data_quality",
+      "categories": "表示该源最强的情报主题，仅用于关键词组匹配；所有源仍按全品类原则抓取，不把站点窄化成单一分类",
+      "entry_type": "rss > md > list > search：有 feed 用 feed，Discourse 用 /latest.md，无入口才走站内关键词检索"
+    },
+    "selection": "先取全部到期 P0（55 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 65 个源，P2 每轮保底 1 个，避免长尾饥饿",
+    "keyword_rotation": {
+      "rule": "本轮组号 g = round_index % 6，6 组依次为 境外金融 → 数字居民 → 通信资源 → AI 与软件 → 云计算 → 返利羊毛；每个 search 源只用 1 组、最多 3 个词并用 OR 连接，源分类与当前组不匹配时顺延到下一个匹配的组",
+      "p0_exception": "P0 里的 X 公开检索仍需关键词（其余 P0 都是直抓入口，不用关键词）",
+      "append_en": "通信资源 / AI 与软件 / 返利羊毛 三组带英文切片 append_en（每切片 ≤3 词），只给 lang≠zh 的源用，切片序号 = (round_index div 6) mod 切片数，仍只发 1 条查询；境外金融 / 数字居民 / 云计算 不动",
+      "term_sets": "search_group 充值源不用 6 组轮转词，改读 term_sets.topup 的 T0/T1（按一年第几天 mod 2 轮换），零结果后下次走 fallback；原 commerce_keywords 12 词已并入 T0/T1 与上述英文切片（promo code / limited time offer 质量差未落位，按 Hark Q3 弃用）"
+    },
+    "capacity": {
+      "slots_per_day": 520,
+      "P0_slots_per_day": 440,
+      "P1_slots_per_day": 72,
+      "P2_slots_per_day": 8,
+      "note": "每轮 65 个源位 × 8 轮（每 3 小时一轮）= 每日 520；P0 55 个 ×8=440，P1 剩 9 个/轮（65−55−1 个 P2 保底）×8=72 个源位（现有 P1 35 个 → 约 12h 轮完一遍，在 24h 周期内），P2 每轮 1 个 = 8（现有 46 个 → 约 46 轮 / 5.8 天轮完，小于 7 天周期）"
+    },
+    "writeback": "plan_round.py --mark-done / --mark-hit / --mark-zero 回写 last_crawled_at、last_hit_at 与 zero_streak；P0 14 天无产出→P1、P1 30 天→P2、P2 90 天→paused（manual 源不参与；升级只能人工）",
+    "paused_policy": "paused_sources 不进调度、不占 P2 配额；恢复用 plan_round.py 的 --activate 或人工移回 sources",
+    "counts": {
+      "scheduled": 141,
+      "P0": 55,
+      "P1": 35,
+      "P2": 46,
+      "manual": 5,
+      "paused": 10
+    },
+    "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
+    "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
+    "updated_at": "2026-11-30T17:45:00+08:00"
+  },
+  "keyword_groups": [
+    {
+      "key": "finance",
+      "name": "境外金融",
+      "categories": [
+        "bank"
+      ],
+      "terms": [
+        "开户奖励",
+        "开户 Bonus",
+        "Refer",
+        "Referral",
+        "Welcome Offer",
+        "Cashback",
+        "银行开户",
+        "汇款奖励",
+        "免手续费"
+      ],
+      "usage": "论坛/社区站内检索（site: + 3 词 OR）"
+    },
+    {
+      "key": "resident",
+      "name": "数字居民",
+      "categories": [
+        "bank"
+      ],
+      "terms": [
+        "云居民",
+        "数字身份",
+        "海外地址",
+        "美国地址",
+        "SSN",
+        "ITIN",
+        "护照开户",
+        "远程开户",
+        "非居民开户"
+      ],
+      "usage": "论坛/社区站内检索（site: + 3 词 OR）"
+    },
+    {
+      "key": "comm",
+      "name": "通信资源",
+      "categories": [
+        "esim"
+      ],
+      "terms": [
+        "eSIM",
+        "VoWiFi",
+        "保号卡",
+        "免费 SIM",
+        "免费流量",
+        "国际漫游",
+        "免费号码",
+        "运营商优惠"
+      ],
+      "usage": "论坛/社区/海外站站内检索（site: + 3 词 OR）；lang≠zh 的源改用 append_en 英文切片",
+      "append_en": [
+        [
+          "free eSIM",
+          "top up bonus"
+        ]
+      ]
+    },
+    {
+      "key": "ai_software",
+      "name": "AI 与软件",
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "terms": [
+        "Free Credits",
+        "API Credits",
+        "免费额度",
+        "学生认证",
+        "免费会员",
+        "Lifetime Deal",
+        "Trial"
+      ],
+      "usage": "论坛/社区站内检索（site: + 3 词 OR）",
+      "append_en": [
+        [
+          "gift card bonus",
+          "free game credits",
+          "app exclusive offer"
+        ]
+      ]
+    },
+    {
+      "key": "cloud",
+      "name": "云计算",
+      "categories": [
+        "cloud"
+      ],
+      "terms": [
+        "Free VPS",
+        "Free Tier",
+        "Cloud Credits",
+        "免费服务器",
+        "域名优惠",
+        "Developer Pack",
+        "bitrefill",
+        "seagm",
+        "二手 VPS",
+        "低价 VPS",
+        "剩余价值",
+        "年付",
+        "黑五",
+        "dedirock"
+      ],
+      "usage": "论坛/社区站内检索（site: + 3 词 OR）"
+    },
+    {
+      "key": "rewards",
+      "name": "返利羊毛",
+      "categories": [
+        "*"
+      ],
+      "terms": [
+        "免费领取",
+        "新用户奖励",
+        "注册有礼",
+        "邀请奖励",
+        "倒赚",
+        "免绑卡",
+        "限时活动"
+      ],
+      "usage": "全品类兜底组：任何分类的源都可匹配",
+      "append_en": [
+        [
+          "referral program",
+          "loyalty rewards",
+          "cashback promotion"
+        ],
+        [
+          "welcome bonus",
+          "first order discount"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gmail-submissions",
+      "name": "访客投稿与纠错队列（Gmail）",
+      "url": "https://mail.google.com/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "bank",
+        "cloud",
+        "crypto",
+        "esim",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T07:32:05Z",
+      "last_hit_at": "2026-11-27T12:20:03Z",
+      "tool": "gog-gmail",
+      "query": "in:anywhere (subject:\"[羊毛情报投稿]\" OR subject:\"[投稿]\" OR from:tally.so) newer_than:2d",
+      "zero_streak": 0
+    },
+    {
+      "id": "x-deals",
+      "name": "X 公开线索（@donniy520 等中英文博主 + 关键词）",
+      "url": "https://x.com/search",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "bank",
+        "cloud",
+        "crypto",
+        "esim",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T19:15:07Z",
+      "search_domains": [
+        "x.com"
+      ],
+      "tool": "x-search",
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-25T19:46:46Z"
+    },
+    {
+      "id": "mini-appdo",
+      "name": "Mini AppDo 数字生活·软件优惠频道",
+      "url": "https://mini.appdo.xyz/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "ai",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "entry_url": "https://mini.appdo.xyz/rss.json",
+      "zero_streak": 0
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News 首页与 Show HN",
+      "url": "https://news.ycombinator.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "entry_url": "https://news.ycombinator.com/rss",
+      "zero_streak": 0
+    },
+    {
+      "id": "github-trending",
+      "name": "GitHub Trending",
+      "url": "https://github.com/trending",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "promodescuentos",
+      "name": "Promodescuentos（墨西哥）优惠社区 · 全站 RSS",
+      "url": "https://www.promodescuentos.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "esim",
+        "bank",
+        "software"
+      ],
+      "lang": "es",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.promodescuentos.com/rss/todas",
+      "zero_streak": 0,
+      "note": "RSS 直连 200（普通 UA，无 Cloudflare），30 条/次，item 带 <category> 与 pepper:merchant 商家+价格；分组 feed 可补读 /rss/grupo/gratis（免单）、/rss/grupo/telefonia-celular（手机通讯）",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "yeeach-daily",
+      "name": "yeeach「要福利每日分享」（每日优惠日报）",
+      "url": "https://yeeach.com/category/daily/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-28T07:15:00Z",
+      "entry_url": "https://yeeach.com/category/daily/feed/",
+      "zero_streak": 0,
+      "note": "WordPress 分类 feed 直连 200（2026-11-28 实测两次，无 Cloudflare），15 条/次，北京时间每天约 05:00 发一篇「要福利每日分享」。feed 的 description 只有开头摘要，正文要读文章页（/?p=<id> 会 301 到 /<id>/<slug>/）。日报主体是开源软件 / AI 工具，优惠部分常引自乐无限 lewuxian.com 频道，这类条目多半已被其他源收过，收录一律回溯品牌官网。2026-11-28 首读最近 6 篇（11-23~11-28）无新增：PrivJet 1GB eSIM、Kiro 1 万积分、AWS Quick 30 天、IPv64 免费 DynDNS、URnetwork 住宅出口均已收录；11-28 篇里还盘点了本站 lxp4.github.io。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T07:16:43Z"
+    },
+    {
+      "id": "agent-sb",
+      "name": "Agent.sb 羊毛论坛（Flarum）",
+      "url": "https://agent.sb/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "cloud",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-28T07:15:00Z",
+      "entry_url": "https://agent.sb/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
+      "zero_streak": 0,
+      "note": "Flarum 论坛，JSON:API 直连 200、约 0.35s，带不带 UA 都可（2026-11-28 实测 4 次）；首页 HTML 同日也已恢复 200，此前 HTTP 500 应为临时故障，故不走首页抓取。列表按发帖时间倒序，用 attributes.title / createdAt / slug 筛线索，正文读 /api/discussions/<id> 的 included.posts[].attributes.contentHtml（首帖常被截断，长贴要开原文）。帖内套路多：裸贴虚拟卡 / 接码卡号（11-26 Vultr 帖贴了三张）、账号拼车与代充转售、MITM 绕过资格（「免费 1 个月 Gemini Ultra」即此类）、linux.sb/jump 带签名的返佣跳转——只作线索，收录一律回溯品牌官网，卡号与跳转码不得转载。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "uscardforum",
+      "name": "美卡论坛",
+      "url": "https://www.uscardforum.com/",
+      "tier": "P1",
+      "entry_type": "md",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "crypto"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-26T16:29:05Z",
+      "entry_url": "https://www.uscardforum.com/latest.md",
+      "zero_streak": 0
+    },
+    {
+      "id": "banknav",
+      "name": "BankNav 海外银行卡 / eSIM / 港美股券商导航",
+      "url": "https://www.banknav.com/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-22T05:10:00Z",
+      "note": "首页约 203 个卡片、10 个分区（最新福利/跨境券商/香港数字银行/香港实体银行/澳门银行/虚拟银行卡/加密货币/行情工具/跨境工具），每张卡多半指向站内 /post/<id>/ 详情页。站内大量「邀请码：××」「?ref=」「?invite_code=」为站长个人返佣码，收录时必须回溯品牌官网，不得照搬。",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "zero_streak": 0,
+      "last_hit_at": "2026-11-26T12:14:58Z"
+    },
+    {
+      "id": "shuzijumin",
+      "name": "数字居民论坛",
+      "url": "https://shuzijumin.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-27T05:10:02Z",
+      "search_domains": [
+        "shuzijumin.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "nodeseek",
+      "name": "NodeSeek",
+      "url": "https://www.nodeseek.com/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software",
+        "crypto"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.nodeseek.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "nodeloc",
+      "name": "NodeLoc",
+      "url": "https://www.nodeloc.com/",
+      "tier": "P0",
+      "entry_type": "md",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "entry_url": "https://www.nodeloc.com/latest.md",
+      "zero_streak": 0
+    },
+    {
+      "id": "hostloc",
+      "name": "全球主机论坛 HostLoc",
+      "url": "https://www.hostloc.com/forum.php",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "linux-do",
+      "name": "Linux.do",
+      "url": "https://linux.do/c/welfare/36.json",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "v2ex",
+      "name": "V2EX",
+      "url": "https://www.v2ex.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-26T10:30:23Z",
+      "entry_url": "https://www.v2ex.com/index.xml",
+      "zero_streak": 0
+    },
+    {
+      "id": "1point3acres",
+      "name": "一亩三分地",
+      "url": "https://www.1point3acres.com/bbs/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T07:32:05Z",
+      "last_hit_at": "2026-11-18T04:30:00Z",
+      "search_domains": [
+        "www.1point3acres.com"
+      ],
+      "note": "2026-11-22 由 P1 降为 P2：站点 403 拦截、连续零产出，让出 P1 每日源位给 banknav；升级只能人工。"
+    },
+    {
+      "id": "ecitizen",
+      "name": "电子公民论坛",
+      "url": "https://ecitizen.forum/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "crypto"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "ecitizen.forum"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "yunjumin",
+      "name": "云居民",
+      "url": "https://yunjumin.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "yunjumin.com"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-27T07:47:32Z"
+    },
+    {
+      "id": "flyert",
+      "name": "飞客茶馆",
+      "url": "https://www.flyert.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.flyert.com"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-27T07:47:32Z"
+    },
+    {
+      "id": "naixi",
+      "name": "奶昔论坛",
+      "url": "https://www.naixi.net/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.naixi.net"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-25T19:46:46Z"
+    },
+    {
+      "id": "2libra",
+      "name": "2Libra",
+      "url": "https://2libra.com/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "2libra.com"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-25T19:46:46Z"
+    },
+    {
+      "id": "free8",
+      "name": "免费吧",
+      "url": "https://www.free8.net/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.free8.net"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-27T07:47:32Z"
+    },
+    {
+      "id": "tg-okhk",
+      "name": "OKHK TG 频道博客",
+      "url": "https://tg.okhk.net/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "ai",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-16T17:30:00Z",
+      "entry_url": "https://tg.okhk.net/rss.json",
+      "zero_streak": 0
+    },
+    {
+      "id": "ozbargain",
+      "name": "OzBargain（澳）",
+      "url": "https://www.ozbargain.com.au/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "software",
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-26T14:45:14Z",
+      "entry_url": "https://www.ozbargain.com.au/feed",
+      "zero_streak": 0
+    },
+    {
+      "id": "cheapies",
+      "name": "Cheapies NZ（新西兰）",
+      "url": "https://www.cheapies.nz/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-26T12:14:58Z",
+      "entry_url": "https://www.cheapies.nz/feed",
+      "zero_streak": 0
+    },
+    {
+      "id": "mysidegig",
+      "name": "MySideGig（英区免存优惠）",
+      "url": "https://www.mysidegig.co.uk/free-money?tag=No+Deposit",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-26T12:14:58Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "topreferrals",
+      "name": "TopReferrals（英区推荐）",
+      "url": "https://www.topreferrals.co.uk/referrals",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-15T21:30:00Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "withgoddess",
+      "name": "WithGoddess",
+      "url": "https://www.withgoddess.com/",
+      "tier": "P0",
+      "entry_type": "search",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "search_domains": [
+        "www.withgoddess.com"
+      ],
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-25T19:46:46Z"
+    },
+    {
+      "id": "usdailyrewards",
+      "name": "US Daily Rewards",
+      "url": "https://www.usdailyrewards.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-26T13:30:12Z",
+      "entry_url": "https://www.usdailyrewards.com/feed",
+      "zero_streak": 0
+    },
+    {
+      "id": "budgetfitter",
+      "name": "BudgetFitter（英）",
+      "url": "https://budgetfitter.uk/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-26T12:14:58Z",
+      "entry_url": "https://budgetfitter.uk/feed",
+      "zero_streak": 0
+    },
+    {
+      "id": "bitrefill",
+      "name": "Bitrefill",
+      "url": "https://www.bitrefill.com/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "crypto",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "seagm",
+      "name": "SEAGM",
+      "url": "https://www.seagm.com/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "software",
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-26T12:14:58Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "reddit-beermoneyuk",
+      "name": "r/beermoneyuk",
+      "url": "https://www.reddit.com/r/beermoneyuk/new/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-23T19:57:07Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "reddit-beermoney",
+      "name": "r/beermoney",
+      "url": "https://www.reddit.com/r/beermoney/new/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "reddit-beermoneyglobal",
+      "name": "r/beermoneyglobal",
+      "url": "https://www.reddit.com/r/beermoneyglobal/new/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "reddit-churning",
+      "name": "r/churning",
+      "url": "https://www.reddit.com/r/churning/new/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "reddit-airdrops",
+      "name": "r/airdrops",
+      "url": "https://www.reddit.com/r/airdrops/new/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "producthunt-ai",
+      "name": "Product Hunt · AI 主题",
+      "url": "https://www.producthunt.com/topics/artificial-intelligence",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-28T07:32:05Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "taaft",
+      "name": "There's An AI For That",
+      "url": "https://theresanaiforthat.com/",
+      "tier": "P1",
+      "entry_type": "list",
+      "cadence_h": 24,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "topup-telecom",
+      "name": "数字充值 · 通信（Ding / MobileTopUp）",
+      "url": "https://www.ding.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:45:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-26T13:30:12Z",
+      "keyword_pool": "topup",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "ding.com",
+            "mobiletopup.com"
+          ],
+          "term_set": "topup"
+        }
+      ],
+      "blocked": [
+        "ding.com",
+        "mobiletopup.com"
+      ],
+      "verify_urls": {
+        "ding.com": "https://www.ding.com/promotions"
+      },
+      "note": "两域名直连 403/429（2026-11-21 实测），只做核验不抓取：优先运营商官方公告，否则每天最多 1 次浏览器开 verify_urls",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-28T07:32:05Z"
+    },
+    {
+      "id": "topup-game",
+      "name": "数字充值 · 游戏（Codashop / UniPin / Razer Gold / MooGold）",
+      "url": "https://www.codashop.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:45:00Z",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-23T19:57:07Z",
+      "keyword_pool": "topup",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "codashop.com",
+            "unipin.com",
+            "gold.razer.com",
+            "moogold.com"
+          ],
+          "term_set": "topup"
+        }
+      ],
+      "note": "Codashop 活动页路径未摸清（/en/promotions 404），暂不写 verify_urls；候选以游戏商/发行方官方公告为准",
+      "zero_streak": 5,
+      "last_zero_at": "2026-11-28T07:32:05Z"
+    },
+    {
+      "id": "topup-giftcard",
+      "name": "数字充值 · 礼品卡（CoinsBee / Cryptorefills / Recharge / OffGamers）",
+      "url": "https://www.coinsbee.com/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "software",
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:45:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "keyword_pool": "topup",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "coinsbee.com",
+            "cryptorefills.com",
+            "recharge.com",
+            "offgamers.com"
+          ],
+          "term_set": "topup"
+        }
+      ],
+      "note": "四站均可直连，但按 search_group 统一走 1 条查询；CoinsBee 博客另由 coinsbee-blog 的 rss 覆盖",
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-26T09:02:04Z"
+    },
+    {
+      "id": "topup-longtail",
+      "name": "数字充值 · 长尾（LootBar / BitTopup / Dundle）",
+      "url": "https://www.lootbar.gg/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:45:00Z",
+      "last_crawled_at": "2026-11-27T02:24:20Z",
+      "last_hit_at": null,
+      "keyword_pool": "topup",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "lootbar.gg",
+            "bittopup.com",
+            "dundle.com"
+          ],
+          "term_set": "topup"
+        }
+      ],
+      "blocked": [
+        "bittopup.com",
+        "dundle.com"
+      ],
+      "note": "bittopup 直连 403、dundle 429（2026-11-21 实测），只做核验不抓取",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T20:47:36Z"
+    },
+    {
+      "id": "coinsbee-blog",
+      "name": "CoinsBee 博客（18 站里唯一真 RSS）",
+      "url": "https://blog.coinsbee.com/feed",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "crypto",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:45:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-11-22T02:08:11Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "mykeyvans",
+      "name": "MyKeyVans 频道",
+      "url": "https://channel.mykeyvans.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-22T16:30:00Z",
+      "entry_url": "https://channel.mykeyvans.com/rss.json"
+    },
+    {
+      "id": "talk-appinn",
+      "name": "小众软件 Talk",
+      "url": "https://talk.appinn.net/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T02:12:54Z",
+      "last_hit_at": "2026-10-22T01:30:00Z"
+    },
+    {
+      "id": "ygkkktg",
+      "name": "YGKKK TG 频道",
+      "url": "https://ygkkktg.pages.dev/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-21T10:30:00Z",
+      "entry_url": "https://ygkkktg.pages.dev/rss.xml"
+    },
+    {
+      "id": "bboy-tg",
+      "name": "BBoy TG 频道",
+      "url": "https://tg.bboy.app/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-20T19:30:00Z",
+      "entry_url": "https://tg.bboy.app/rss.json"
+    },
+    {
+      "id": "wanshiwu",
+      "name": "万事屋频道",
+      "url": "https://t.wanshiwu.fyi/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-20T04:30:00Z",
+      "entry_url": "https://t.wanshiwu.fyi/rss.json"
+    },
+    {
+      "id": "zhetengsha",
+      "name": "折腾啥频道",
+      "url": "https://telegram.zhetengsha.eu.org/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-19T13:30:00Z",
+      "entry_url": "https://telegram.zhetengsha.eu.org/rss.json"
+    },
+    {
+      "id": "miantiao",
+      "name": "面条备忘录",
+      "url": "https://memo.miantiao.me/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-18T22:30:00Z",
+      "entry_url": "https://memo.miantiao.me/rss.json"
+    },
+    {
+      "id": "broadcastchannel",
+      "name": "BroadcastChannel 总站",
+      "url": "https://broadcastchannel.pages.dev/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-18T07:30:00Z",
+      "entry_url": "https://broadcastchannel.pages.dev/rss.json"
+    },
+    {
+      "id": "makerhunter",
+      "name": "MakerHunter 分享",
+      "url": "https://share.makerhunter.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-17T16:30:00Z",
+      "entry_url": "https://share.makerhunter.com/rss.json"
+    },
+    {
+      "id": "dedirock",
+      "name": "DediRock（低价 VPS）",
+      "url": "https://dedirock.com/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-10-17T01:30:00Z"
+    },
+    {
+      "id": "reddit-singaporefi",
+      "name": "r/singaporefi",
+      "url": "https://www.reddit.com/r/singaporefi/new/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T03:17:15Z",
+      "last_hit_at": "2026-10-16T10:30:00Z",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T21:40:24Z"
+    },
+    {
+      "id": "reddit-malaysianpf",
+      "name": "r/MalaysianPF",
+      "url": "https://www.reddit.com/r/MalaysianPF/new/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T03:17:15Z",
+      "last_hit_at": "2026-10-15T19:30:00Z",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T21:40:24Z"
+    },
+    {
+      "id": "reddit-phinvest",
+      "name": "r/phinvest",
+      "url": "https://www.reddit.com/r/phinvest/new/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T03:17:15Z",
+      "last_hit_at": "2026-10-15T04:30:00Z",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T21:40:24Z"
+    },
+    {
+      "id": "reddit-digitalbanksph",
+      "name": "r/DigitalbanksPh",
+      "url": "https://www.reddit.com/r/DigitalbanksPh/new/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T03:17:15Z",
+      "last_hit_at": "2026-10-14T13:30:00Z",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T21:40:24Z"
+    },
+    {
+      "id": "reddit-dubai",
+      "name": "r/dubai",
+      "url": "https://www.reddit.com/r/dubai/new/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T21:17:17Z",
+      "last_hit_at": "2026-10-13T22:30:00Z"
+    },
+    {
+      "id": "naver",
+      "name": "Naver 博客 / 咖啡厅（韩）",
+      "url": "https://search.naver.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "esim",
+        "ai"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T03:29:08Z",
+      "last_hit_at": "2026-11-28T03:29:08Z",
+      "search_domains": [
+        "blog.naver.com",
+        "cafe.naver.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "ppomppu",
+      "name": "PPomppu（韩）",
+      "url": "https://www.ppomppu.co.kr/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T02:12:54Z",
+      "last_hit_at": "2026-10-12T16:30:00Z",
+      "search_domains": [
+        "www.ppomppu.co.kr"
+      ]
+    },
+    {
+      "id": "clien",
+      "name": "Clien（韩）",
+      "url": "https://www.clien.net/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "bank"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T22:16:22Z",
+      "last_hit_at": "2026-10-12T01:30:00Z"
+    },
+    {
+      "id": "fmkorea",
+      "name": "FM Korea",
+      "url": "https://www.fmkorea.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "crypto"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T07:32:05Z",
+      "last_hit_at": "2026-10-11T10:30:00Z",
+      "search_domains": [
+        "www.fmkorea.com"
+      ]
+    },
+    {
+      "id": "ruliweb",
+      "name": "Ruliweb（韩）",
+      "url": "https://bbs.ruliweb.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "ai"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T03:29:08Z",
+      "last_hit_at": "2026-10-10T19:30:00Z",
+      "search_domains": [
+        "bbs.ruliweb.com"
+      ]
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo Japan / Yahoo US",
+      "url": "https://search.yahoo.co.jp/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "esim",
+        "ai"
+      ],
+      "lang": "ja",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-11-28T11:31:58Z",
+      "search_domains": [
+        "yahoo.co.jp",
+        "yahoo.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "note",
+      "name": "note.com（日）",
+      "url": "https://note.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "ja",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T14:06:05Z",
+      "last_hit_at": "2026-11-28T14:06:05Z",
+      "search_domains": [
+        "note.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "qiita",
+      "name": "Qiita（日）",
+      "url": "https://qiita.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "ja",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T02:24:20Z",
+      "last_hit_at": "2026-10-08T22:30:00Z",
+      "search_domains": [
+        "qiita.com"
+      ]
+    },
+    {
+      "id": "zenn",
+      "name": "Zenn（日）",
+      "url": "https://zenn.dev/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "ja",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-10-08T07:30:00Z",
+      "entry_url": "https://zenn.dev/feed"
+    },
+    {
+      "id": "pantip",
+      "name": "Pantip（泰）",
+      "url": "https://pantip.com/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "th",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T02:12:54Z",
+      "last_hit_at": "2026-10-07T16:30:00Z"
+    },
+    {
+      "id": "seedly",
+      "name": "Seedly（新）",
+      "url": "https://seedly.sg/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T05:59:35Z",
+      "last_hit_at": "2026-11-27T02:24:19Z",
+      "search_domains": [
+        "seedly.sg"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "singsaver",
+      "name": "SingSaver（新）",
+      "url": "https://www.singsaver.com.sg/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T00:16:30Z",
+      "last_hit_at": "2026-11-28T00:16:30Z",
+      "search_domains": [
+        "www.singsaver.com.sg"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "milelion",
+      "name": "MileLion（新）",
+      "url": "https://milelion.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-05T19:30:00Z",
+      "entry_url": "https://milelion.com/feed/",
+      "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。新加坡里程/信用卡站。**入口实测**：/feed/ 200 / 15.4KB / 10 条，最新 2026-11-30 04:19（StanChart Journey Card S$1,000+ 开户礼：3 股 Amazon + S$50 现金）、11-30（新航新座椅的充电选项）、11-29（Citi Rewards 旅行类交易黑名单）、11-29（KrisFlyer × Shangri-La 会籍匹配与积分换算）、11-28（AMEX KrisFlyer 卡评测）——日均 2~4 篇，3 小时一轮足够。**robots 200，但明确 `disallow: /?s=` 与 `/search/`**：用户同批给的 https://milelion.com/?s=esim 属被禁查询串，**只能人工/浏览器点看，不作抓取入口**；调度入口仍是 /feed/。站点地图在 /sitemaps.xml。**口径**：以新加坡卡与里程活动为主，金额 S$，须写清是否限新加坡居民、需本地收入或护照；卡评测/攻略不收，只收带开户礼、返现、里程加成与截止日的活动，并回发卡行官方页核。"
+    },
+    {
+      "id": "ringgitplus",
+      "name": "RinggitPlus（马）",
+      "url": "https://ringgitplus.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T02:12:54Z",
+      "last_hit_at": "2026-11-28T02:12:54Z",
+      "search_domains": [
+        "ringgitplus.com"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "soyacincau",
+      "name": "SoyaCincau（马）",
+      "url": "https://soyacincau.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-04T13:30:00Z",
+      "entry_url": "https://soyacincau.com/tag/esim/feed/",
+      "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技媒体。**实测：eSIM 标签 feed /tag/esim/feed/ 200 / 10 条**（最新 Klook 可保存未用完的 eSIM 流量 11-18、ZTE U15S 4G 随身 WiFi 9-21、GXBank App 开卖 Firsty 旅行 eSIM 7-13、Hotlink 5G 旅行 SIM 4 国无限 7-02、U Mobile 免费 7 天 ULTRA5G eSIM 试用 4-07）——标签更新约每月 1~3 条；全站 /feed 200 / 10 条是全品类流水（汽车、手机、电信政策），3 小时一轮也拉得起。**调度以标签 feed 为主、全站 feed 作补充**（标签很久无新稿时改读全站 feed 找 eSIM / 免费流量 / 电子钱包活动）。robots 200 只禁 /wp-admin/，无查询串限制（/?s= 可人工用）。**口径**：马区活动多需本地号码或 GXBank 账户，条目写清资格；金额 RM，套餐要写清有效期与流量上限。"
+    },
+    {
+      "id": "lowyat",
+      "name": "Lowyat.NET（马）",
+      "url": "https://www.lowyat.net/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "software",
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_hit_at": "2026-10-03T22:30:00Z",
+      "entry_url": "https://www.lowyat.net/news-sitemap.xml",
+      "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技/电信新闻站。**重要：robots.txt 明确 `Disallow: /feed/`、`/feed/$`、`/wp-feed`、`/*?s=`、`/search/`**——用户给的原 RSS（/feed）因此不能继续当调度入口（P2 每周一次时留下的遗留做法）。**改用**：①新闻 sitemap https://www.lowyat.net/news-sitemap.xml（200 / 6.3KB，每条带 news:publication_date，只留最近约 2 天，最新 2026-11-30 09:14）作增量锚点；②首页 https://www.lowyat.net/（200 / 807KB，SSR 直出）读标题与摘要。本轮在新闻 sitemap 上看到的相关稿：WhatsApp 旅行 eSIM 服务细节（11-30 06:14）、MCMC 公布 MySiren 十年成本、MITI 拟对外国车商立新规等。**口径**：只取带免费流量、免费 eSIM 试用、降价套餐或银行/电子钱包活动的稿；纯企业与监管新闻不收。马区金额 RM，需本地号码/账户的要写明；它在上一轮 /feed 抓取已停了很久，本轮起按 P0 每 3 小时看一次新闻 sitemap。"
+    },
+    {
+      "id": "hardwarezone",
+      "name": "HardwareZone（新）",
+      "url": "https://www.hardwarezone.com.sg/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "bank",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T22:16:22Z",
+      "last_hit_at": "2026-10-03T07:30:00Z",
+      "entry_url": "https://www.hardwarezone.com.sg/feed"
+    },
+    {
+      "id": "toolify",
+      "name": "Toolify · New",
+      "url": "https://www.toolify.ai/new",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T03:17:15Z",
+      "last_hit_at": "2026-10-02T16:30:00Z",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-25T21:40:24Z"
+    },
+    {
+      "id": "futurepedia",
+      "name": "Futurepedia",
+      "url": "https://www.futurepedia.io/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-10-02T01:30:00Z"
+    },
+    {
+      "id": "sourceforge-ai",
+      "name": "SourceForge AI",
+      "url": "https://sourceforge.net/software/ai/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-27T21:17:17Z",
+      "last_hit_at": "2026-11-20T10:30:00Z"
+    },
+    {
+      "id": "huggingface-spaces",
+      "name": "Hugging Face Spaces Trending",
+      "url": "https://huggingface.co/spaces?sort=trending",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-11-19T19:30:00Z"
+    },
+    {
+      "id": "openrouter-rankings",
+      "name": "OpenRouter Rankings",
+      "url": "https://openrouter.ai/rankings",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-11-19T04:30:00Z"
+    },
+    {
+      "id": "aideal",
+      "name": "AIDeal（韩）",
+      "url": "https://aideal.kr/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_hit_at": "2026-11-27T22:16:22Z",
+      "zero_streak": 0
+    },
+    {
+      "id": "aijp",
+      "name": "AI 精品导航（jizhiku）",
+      "url": "https://www.aijp.jizhiku.net/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-28T05:59:35Z",
+      "last_hit_at": "2026-11-27T02:24:19Z",
+      "search_domains": [
+        "www.aijp.jizhiku.net"
+      ],
+      "zero_streak": 0
+    },
+    {
+      "id": "eneba",
+      "name": "Eneba",
+      "url": "https://www.eneba.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "manual",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-20T17:21:25Z",
+      "last_hit_at": "2026-11-14T04:30:00Z",
+      "search_domains": [
+        "www.eneba.com"
+      ],
+      "manual_note": "二手游戏 key 站：卖家是第三方，活动真伪难判，只在线索出现时人工核（Hark Q4(d)）"
+    },
+    {
+      "id": "g2a",
+      "name": "G2A",
+      "url": "https://www.g2a.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "manual",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-20T20:47:08Z",
+      "last_hit_at": "2026-11-13T13:30:00Z",
+      "search_domains": [
+        "www.g2a.com"
+      ],
+      "manual_note": "二手游戏 key 站（直连 403）：卖家第三方，只人工核"
+    },
+    {
+      "id": "kinguin",
+      "name": "Kinguin",
+      "url": "https://www.kinguin.net/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "manual",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-21T00:12:51Z",
+      "last_hit_at": "2026-11-12T22:30:00Z",
+      "search_domains": [
+        "www.kinguin.net"
+      ],
+      "manual_note": "二手游戏 key 站（直连 403）：卖家第三方，只人工核"
+    },
+    {
+      "id": "g2g",
+      "name": "G2G",
+      "url": "https://www.g2g.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "manual",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-21T03:38:34Z",
+      "last_hit_at": "2026-11-12T07:30:00Z",
+      "search_domains": [
+        "www.g2g.com"
+      ],
+      "manual_note": "游戏代练/账号与 key 市场：卖家第三方，只人工核"
+    },
+    {
+      "id": "u7buy",
+      "name": "U7BUY",
+      "url": "https://www.u7buy.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "software"
+      ],
+      "lang": "en",
+      "status": "manual",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-21T07:04:17Z",
+      "last_hit_at": "2026-11-11T16:30:00Z",
+      "search_domains": [
+        "www.u7buy.com"
+      ],
+      "manual_note": "游戏币/代充市场：卖家第三方，只人工核"
+    },
+    {
+      "id": "ota-airline-esim",
+      "name": "OTA / 航司联名免费 eSIM（Klook / Trip.com / Agoda / Omio）",
+      "url": "https://www.klook.com/rewards/",
+      "tier": "P1",
+      "entry_type": "search",
+      "cadence_h": 24,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T12:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "keyword_pool": "ota_airline",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "klook.com",
+            "trip.com",
+            "agoda.com",
+            "omio.com"
+          ],
+          "term_set": "ota_airline"
+        }
+      ],
+      "verify_urls": {
+        "klook.com": "https://www.klook.com/rewards/benefit/?benefit_key=esim",
+        "trip.com": "https://www.trip.com/customer/loyalty",
+        "agoda.com": "https://www.agoda.com/press/agoda-launches-free-global-esims-for-vip-diamond-members/"
+      },
+      "note": "2026-11-21 深挖新增：显式写了 free eSIM 的 OTA 会员 / 联名入口优先（Klook Rewards、Trip.com 白金+、Agoda VIP Diamond、Omio × Kolet）；纯满减码（Klook 99% off、$1 eSIM）不收录",
+      "zero_streak": 0,
+      "last_zero_at": "2026-11-28T07:32:05Z"
+    },
+    {
+      "id": "hotukdeals",
+      "name": "HotUKDeals（英国）优惠社区",
+      "url": "https://www.hotukdeals.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.hotukdeals.com/rss/new",
+      "zero_streak": 0,
+      "note": "Pepper 家族英国站；/rss/new 直连 200、30 条/次，另有 /rss/hot 热榜 feed",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "mydealz",
+      "name": "MyDealz（德国）优惠社区",
+      "url": "https://www.mydealz.de/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "de",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.mydealz.de/rss/alles",
+      "zero_streak": 0,
+      "note": "Pepper 家族德国站；/rss/alles 直连 200、30 条/次；/rss/gruppe/<slug> 分组 feed 实测 404，用主 feed",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "dealabs",
+      "name": "Dealabs（法国）优惠社区",
+      "url": "https://www.dealabs.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "fr",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.dealabs.com/rss/tous",
+      "zero_streak": 0,
+      "note": "Pepper 家族法国站；/rss/tous 直连 200、30 条/次；免单分组 /rss/groupe/gratuit 亦 200，可补读",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "chollometro",
+      "name": "Chollometro（西班牙）优惠社区",
+      "url": "https://www.chollometro.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "es",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.chollometro.com/rss/nuevos",
+      "zero_streak": 0,
+      "note": "Pepper 家族西班牙站；/rss/nuevos 直连 200、30 条/次",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "pepper-pl",
+      "name": "Pepper.pl（波兰）优惠社区",
+      "url": "https://www.pepper.pl/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "pl",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.pepper.pl/rss/wszystkie",
+      "zero_streak": 0,
+      "note": "Pepper 家族波兰站；/rss/wszystkie 直连 200、30 条/次 2026-11-30 Zov 拍板升 P0（#25012）。他同轮给出的 eSIM 检索直达 https://www.pepper.pl/search?q=esim 实测 200 / 270KB / 140 处 esim，但该站 robots.txt 明确 `Disallow: /search`（另有 /*?search_fields=*），故不作调度入口，只在人工或浏览器核验时打开；调度入口仍为 /rss/wszystkie（robots 未禁、200/30 条）。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "pepper-nl",
+      "name": "Pepper NL（荷兰）优惠社区",
+      "url": "https://nl.pepper.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "nl",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://nl.pepper.com/rss/nieuw",
+      "zero_streak": 0,
+      "note": "Pepper 家族荷兰站（pepper.com 主域已跳 nl.pepper.com）；/rss/nieuw 直连 200、30 条/次，免费分组 /rss/groep/gratis 亦 200",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-27T23:12:35Z"
+    },
+    {
+      "id": "preisjaeger",
+      "name": "Preisjäger（奥地利）优惠社区",
+      "url": "https://www.preisjaeger.at/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "de",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://www.preisjaeger.at/rss/alle",
+      "zero_streak": 0,
+      "note": "Pepper 家族奥地利站；/rss/alle 直连 200、30 条/次 2026-11-30 Zov 拍板升 P0（#25012）。他同轮给出的 eSIM 检索直达 https://www.preisjaeger.at/search?q=esim 实测 200 / 127KB / 57 处 esim，但 robots.txt 同时有 `Disallow: /search` 与 `Disallow: */feed/`：搜索页不作调度入口（仅人工/浏览器核验），调度入口用 /rss/alle（不在 /feed/ 禁用规则内、200/30 条）。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-26T13:30:22Z"
+    },
+    {
+      "id": "slickdeals",
+      "name": "Slickdeals（美国）优惠社区 · 首页 feed",
+      "url": "https://slickdeals.net/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "software",
+        "esim",
+        "cloud"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-26T11:58:42+08:00",
+      "entry_url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1",
+      "zero_streak": 0,
+      "note": "首页 rel=alternate 官方 RSS；直连 200、25 条/次；另有 mode=popdeals 人气榜 feed",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "youtube-ddktricks",
+      "name": "DDK TrickS（YouTube 免费 eSIM 频道）",
+      "url": "https://www.youtube.com/@ddktricks",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-27T14:10:00+08:00",
+      "entry_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwvqKV96OXClu581qZZ_0Uw",
+      "zero_streak": 0,
+      "note": "channel_id UCwvqKV96OXClu581qZZ_0Uw（1.07K 订阅、115,763 总观看，2025-03-22 建号，41 支视频/30 条在架）。官方 videos.xml 实测 200（27,377 B，最近 15 条，覆盖 2026-02-03 至 2026-11-17）；裸 UA 与连续请求会间歇 503，须带浏览器 UA 并重试。更新约 1–2 条/月，以免费 eSIM 教程为主。视频简介常挂 Telegram 机器人/转售链接（t.me/ddktrick2、t.me/Ukesimbot）与第三方分销（zamesims 等），只作线索：收录必须回溯品牌官网条款，频道本身不作 source_url；标题含 Trick/Unlimited 的绕过类内容不收。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "airline-esim-partners",
+      "name": "航司 × eSIM 联名（Kolet / SAS / Air India / Sun PhuQuoc）",
+      "url": "https://www.kolet.com/",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T12:30:00Z",
+      "last_crawled_at": "2026-11-27T10:28:14Z",
+      "last_hit_at": "2026-11-25T21:40:22Z",
+      "keyword_pool": "airline_esim",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "kolet.com",
+            "flysas.com",
+            "airindia.com",
+            "sunphuquocairways.com"
+          ],
+          "term_set": "airline_esim"
+        }
+      ],
+      "verify_urls": {
+        "kolet.com": "https://help.kolet.com/en/articles/8656385-when-does-my-data-plan-start-and-what-is-the-validity",
+        "flysas.com": "https://www.flysas.com/en/travel-extras/travelesim",
+        "airindia.com": "https://www.airindia.com/in/en/maharaja-club/partner-offers/kolet.html",
+        "sunphuquocairways.com": "https://connect.sunphuquocairways.com/sg/en"
+      },
+      "note": "2026-11-21 深挖新增：Kolet 的 co-branded 子站（virginatlantic / vietnamairlines / corendon / airindia / klm 等 *.shop.kolet.com）都落在 kolet.com 下；TAROM × Ubigi 与 Virgin Atlantic、myPAL 已有独立条目，命中时先查 dedup",
+      "zero_streak": 0
+    },
+    {
+      "id": "media-event-esim",
+      "name": "科技媒体 / 音乐节 / 活动方 × eSIM 与运营商（VOXI / CNET / 媒体联名）",
+      "url": "https://www.voxi.co.uk/voxi-drop",
+      "tier": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-21T12:30:00Z",
+      "last_crawled_at": "2026-11-28T03:29:08Z",
+      "last_hit_at": "2026-11-23T22:52:39Z",
+      "keyword_pool": "media_event",
+      "entries": [
+        {
+          "kind": "search_group",
+          "domains": [
+            "voxi.co.uk",
+            "cnet.com",
+            "cnetfrance.fr",
+            "iphon.fr"
+          ],
+          "term_set": "media_event"
+        }
+      ],
+      "verify_urls": {
+        "voxi.co.uk": "https://www.voxi.co.uk/voxi-drop",
+        "cnet.com": "https://www.cnet.com/"
+      },
+      "note": "2026-11-21 深挖新增（Jun 补充线索）：音乐节 / 活动方 × 运营商免费流量与科技媒体 × eSIM 合作都必须回到官方页核实；只挂官方直链，媒体专属返利码（如 ESIMCOMPARE / CWJK257）不收录",
+      "zero_streak": 1,
+      "last_zero_at": "2026-11-28T03:29:08Z"
+    },
+    {
+      "id": "moe-one",
+      "name": "萌社区 moe.one 福利版",
+      "url": "https://moe.one/forum-4.htm",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-27T18:48:00+08:00",
+      "entry_url": "https://moe.one/forum-4-1.htm?digest=5",
+      "zero_streak": 0,
+      "note": "Xiuno 版式中文社区「萌社区」福利版（资源活动分享，174 主题 / 9 页）。无 RSS（/rss.php 404，forum-4.htm?rss 直接返回同一 HTML），按发布时间倒序的列表入口为 forum-4-1.htm?digest=5（每页 20 条，按 tid 倒序）；默认 forum-4.htm 按最后回复排序。列表里的时间只写相对值（7天前/1月前）且 <time> 无 datetime，精确到分的发布时间要从帖子页 <time datetime> 的 Unix 秒换算（北京时间）。裸 UA 直连会返回 Cloudflare 522，须带浏览器 UA 才 200。版内约九成为个人自建代理节点、机场/公益 AI 中转站、长效接码与音乐分享，且部分帖子需登录或回复后才可见；这些一律只作线索，收录必须回溯品牌官网或活动方页面核验，不得照搬论坛转述；会员专属发号（如萌社区免费域名专区，仅限社区成员）与已停发/已炸号帖子不收。",
+      "last_crawled_at": "2026-11-27T12:20:03Z"
+    },
+    {
+      "id": "1024-day",
+      "name": "1024.day 社区（Linux / 主机 / VPS）",
+      "url": "https://1024.day/",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "tier": "P0",
+      "zero_streak": 0,
+      "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
+      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。"
+    },
+    {
+      "id": "sb-sb",
+      "name": "烧饼论坛 SB.SB（AI / 域名 / 主机）",
+      "url": "https://sb.sb/",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
+      "tier": "P0",
+      "zero_streak": 0,
+      "entry_url": "https://sb.sb/rss.xml",
+      "note": "烧饼论坛 RSS：rss.xml 与 atom.xml 均 200（2026-11-29 实测，rss 50 条 / 21KB，atom 26KB），无需登录；robots 对 * 与各 AI 爬虫均为 Allow，仅 Disallow /search、/deals、/login 等账号与检索页，故走 rss.xml 不走站内搜索。feed 是全站新帖流水，闲聊占比高（签到、天气、吃啥），有价值的线索如 serv00 VPN 解封教程、DeepSeek 额度灰度、公益 AI 站与优惠码；仅作线索，收录回溯品牌官网。站内声明禁止 AI 代写回复，只读不回复、不注册发言。"
+    },
+    {
+      "id": "right-cn",
+      "name": "恩山无线论坛（极客软件 / 捡漏版）",
+      "url": "https://www.right.com.cn/forum/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.right.com.cn/forum/forum-94-1.html",
+      "zero_streak": 0,
+      "note": "Discuz! X3.5 无线/路由与数码论坛，2026-11-29 实测：首页 302→/forum/ 200、约 7s（国内站偏慢）。站内 RSS 已关闭（forum.php?mod=rss 返回自建「无线信号丢失」错误页，rss.php 404），robots 又禁 mod=guide（最新发表）与 forumdisplay 带 page=/filter=，故改用版面第一页 forum-94-1.html＝「全平台极客软件、App 黑科技与应用工具倾倒区」，带不带 UA 都 200、约 76KB（实测 2026-11-29 两次）、标题＋最后回复时间齐全；次级入口 forum-321-1.html（小黄鱼/拼夕夕/转转捡漏、踩坑）按需人工补看。主贴如洛雪音乐助手、PDF24、Seal 视频下载器等绿色版只作线索：站内多为转载/破解版，收录必须回溯开发者官网或品牌官方页，破解与激活工具不采。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "52pojie",
+      "name": "吾爱破解 52pojie",
+      "url": "https://www.52pojie.cn/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
+      "zero_streak": 0,
+      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。",
+      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "jianshan",
+      "name": "见山论坛（建站 / 资源 / 羊毛福利）",
+      "url": "https://www.jianshan.net/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.jianshan.net/rss/index.xml",
+      "zero_streak": 0,
+      "note": "LiteBBS 版式综合社区（建站技术、域名、主机服务器、资源分享、羊毛福利），2026-11-29 实测：/rss/index.xml 带浏览器 UA 200、text/xml、13.6KB（裸 UA 403，须带 UA 抓）、23 条（前 3 条是 2025 年置顶的新人报道/版规/禁政治帖，需按 pubDate 过滤）；首页与 /?mod=guide&view=newthread 也 200，但 /forum.php 路径被 Cloudflare 拦成 403 challenge，故走 /rss/index.xml。另有板块级 feed（forum-1.xml 等）与 sitemap.xml。站内以域名/建站/主机话题为主，「本周随机红包」「黑色星期五」等福利帖只作线索，收录回溯品牌官网。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "mjj-sb",
+      "name": "MJJ 全球主机交流（mjj.sb）",
+      "url": "https://mjj.sb/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://mjj.sb/?sort=post",
+      "zero_streak": 0,
+      "note": "自研版式的中文主机/VPS 交流论坛（VPS 实测、CN2/9929 线路、IDC 甄别），2026-11-29 实测：无 RSS（rss.xml / atom.xml / api 全 404），robots 为 Disallow: 空（全允许）；列表入口 /?sort=post＝新帖子 200、约 62KB、首屏 30+ 主题并带「x 分钟前」相对时间；/?sort=comment＝新评论（默认首页）。首屏即见 Almond eSIM 免费 1GB、免费 eSIM 1GB/7天 74 国、搬瓦工 45 刀/年 等羊毛帖，但约七成是站群/物理机/印度 VPS 广告帖。广告与转让只作线索，收录必回溯商家官方页，站内推广码与代理转售不采。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "linux-sb",
+      "name": "烧饼社区 linux.sb（AI 社区）",
+      "url": "https://linux.sb/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://linux.sb/index.php?sort=post",
+      "zero_streak": 0,
+      "note": "烧饼社区 LINUX.SB（AI 技术交流为主，兼主机与资源），与 sb.sb 同族但独立站点。2026-11-29 实测：无 RSS（rss.xml/atom.xml/api 404）；列表入口 /index.php?sort=post＝新帖子带浏览器 UA 200、约 164KB（裸 UA 403）、50+ 主题带相对时间（注：首页首屏混有置顶老帖，按时间过滤）；另有 sort=comment / lucky / card / red_packet。robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot/GPTBot 等训练爬虫——本站按「reference（检索引用）」用途只读、不训练、不转载大段原文，符合其声明。站内高频为公益 AI 中转站、免费 KEY、学生优惠（Gemini 学生优惠、MLH 免费 Cursor Pro）、积分抽奖；只作线索，收录一律回溯品牌官网，公益站与共享 KEY 不收录。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "crskey",
+      "name": "CrsKEY 論壇（免費資源聚集地）",
+      "url": "https://bbs.crskey.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
+      "zero_streak": 0,
+      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
+    },
+    {
+      "id": "aipromonow",
+      "name": "AI 优惠雷达（AI Promo Now）",
+      "url": "https://www.aipromonow.com/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T06:45:00Z",
+      "entry_url": "https://www.aipromonow.com/sitemap.xml",
+      "zero_streak": 0,
+      "note": "中文 AI 优惠聚合站，自带人工核验：首页统计 442 条收录 / 281 条进行中 / 本周截止 35（2026-11-29 14:40 实测）。入口实测：全站在 Cloudflare 托管挑战后面（403 响应带 cf-mitigated: challenge、「Just a moment...」5KB 页），裸 curl（默认 UA）首页与 sitemap 均 403；带浏览器 UA 则稳定 200（首页 351KB / 0.06s、sitemap 1.03MB / 0.07s，2026-11-29 各连测 3 次全过）。某轮若被重新挑战（换出口 IP 或抓取频率升高时可能），改用浏览器会话开 sitemap，不要连续重试。robots.txt 全站 Allow、仅 Disallow /api/ 并声明 sitemap；无 RSS（/feed、/rss、/feed.xml、/atom.xml 均 404，/rss.xml 为 410）。主入口走 sitemap.xml：200 / 1.03MB / 0.07s / 5582 个 loc，其中 3077 条为 /promos/ 链接（中英成对，约 1540 条），带 lastmod，2026-11-29T06:29Z（北京 14:29）仍在增量更新，按 lastmod 比对即可捞出新条目与改价条目。列表页 /deals 也能 SSR 直读（25 条/页、?page=1..19、共 442 条），但默认是站内推荐序不是时间序，故以 sitemap lastmod 为准。/api/promos 虽返回 200 JSON（119KB），robots 明确 Disallow /api/，不采。详情页 SSR 结构完整：适用套餐、参与条件、领取截止（如「2026-12-15」）、领取步骤与官方来源链接，可直接引用事实。内容以 AI 订阅折扣、免费额度、体验卡、重置卡为主（Claude Guest Pass 7 天、Cursor/Qoder/OpenRouter/智谱 GLM、天翼 Xing4.1-Preview 10 亿 Tokens），与本库 ai/software 重叠度高；只作线索与事实来源，金额、资格与截止一律回溯品牌官方页。站内「社区核验 4575」等为社区指标，不作优惠价值依据。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T19:15:07Z"
+    },
+    {
+      "id": "itimo",
+      "name": "ITIMO 创新库（AI 资源 / 活动教程 / 软件工具）",
+      "url": "https://www.itimo.cc/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T06:45:00Z",
+      "entry_url": "https://www.itimo.cc/",
+      "zero_streak": 0,
+      "note": "个人技术资源库（页脚蜀ICP备2020031578号-2），栏目为 AI资源 / 活动教程 / 软件工具 / 精选开源项目 / AI工具导航；2026-11-29 实测首页「最新文章」10 条，日期 2026-11-25～11-28。入口：全站 SSR HTML，不带 UA 也 200（首页 117KB，1.1–1.8s）；无 RSS（/feed、/rss.xml、/feed.xml、/atom.xml 全 404）、无 API（/api/* 404）；robots 全站 Allow（Sitemap 行误写成 itimo.cc//sitemap.xml，双斜杠无碍）。sitemap.xml 534 条（527 篇 /post/）但不带 lastmod，只能按 post id 增量：id 自增且越大越新（最新 /post/111730、111729…），记下本轮最大 id 即可。分栏目列表 SSR 按日期倒序：/activity-tutorial（14 条/页，最贴合本库：URnetwork 家宽 0 成本、千问办公限时 1 月会员、讯飞白送 10 亿 token）、/ai-resource（15 条/页）、/software-tools，均有 ?page=N 翻页。正文极短（一段介绍 + 「访问地址」外链），只作线索入口，收录须开官方页核金额、截止与资格。站内混有娱乐与导航内容（云吸猫、手相术、系统镜像下载），与优惠无关的跳过；另有本站「优惠星图」与「AI 优惠雷达」的推介文（2026-11-27/11-28，337/430 阅读、评分 4.1），属互推，不作收录依据。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-29T19:15:07Z"
+    },
+    {
+      "id": "yidinghuiziyou-alpha",
+      "name": "一定会自由 · Alpha 线报局（推特套利情报）",
+      "url": "https://yidinghuiziyou.com/alpha/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://yidinghuiziyou.com/alpha/",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接进 P0。站点是个人独立开发者的“公开试验田”（作者 X @JTao1994），优惠相关的是「商业 → 线报局 /alpha/」：AI 实时监控推特高价值博主后结构化提炼的套利情报，不是人工选品。实测（2026-11-30 04:04，新加坡时间）：全站 HTML 在 Cloudflare 托管挑战后面——裸 curl（带浏览器 UA 也试过）首页 / alpha / feed / rss.xml 全 403「Just a moment...」5.6KB；只有 robots.txt（72B，全站 Allow）、sitemap.xml（200 / 695KB / 5421 个 loc，其中 2073 条为 /alpha/ 详情，只适合一次性回捞历史，详情页同样要浏览器、不适合逐条增量）、feed.xml（200 / 20KB / 28 条，但只是博客文章 RSS，不含线报）能直连。**抓取必须走浏览器会话**（browser_navigate 打开列表页再读快照）。列表页 /alpha/ 共 2072 条、104 页、每页 20 条，服务端直出（快照即可读到标题+完整摘要+类型+紧迫度），筛选参数可用：?type=直接套利 / 基建红利 / 流量红利 / 新词热词，?date=1d|3d|7d，?urgency=critical|high|medium|low，?page=N。近 7 天实测：直接套利 14 条、基建红利 18 条（约 4-5 条/天），含量为 TradingView / Raycast / ElevenLabs / Grok / Adobe / Kling / Renoise / ZenMux / Qoder 等 AI 订阅限时折扣与免费额度重置。**列表页只有摘要，没有官方链接**：详情页 /alpha/<id>/ 才给「查看原文 ↗」（原始推文）+ 官方页 / GitHub / 目标站外链，以及套利逻辑、执行门槛、时间窗口、起步成本、分步操作，收录必须进详情页拿官方链接回溯核价。噪声控制：流量红利（平台政策、SEO 空白词）与新词热词（模型发布新闻）与本库无关，只看直接套利 + 基建红利；同一促销会被拆成多条（TradingView 黑五 4 条、Renoise 2 条），按 dedup_key 合并。情报源本身与 x-deals 有重叠（都来自 X），它的增量价值在已过滤+已结构化+带官方链接，金额与截止仍以品牌官方页为准。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "taofai",
+      "name": "taofai AI指南站（免费 GPU / VPS / API 实测库）",
+      "url": "https://taofai.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "ai",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://taofai.com/feed.xml",
+      "zero_streak": 0,
+      "note": "中文「实测型」免费资源库（2026-11-30 实测）：首页自述 314 条已核实资源（免费 GPU 19 / 免费 VPS·云服务 106 / 免费 API 154 / eSIM 与境外号 31）+ 78 篇实测玩法 + 94 条额度哨兵事件，每日滚动复核（11-29 复核 194 条），每条标「本站实测」或「官方核实」，并写明额度、是否绑卡、验证日期，过期下架、缩水标注——与本库 cloud / ai / esim 三类的收录口径高度一致，且核实标注方式值得借用。入口：feed.xml 直连 200（带不带 UA 都是 200，21.7KB），30 条/次；2026-11-30 00:00 最新一条，覆盖 11-28~11-30 三天，节奏约 10 条/天，含 FiberState 黑五独服、DartNode 闪购、E2B 新号 $100 沙盒额度等（多为官网核实的具体档位）。feed 只有标题+摘要，档位/截止以文章页与品牌官方页为准；「额度哨兵」（Codex / Claude 官方重置记录）属事件记录，不作优惠收录。 首抓回看 30 天只命中 feed 里的 30 条（feed 本身就是近 3 天），成本可控。 2026-11-30 Zov 拍板升 P0（#25012）：feed 30 条覆盖约 3 天、日均约 10 条，3 小时一轮只会看到同一批 30 条里的新增，抓取成本不变。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "doctorofcredit",
+      "name": "Doctor of Credit（美国银行开户 / 信用卡奖励）",
+      "url": "https://www.doctorofcredit.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://www.doctorofcredit.com/feed/",
+      "zero_streak": 0,
+      "note": "美国最老牌的银行开户礼 / 信用卡奖励独立博客（非搬运，逐条附条款与州限制）。实测（2026-11-29）：/feed/ 直连 200（带不带 UA 都过，75.8KB），15 条/次，最新 2026-11-29 17:10、最旧 11-27，日均约 5-8 条。近期条目以 Visa/Mastercard 礼品卡促销、网购返利门户加成为主（Office Depot 买 $300 Visa GC、Costco Netflix 礼品卡 $100 卖 $89.99、Chewy 返现最高 30%），银行开户礼与信用卡史高在站内 /bank-account-bonuses/ 与 /credit-card-bonuses/ 两个常驻页。收录注意：全部为美区（需 SSN/ITIN 与美址），本库 bank 分类已有 uscardforum / reddit-churning 覆盖，此源的价值在「账面数字 + 截止日 + 条款」齐全，可用于核对与本库美区银行条目的金额与期限。 首抓回看 30 天只命中 feed 里的 15 条，成本可控。",
+      "last_crawled_at": "2026-11-29T22:18:13Z",
+      "last_hit_at": "2026-11-29T22:18:13Z"
+    },
+    {
+      "id": "freetierfinder",
+      "name": "Free Tier Finder（AI / 开发工具免费档与促销核实库）",
+      "url": "https://freetierfinder.com/",
+      "tier": "P1",
+      "entry_type": "rss",
+      "cadence_h": 24,
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://freetierfinder.com/feed.xml",
+      "zero_streak": 0,
+      "note": "英文「逐条去厂商官方页核对」的免费档 + 促销 + startup credits 目录（2026-11-30 实测）：首页自述 432 个已核实免费方案 / 131 个免绑卡 / 102 个进行中促销 / 28 个分类（AI Chat、AI Coding、AI Image/Video/Audio、Dev Hosting、Database、Email、Design、Automation、Analytics、AI Agents），另有「No card needed」「Ending soon」清单（Fish Audio 11-30、Windsurf 12-04、Google AI Pro 12-31）与 Black Friday 专题（38 条，逐条在厂商页核对，本周新增 14 条），Last updated 2026-11-28。入口：feed.xml 直连 200（无 UA 也过，281KB），534 条、最新 2026-11-28 12:00，条目日期是「最近核实日」，约 10-12 条/天滚动。feed 的 item 就是产品条目（如 You.com API free plan、WordPress.com 年付 25% 折扣），标题即优惠要点，具体额度/限制/是否绑卡在条目页；收录以官方页为准，注意「免费档」不等于「限时优惠」，本库按真正免费 / 免费试用分别归类。 首抓回看 30 天会命中 feed 里全部 534 条（多数是较早核实的常驻免费档），只取 7 天内新增或改价条目，其余按标题与已收条目比对后跳过。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "freetokens-custats",
+      "name": "Free AI Credits（custats）免费 AI 额度与计划目录",
+      "url": "https://freetokens.custats.info/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://freetokens.custats.info/feed.xml",
+      "zero_streak": 0,
+      "note": "免费 AI 额度 / 学生与 OSS 计划 / startup 计划目录（custats 同族产品，另有 free-llm-models 与 AI 用量追踪）。2026-11-30 实测：293 条在架 offer + 66 条已过期归档，站内可筛 API providers / Coding / Image / Voice / Video / Startup programs / Student / OSS program / Community only，排序「Recently checked / Latest added / Expiring soon」，页脚显示站重建于 2026-11-29 18:29 UTC。入口：feed.xml 直连 200（无 UA 也过，150KB），293 条、最新 2026-11-29 00:00、最旧 09-27，约 5-8 条/天。条目多为厂商免费额度条款（如 OpenAI API 数据共享每日 25 万-100 万 token），属长期免费档而非限时促销，与 freetierfinder 部分重叠，P2 周巡一次足够；收录时按官方条款核额度上限与资格，社区专属（Community only）条目不收。 首抓回看 30 天会命中全部 293 条常驻条目，只取近期核实/新增的少量条目。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "hustlermoneyblog",
+      "name": "Hustler Money Blog（美国银行 / 信用卡开户奖励）",
+      "url": "https://hustlermoneyblog.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "http://feeds.feedburner.com/hustlermoneyblog/",
+      "zero_streak": 0,
+      "note": "美国银行开户礼 / 信用卡返现 / 券商奖励博客，与 doctorofcredit 同类但覆盖面偏向中西部地方银行（Bank of Colorado $500/$750 支票与商业账户等）。2026-11-29 实测：官方 rel=alternate 指向 FeedBurner 代理（http，非 https），直连 200（无 UA 也过，246KB），但 feed 只保留最近 10 条、最新 2026-11-27 17:12，回看窗口约 2-3 天，因此定 P2 周巡、靠站内 /bank-bonuses/ 常驻页兜底；若周巡常被 10 条上限截断，改为浏览器开常驻页按日期倒序。美区口径同 doctorofcredit（需 SSN/ITIN + 美址），收录前核对官方条款与是否限州。",
+      "last_crawled_at": "2026-11-29T22:18:13Z",
+      "last_hit_at": "2026-11-29T22:18:13Z"
+    },
+    {
+      "id": "airdropnxt",
+      "name": "AirdropNxt（空投 / 测试网 / 领取任务）",
+      "url": "https://airdropnxt.com/",
+      "tier": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "crypto"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-29T19:30:00Z",
+      "entry_url": "https://airdropnxt.com/feed/",
+      "zero_streak": 0,
+      "note": "加密空投与测试网任务聚合站。2026-11-29 实测：/feed/ 直连 200（无 UA 也过，39.6KB），只 10 条、时间跨度 11-16~11-28，出稿稀疏（约 1-2 条/天，遇到大空投会连发），故定 P2 周巡；条目为项目名 + 领取条件/教程（Entropy、Melee、Variational、FLOP Testnet、Trust Wallet 等）。风险口径：空投类一律标「待核实」并注明需自备 gas、需 KYC 或需交互成本，签名/授权钓鱼链接不收；只作线索，主奖池与截止回到项目官方公告核对。 连接不稳：2026-11-30 连测 3 次有 1 次直接连不上（curl 7，47ms 内被拒），另两次 200/0.4-0.6s，抓取失败重试一次即可，不要当成死链。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "aideal-aggregator-bgs",
+      "name": "AI 优惠聚合器（buguoshixc，国内外大模型免费额度）",
+      "url": "https://buguoshixc.github.io/ai-deals-aggregator/",
+      "tier": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T19:40:00Z",
+      "entry_url": "https://buguoshixc.github.io/ai-deals-aggregator/sitemap.xml",
+      "zero_streak": 0,
+      "note": "中文「AI 优惠聚合器」（GitHub Pages 静态站，2026-11-30 实测）：53 条优惠卡片 + 51 条 SaaS 折扣（国内 30 / 国外 23，力度四档，含「即将到期 34」「学生 13」「开发者」筛选），自述每日核对、官方直链、零付费推广，另有「变化雷达 · 线索 · 未核验 3+ 条」区把自己未核验的线索单列——这一点值得学。首页与 sitemap.xml 均直连 200（无 UA 也过；sitemap 88KB / 438 个 loc / 全带 lastmod，2026-11-29 仍在更新），/feed.xml 是 Atom 变更观察日志（40 条，2026-10-05 起，文案明确「不再收录≠优惠失效」），只适合当变更提醒，不作收录依据。列表页 SSR 可读（卡片含额度、适用身份、国内可用性）；内容多在国产模型免费额度（百度千帆 100 万 tokens、智谱、火山引擎、讯飞、MiniMax、扣子 Coze）与 OpenRouter 免费模型，正好补上本库 ai 分类偏海外的空档。收录一律回溯厂商官方页，站内「线索 · 未核验」条目须自行核实。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
+    },
+    {
+      "id": "server-map",
+      "name": "サーバーまっぷ（日本 レンタルサーバー·VPS 总价比较与活动一览）",
+      "url": "https://server-map.com/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "ja",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://server-map.com/guide/campaign-ichiran/",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。日本独立运营的租用服务器/VPS 比价站（首页自述 20 社 74 プラン、90 篇文章、确认日 2026-11-26），页面标注广告与「税込」。**优惠本体在 /guide/campaign-ichiran/**（キャンペーン一覧）：按截止日排序的活动表，实测读到 XServer ビジネス 2026-12-09 17:00 初期费用 0 円、XServer VPS クラウド 2027-01-27 17:00 期间 3 个月延长、ColorfulBox 黑五 2026-11-24 11:00~12-08 23:59 首期 55%OFF（BOX2 36 个月 月 436 円）+ WordPress 迁移代行 0 円（优惠码 WPMOVEBF26），已结束活动单列并写明结束时刻——正是本库 cloud 分类要的「金额 + 截止 + 契约条件」。**增量锚点**：①/guide/ 文章一览按日期倒序（实测最新 2026-11-24 一批，共 90 篇）；②/log/ 更新履歴是带日期的变更日志（「某社月额 970→1,089 円」「ConoHa WING 从活动一览移除」这类都记），判断是否真有变动看这里；③sitemap-index.xml→sitemap-0.xml 约 100 条 loc 但**不带 lastmod**，不能当增量依据。**实测与注意事项**：robots.txt 200、`User-agent: * / Allow: /`；全站 SSR（Astro 输出，不带 UA 也 200），无 RSS（首页无 feed link，/feed 系列未挂），带不带浏览器 UA 都直连可读，无需浏览器。「動画·本·AI」栏目是 Abema/TSUYATA/スカパー! 等日本订阅服务的价格与退会，属 software 线索，收录前回溯各社官方页核价与期限。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "hostlist-kr",
+      "name": "Hostlist（韩国 호스팅/VPS 料金比较库）",
+      "url": "https://hostlist.kr/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "ko",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://hostlist.kr/vps",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。韩国国内的托管/VPS 费率比较库（首页自述已登记 1,368 个 plan，覆盖 웹호스팅 / VPS·클라우드 / 베어메탈 / 스토리지 / 데이터베이스 / 게임서버 / 봇·앱 / GPU / 코로케이션），按**公开定価（정가）月额**排序，不标活动价。**实测入口**：分类页 SSR 可直读（带浏览器 UA 的 curl 即拿到正文，无需浏览器）；/vps 输出「등록된 플랜 1,368개 중 일부」按价格升序的前 20 条（AWS EC2 t4g.nano 月 3,015 円、HostHatch NVMe 2GB 5,901 円…），/web 与 /use/*（如 /use/first-blog）同样 SSR 并给出最便宜 50 个 plan——韩国免费/超低价主机就藏在这里（닷홈 무료호스팅 月 0 円、카페24 뉴아우토반 절약형 500 円、닷홈 1.5G 1,000 円）。**增量注意**：站点是 Vite SPA + 预渲染（首页外壳仅 7.5KB，正文由 server/prerender.ts 预渲染），sitemap.xml 有 2,386 条 loc 但 **lastmod 全为 2026-10-27（构建日），不能用来判新旧**；没有 RSS、没有日期流，只有 /notice（공지，实测近乎空）与 /board（게시판，实测 2 篇长文）。因此按「plan 名称 + 定価」集合比对做增量：抓到新 plan 或价格变动才算 hit。**robots 明确 Disallow /search、/compare、/api/、/go/、/ad-click 与 /*?src=**，站内数据接口走的是被禁的 /api/v1/plans，不得调用，只能用预渲染 HTML。收录口径：只取免费或明显低于市场的 plan（免费虚拟主机、0 円 체험、月数百円级），并回溯商家官网核实时效、是否需实名/本地卡、是否限韩国境内。",
+      "last_crawled_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "discountesim",
+      "name": "Discount eSIM（eSIM 折扣码与比价博客）",
+      "url": "https://discountesim.com/blog/promo-esim",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://discountesim.com/promo-codes",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定的地址是 https://discountesim.com/blog/promo-esim，实测该页是 2026-10-02 定稿的静态长文（列 Roamic / Stellar Esim / eSIM.sm / Airalo / Orange Travel / LinkeSIM / eSIM For Travels 的 MyBestSim 折扣码，10%~20%），内容几乎不变，故**调度入口改用同站 /promo-codes**（页面自述「verified & refreshed continuously」「Expired coupons are removed from the ranking」，实测 200 / 58KB，含按折扣排序的现行码与兑换步骤），原地址只作补充阅读。**实测**：Next.js SSR，带浏览器 UA 的 curl 即拿到正文，无需浏览器；robots.txt 200 全站 Allow（仅禁 /private/、/admin/、/api/）并声明 sitemap；**无 RSS / Atom**（/feed、/rss.xml、/blog/feed 全 404）；sitemap.xml 只有一行 loc 指向 /sitemap_fr.xml（名字带 fr，实际是全站 91 条 URL），其中博客文章带各自真实 lastmod（/blog/esim-voucher 2026-11-29T01:27Z、/blog/mobimatter-esim 2026-11-26T01:32Z），可用来回捞新文；/blog 列表按日期倒序（11/30 Billion Connect、11/29 eSIM Voucher…，日均约 1 篇）。**注意**：绝大多数文章是「How to…」类 SEO 教程，只有标题含 promo code / coupon / discount / voucher / free trial 的才看；文中折扣码由第三方比价站 MyBestSim 背书，收录前须在对应服务商结算页核验码是否仍可用、折扣上限与适用套餐，码失效或仅限首单要在 conditions 写明。",
+      "last_crawled_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "technovice",
+      "name": "TechNovice（瑞士科技/eSIM 实测与折扣码）",
+      "url": "https://www.technovice.net/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "esim",
+        "ai",
+        "software"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://www.technovice.net/blog-feed.xml",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。Wix 站点（自述「Independent Swiss tech publication」，主题 AI / 网络安全 / eSIM，结论多以实测表格给出）。**入口实测**：首页 <link rel=alternate type=application/rss+xml> 自带 https://www.technovice.net/blog-feed.xml，直连 200 / 16.5KB / 20 条，最新 Fri 27 Nov 2026 16:54 GMT，节奏约每周 3~5 篇。robots.txt 200、`Allow: /`（只禁 /*?lightbox=），并显式 Allow 了 GPTBot / ClaudeBot / PerplexityBot 等 AI 抓取器。**本轮高价值条目**：Yesim Promo Code November 2026（4 个码在结算页实测、最高 20%OFF）、eSIM Coupon Codes November 2026（Saily / Orbit Mobile / Nomad）、Holafly Rabattcode NOVICE（eSIM 5%、Plans 10%）、eSIM Speed Index Q4 2026（14 国 268 次测速）、Best eSIM for Europe / Travel / Germany / Austria / Portugal——正好补本库 esim 分类的「欧区实测 + 现行码」。**注意**：Wix 的 blog-feed.xml 只留最近 20 条，3 小时一轮足够；要回捞更早文章用 sitemap 的 blog-posts-sitemap.xml（带 lastmod）；同一篇会出英/德两版（偶尔还有德文独立稿），按 dedup_key 合并并保留德语版作欧区证据。金额、折扣与码一律以各服务商结算页复核后写。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "esimaddict",
+      "name": "eSIMAddict（eSIM 按每 GB 比价 + 已核验折扣码）",
+      "url": "https://esimaddict.com/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://esimaddict.com/",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。独立 eSIM 比价站：读取 113 家服务商的实时目录、509,111 个 plan、240 个目的地，按**每 GB 实价**排序（首页自述「Re-read daily at 03:45」「No markup / No paid placement」，页脚写「509,111 plans priced by the gigabyte … read November 30, 2026」）。**实测入口**：首页 SSR 直读（curl 带浏览器 UA 即 200 / 273KB，无需浏览器），一页给三样东西——①「Cheapest gigabyte right now」（日本 0.01/GB、黑山 0.04、土耳其/英国/越南 0.05）与各大洲最便宜 GB 榜；②「Codes we checked」95 个现行码 / 113 家（逐码带核验日：Bidaiesim、BuyUKeSIM、eSIMno、eSIMPal、Inbox eSIM、Keep On Roaming、LibrePass、ShrimpToast、Simbly、Tutu eSIM、ViraSIM 均为 26 Nov 结算页实测；另 18 家标「Also read, nothing live」）；③方法学与「哪些 plan 不给 GB 单价」的说明。**抓取坑（2026-11-30 实测）**：①`/feed/` 与 `/?feed=rss2` 一律 nginx **403**（浏览器 UA、Googlebot UA、Accept: application/rss+xml、Referer 全试过，返回 146~548B 的 403 页）；②`/deals/`（页脚「Promo codes」指向的折扣页）**不响应**：curl -m 30 与浏览器直接导航均在 60 秒内未 commit，点站内 Deals 链接同样；③`sitemap_index.xml` 读取超时。因此只把首页当入口；若某轮首页也超时，隔一轮再试、必要时用浏览器开首页读快照，**不要连发同样请求**。robots.txt 200：Disallow /wp-admin/、/go/（它所有购买按钮的联盟跳转）、/wp-json/、/*?sort=、/*?data=、/*?dur=——**/go/ 禁止抓**，收录只能指服务商官网原页。**用法**：本库要的是「某目的地每 GB 最低价 + 哪位服务商 + 可用码」，首页给的正是这个；它不写活动截止与门槛，写条目时金额、名额、有效期须回服务商结算页核。",
+      "last_crawled_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "himiao-picks",
+      "name": "HIMIAO Picks（中美科技比价 / 免费领取 / 已核验好价）",
+      "url": "https://himiao.cc/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "esim",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://himiao.cc/deals/",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。同品牌两处站点：himiao.cc 是 HIMIAO Picks（美国 vs 中国同款价差、免费领取、好价与购买指南，中英双语），himiao.ai 是 AI 新闻站。**入口实测**：全站 SSR（静态输出，首页 148KB 直读，无需浏览器）。/deals/ 明写「Deals we've verified — Price drops we checked ourselves. Each hangs on a card and disappears when it expires」，实测 7 条在架（Amazon Echo Dot 2026 美国黑五 50%OFF $49.99（原 $99.99，11-28 08:30 核）、Suunto Run 40%OFF 等），每条带「Checked MM-DD HH:MM」核验时刻；/freebies/ 共 267 条免费领取；首页「Today's picks」每天 00:00 换一批（11-30 批：Nothing Phone (4a) Pro 17%OFF）；另有 /black-friday/（黑五专页，横幅写 VPS、手机套餐、AI perks 与科技好价）、/calendar/（特卖日历）、/price-gap/、/freebies/weekly/。**RSS 不可用（实测）**：/feed.xml 301 跳到 himiao.ai 的 AI 新闻 feed（40 条 AI 讯息，与本库无关）；/deals/feed.xml 返回 200 但**空频道、0 条**；/rss.xml、/feed/ 均 404——所以只能按 list 抓页面。robots.txt 200：Disallow /search/、/en/search/、/*?q=（搜索）、/api/、/go/（联盟跳转）、/me/、/login/、/admin/；sitemap-index.xml 1,592 条 URL 但不带 lastmod，只能靠列表页顺序与「Checked」时刻判新旧。**口径**：本站偏消费电子（手机、耳机、NAS、充电器），与本库六类重叠的是 eSIM/手机套餐、AI perks、VPS 与免费领取；纯硬件单件折扣不收（同 Pepper 家族口径）。金额与折扣率照抄卡片，下单前仍回商家页核实时价与库存。",
+      "last_crawled_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "41vps",
+      "name": "VPS 活动雷达（41vps，LET/LEB 优惠聚合 JSON）",
+      "url": "https://41vps.com/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://41vps.com/data/deals.json",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0。中文 VPS 活动聚合站（首页自述「自动汇总公开渠道的 VPS 优惠活动，标注折扣力度、循环折扣与库存状态」，数据源 LowEndTalk Offers + LowEndBox）。**入口实测（首选）**：https://41vps.com/data/deals.json 直连 200 / 229KB / content-type: application/json / access-control-allow-origin: *，结构为 {source, generated_at, count, by_source{let,leb}, records[]}；2026-11-30 06:24 UTC 读到 generated_at 2026-11-29T20:29:27Z、count 103（LET 84 / LEB 19）。每条记录字段可直接入库：thread_id / source / provider / title / url（原帖）/ vendor_url（商家活动页）/ author / posted / age_days / age_status / availability（在售·售罄·补货中·部分售罄·待确认）/ replies（含 vendor_reply_count 与 evidence 原文）/ event_type（black_friday 等）/ discount{strength, percent_max, recurring, codes, extras} / specs{vCPU·RAM·存储·带宽·CPU 型号} / prices[{amount,currency,cycle}] / flagship_price / locations / stock_hints / confidence / score / annual_eur。首页把同一份数据内联在 <script type=\"application/json\" id=\"deals-data\"> 里、表格由 JS 渲染（SSR 的表格体为空，直接读 HTML 拿不到行），所以**读 JSON 而不是读首页**。**注意**：①数据每日刷新一次（观测 generated_at 11-29 20:29 UTC，首页显示「生成于 2026-11-29 20:29 UTC」），3 小时一轮多半是同一份，用 generated_at 与 thread_id 集合比对，未变则 --mark-done；②它是二手聚合层，vendor_url 与 url 必须回溯商家活动页核价、库存与是否需实名；③「待确认」不等于有货，条目里照写；④robots.txt 200、`Allow: /`，JSON 未被禁。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "id": "dealdoktor",
+      "name": "DealDoktor（德国 优惠社区）",
+      "url": "https://www.dealdoktor.de/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "de",
+      "status": "active",
+      "added_at": "2026-11-30T14:45:00+08:00",
+      "entry_url": "https://www.dealdoktor.de/feed/",
+      "zero_streak": 0,
+      "note": "Zov 于 2026-11-30 指定接入 P0（2026-11-26 那次因「与 mydealz 高度重复」未挂源，本轮按指示接入）。德国老牌优惠社区/博客（WordPress）。**入口实测**：`/feed/` 直连 200 / 193KB / **10 条/次**，最新 Sun 29 Nov 2026 19:15 GMT，发帖间隔约 15 分钟（19:15 / 19:00 / 18:45 / 18:30…），**3 小时一轮只看 10 条会漏**，需按页回补：`/feed/?paged=2`、`/feed/?paged=3` 实测各 200、各 10 条（起点 17:15 / 15:38），三页约覆盖 4 小时，抓完再判。robots.txt 200：禁 /search/、/tag/、/shops/、/goto/、/go/、/members/、/coupon/ 等，/feed/ 与 /deals/ 未禁；首页 <link rel=alternate> 亦声明该 feed。**别踩的坑**：`/deals/feed/` 与 `/feed/deals/` 看着像分类 feed，实测返回的是 **220KB 的 JPEG 字节流**（不是 feed），不要拿它当入口；`/feed/?post_type=deal` 与 `/feed/` 同一份。**内容与口径**：全品类德国羊毛流水（11-29 一批：Vodafone 网络 45~100GB 5G 月 6,99 €、100GB 9,99 € 每月可解约、Verivox 车险换保 + 60 € 代金券、WhatsApp 每日代金券、Netflix/Disney+/RTL+ 打包 17,50 €、GRATIS 试用（Geld-Zurück），也有 McCain 薯条、阅读灯、音乐剧票这类日用杂货）。**只挑本库六类**（手机套餐/eSIM、银行与换保返现、流媒体与软件、AI 额度、云与 VPS、Crypto），日用杂货与单件折扣不收；德区条目区服标 [德区]，金额为 € 含税价，「monatlich kündbar」这类可解约条件写进 conditions。",
+      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_hit_at": "2026-11-30T09:01:19Z"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "esimtao",
+      "name": "EsimTao（eSIM 比价 + 免费试用 / 0 月租保号 / 折扣码总览）",
+      "url": "https://esimtao.com/",
+      "categories": [
+        "esim",
+        "software"
+      ],
+      "lang": "zh",
+      "entry_url": "https://esimtao.com/zh/deals/free-trials",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文 eSIM 比价站（页头自述 Loaded 6208 Plans、2026-11 Verified）。**实测入口**：/zh/deals/free-trials（200 / 108KB，SSR 直出，带浏览器 UA 的 curl 即拿到正文，无需浏览器），计数器写「🎁 12 Free · 💳 6 Card/OTA · 🎟️ 6 Promo」，逐条列 Nomad 1GB 体验包（81 目的地）、Roamless $1.25~$5.00 启动金（160+ 国）、Eskimo 500MB / 130 国 / 2 年、Red Bull Mobile 100MB~1GB（码 TRAVELDEALZ）、GigSky × Visa 最高 3GB / 15 天，每条带「2026年核验有效」标注；同级 /zh/deals 是总览（12 Free / 6 Card/OTA / 6 Promo + 0 月租保号卡 giffgaff +44 / Club SIM + eSTK 写卡教程），保号与硬件线索都在这里。**抓取**：robots.txt 200、`User-agent: * / Allow: /`，只禁 /.env、/.git/、/*.map、/api/orders 与带 search/sort/view/price_min/price_max/kyc/hotspot 的查询参数，故只抓干净路径、不要附 ?sort= 一类参数；**无 RSS**（/feed、/rss、/zh/feeds 全 404）；sitemap.xml 491KB、另有 sitemap-zh.xml，带 lastmod，可一次性回捞历史，日常增量看列表页顺序与「核验」标注。**口径**：页面自述「2026 全网验证」，但额度、目的地数与有效期一律回服务商官方条款核；含号卡（+44 / Club SIM）按 9 维参数核查后再入库。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "esimguide",
+      "name": "eSIM Guide（免费 eSIM 与已核验折扣码）",
+      "url": "https://esimguide.com/",
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "entry_url": "https://esimguide.com/deals",
+      "note": "Zov 于 2026-11-30 指定 /free-esims 接入 P0（#25590）；实测同站 /deals 更适合做调度入口，两者都留。**入口实测**：/deals（200 / 295KB，Next.js SSR，带浏览器 UA 的 curl 即拿正文）页头写「19 Active Deals · 50% Max Savings · 18 Providers」，逐条列 Wanderly 10%（码 ESIMGUIDE）、Roamix 10%、Saily 5%、Skyalo 5%、LightSIM 10%（首单）、AirPlans 10%（每人一次）、MyEsimGlobal 20%、Orbit Mobile 20%、RedteaGo 5%、HiRoaming 10%（仅续单）、ESIM.DOG 5%、Esimatic 10%，并标「No Expiration / First purchase only / Selected plans only」；用户指定的 /free-esims（200 / 379KB）按目的地列免费额度——GigSky 最高 500MB / 3–7 天 / 173 国、Roamless 最高 625MB / 无过期 / 164 国、Wanderly 最高 500MB / 1–7 天 / 101 国，页面自述「read from each provider's live plan feed」。**抓取**：robots 200 全站 Allow，但 **Disallow /go/（它的联盟跳转）与 /api/md/**，收录只能指服务商官网；**无 RSS**（/feed、/rss.xml、/atom.xml 全 404）；sitemap.xml 483 条 loc，其中 82 条带真实 lastmod，可回捞新文。**口径**：码由本站于结算页实测，仍须在下单前于服务商结算页复核可用性、折扣上限与是否仅限首单；免费额度按国家不同，条目必须带目的地，本站为北美视角，欧区码要在服务商页核可用区。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "kostenlos",
+      "name": "Kostenlos.de（德区免费/低价与银行奖励总站）",
+      "url": "https://www.kostenlos.de/",
+      "categories": [
+        "bank",
+        "esim",
+        "software",
+        "ai"
+      ],
+      "lang": "de",
+      "entry_url": "https://www.kostenlos.de/post-sitemap.xml",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）；同日 #25662 再拍板：入口从 /gratis-esim 单页扩到整站相关栏目，/gratis-esim 留作对照。**入口实测**：主站 post-sitemap.xml（200 / 405KB / 783 条 URL，全部带 lastmod，2026-11-30 09:00 UTC 仍在刷新）——这站每天多个整点都会更新部分页面的 lastmod，按「lastmod + 新增 URL」判增删最省事；/gratis-esim（200 / 209KB）是 2026-05-24 定稿的指南，表列 airalo 多国活动、AT&T 100GB / 30 天（限 iPhone）、esim.io 500MB / 1 天、eSimFLAG 无限 2 天（码 FREE2）、eskimo 1GB / 2 年（码 US-GLOBAL1GB）、firsty 无限（广告制），作德区 eSIM 证据与对照。**站点构成（严格过滤）**：主站以 Gewinnspiele（抽奖）、Gratisproben（实物小样）、Gratis Zeitschriften、Extrem günstig 为主，**只筛银行账户 / Cashback / eSIM / 软件 / AI 等符合本站六类的线上可领优惠，严禁收录德国实物小样与抽奖**。近期命中的类别：Girokonto 开户奖励（如 Openbank 300€ 奖励、Santander 200€、Florin Mastercard）、eSIM 免费额度、免费软件与在线服务。**抓取坑**：robots 200 —— Disallow /wp/wp-admin/、/pdf/、/user-uebersicht/*、**/go/ 与 /goto/**（所有外链跳转），收录只能指商家官网；/rss 与 /feed 虽 200 但只给 9 条且多为 2018–2025 的旧精选（不按时间排序），/feed?paged=2 同样，**不要当主入口**。德区金额含 MwSt，照抄后回商家页核。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "smartzone",
+      "name": "Smartzone（德区科技门户 eSIM 报价总览）",
+      "url": "https://www.smartzone.de/",
+      "categories": [
+        "esim"
+      ],
+      "lang": "de",
+      "entry_url": "https://www.smartzone.de/kostenlose-und-sehr-guenstige-esim-angebote-fuers-ausland-im-check/",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。德国科技门户 Smartzone 的 eSIM 汇总文（<title>「Übersicht: Alle eSIM Angebote für den Urlaub: günstig bis kostenlos」，署名 Tedesco、2026-11-26 发布，200 / 486KB，SSR 直读无需浏览器）。**正文结构**：按服务商列 Eskimo 1GB 无有效期、Red Bull MOBILE 1.1GB / 100+ 国、Nomad 1GB / 3 天、Horizon 1GB 含瑞士、GigSky、Firsty 等免费与超低价档，并给「eSIM vs 漫游」结论——正好补本库德区/欧区 eSIM 证据。**抓取**：robots 200（Disallow */?s=*、/prg.php、/wp-admin/、/cgi-bin/）；**没有 eSIM 标签 feed（/tag/esim/feed/ 404）**；全站 /feed/ 200 但 2.3MB、一次 50 条且以手机与家电评测为主，不值得每轮拉。故调度入口就是这条汇总文，按「Verfasst am」与正文增删判是否更新（同一篇会随服务商调整反复改）。**口径**：金额是德区含 19% MwSt 的报价，条目要写清适用国家、优惠码与有效期；合约类（Vertragsdeals）必须写明月费、最短合约期与解约条件；文中若有 affiliate 链接不得直接当原文链接。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "freebiesupermarket",
+      "name": "Freebie Supermarket（英国免费试用 / 免费服务目录）",
+      "url": "https://www.freebiesupermarket.com/",
+      "categories": [
+        "esim",
+        "software",
+        "bank"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.freebiesupermarket.com/freebies",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。英国免费样/免费服务目录（自述「Free since 2016」「25 categories」「New freebies added daily」，2026-11-30 实测 200 / 85KB，SSR 直读、无需浏览器）。**站点以英国线下免费与实物小样为主**（Days Out 博物馆免费入场、店内粉底小样、食品试吃、赌场免费转盘），**严格筛选铁律：只取符合本站六类（AI / eSIM / 银行 / Cloud / 软件 / Crypto）的线上可领优惠，不收线下博物馆、实物试用与抽奖**。本库相关栏目：/freebies/mobile-phones-and-sim-cards（英国免费 SIM、免费流量、号码工具——实测在架仅 CallerCheck 一条，属工具型免费服务）、/freebies/technology-electrical（免费软件与试用：Shotcut、DaVinci Resolve、darktable、Thunderbird、Notepad++ 等，多为长期免费开源软件，只能当线索而不是限时活动）、/freebies/money 与 /freebies/finance-insurance（现金/银行类）、/freebies/education-learning。**抓取**：**无 RSS**（/feed、/rss.xml 全 404）；sitemap.xml 200 / 174KB，lastmod 2026-11-29T23:59；每个条目带「Added DD Mon YYYY」与 uses 计数，按 Added 日期 + URL 集合判增减，条目页写明领取条件与截止。robots 200：Disallow /visit/（它自己的点击统计跳转）、/admin、/health。**口径**：收录前回品牌官方页核是否仍可领、是否限英国地址/手机号；同一批里与六类无关的实物样品一律跳过。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "jidan",
+      "name": "赛博鸡蛋 jidan.si（AI 免费额度 / 免费模型 / 低价 VPS）",
+      "url": "https://jidan.si/",
+      "categories": [
+        "ai",
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "entry_url": "https://jidan.si/rss.xml",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文站自述「AI 免费额度、免费模型与新用户活动」。**入口实测**：/rss.xml 直连 200 / 24.5KB / 40 条，更新极密——2026-11-30 当天 03:05 至 09:03 就发了 6 条：HowToFix 注册送 $50 额度（免绑卡，可调 grok-4.7 / DeepSeek V4.1 Flash）、OpenCode Go 匿名模型 HungerG Free（阶跃 Step 5）、ChatGPT Business 装插件送工作区额度（QuickStart 每人 $50、上限 $250，7 天内跑通、额度 30 天有效）、CentrixNodes 黑五码 BF75（1C1GB $0.64/月、续费同价、美国 Buffalo、需信用卡）、CCode 免费版每月 $10 额度、可灵黄金会员 7 天 ¥5.99 试用。每条 description 已含金额、码、期限与「免绑卡 / 需信用卡」条件，可直接进候选池。**抓取**：robots 200，只禁 /api/、/go/、/search、/*?q=（收录不得挂 /go/ 跳转）；sitemap.xml 63KB；首页 SSR。**口径**：文中「免费」多为新客额度或首购折扣，写条目须核清：额度是否永久、是否需绑卡、是否自动续费（可灵那条明写试用后首月 ¥46、之后 ¥58/月）；「隐藏通道 / 非公开福利」（如 WorkBuddy 用 VideoGen 提示词调 MiniMax H3）只在官方文档或可实测时收录，不写规避式用法。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "nitanribao",
+      "name": "泥潭日报 nitanribao（美卡论坛每日 AI 精选）",
+      "url": "https://nitanribao.com/",
+      "categories": [
+        "bank",
+        "esim",
+        "software"
+      ],
+      "lang": "zh",
+      "entry_url": "https://nitanribao.com/",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。把 uscardforum（美卡论坛）公开讨论每天用 AI 浓缩成「今日玩卡 / 今日败家 / 今日吃瓜 / 今日热帖」四份日报，每条引用直达原帖（页脚自述「内容由 AI 整理自 uscardforum 公开讨论…请以原帖为准」）。**入口实测**：首页 200 / 6.4KB，服务端直出静态 HTML（无需浏览器），顶部标「2026-11-29（太平洋时间）」并给当日条目数（玩卡 11 / 败家 13 / 吃瓜 7 / 热帖 7）；分栏页 /wanka/ /baijia/ /gua/ /hot/ 与按日归档 /wanka/2026-11-29/ 均可直读。**抓取**：robots 200 全站 Allow；**无 RSS**（/feed、/rss.xml 404）；sitemap.xml 518KB / 553 条，lastmod 统一为生成日（2026-11-30），所以按「日期 + 当日条目 URL 集合」判增减即可，一天真正只需看一次新日报（每天 22:14 PST 生成）。**口径**：它是二手 AI 摘要，金额、条件与 DP 一律点回 uscardforum 原帖核对；帖内裸卡号、拼车代充、MITM 绕过资格一律不采（同 agent.sb 规则）；吃瓜/生活版块与本站无关，只取玩卡与败家里的银行/卡/通信/软件类。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "digimaga",
+      "name": "デジマガ digimaga.jp（日本 eSIM / 格安 SIM 动态）",
+      "url": "https://digimaga.jp/",
+      "categories": [
+        "esim",
+        "software"
+      ],
+      "lang": "ja",
+      "entry_url": "https://digimaga.jp/tag/esim/feed/",
+      "note": "Zov 于 2026-11-30 指定 /?s=eSIM 接入 P0（#25623）。日本手机/通信媒体。**干净入口是标签 feed**：/tag/esim/feed/ 直连 200 / 20 条——最新 2026-11-26（グローカルネット『Glocal eSIM』专用 App 上线，iOS/Android）、11-24（トリファ × JAL ABC 海外 eSIM，JMB 番号 100 円 5 マイル；Japan Travel SIM 12-01 起支持 5G；ベリーeSIM JMB 会员先着 10,000 名 700 円券）、11-11（IIJmio 追加 iPad mini 动作确认机型；TRAVeSIM 早割り最大 20%OFF 三段折扣）。用户给的 /?s=eSIM 实测 200（robots 未禁查询串），但结果页只给摘要且排序不定，列作人工补充检索。**抓取**：WordPress，robots 200（仅禁 /wp-admin/，另有 wp-sitemap.xml 与 sitemap.xml）；全站 /feed 也是 200 / 20 条但以家电与 Amazon 黑五特卖为主，故走标签 feed。**口径**：日区金额为税込，名额与截止（ベリーeSIM「先着 10,000 名」）照抄并回运营商官方页核；纯新品/资费改定新闻不算优惠，只有带免费额度、优惠码或キャンペーン期限的才收。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "appbank",
+      "name": "AppBank（日本 iPhone / 格安 SIM 优惠）",
+      "url": "https://www.appbank.net/",
+      "categories": [
+        "esim",
+        "software",
+        "ai"
+      ],
+      "lang": "ja",
+      "entry_url": "https://www.appbank.net/tag/esim/feed/",
+      "note": "Zov 于 2026-11-30 指定 /tag/esim 接入 P0（#25623）。日本 iPhone/App 媒体 AppBank 的 eSIM 标签 feed：**/tag/esim/feed/ 直连 200 / 40 条**，与 digimaga 同日覆盖同批活动（Glocal eSIM 专用 App、JAL ABC eSIM、ベリーeSIM 700 円先着 1 万名、Japan Travel SIM 5G），另有办理条件稿（「即モバ」eKYC：IC チップ读取 + 人脸拍摄），可交叉印证。**抓取**：robots 200——`# Disallow: /tag/` 是注释掉的，标签页与标签 feed 均可抓（其余禁 /iphoneappimages/、/*?amp=1*、/*?p=*、/*?q=*、/*?utm_*、/*type=*、/*?page=0）；全站 /feed 200 / 40 条但以游戏、漫画与 Amazon 特卖为主，故只走标签 feed；sitemap.xml 200。**口径**：站内大量 PR/キャンペーン 转载，金额、名额与截止一律回运营商/服务商官方页核；同一条活动常与 digimaga 重复，按 dedup_key 合并并保留日文原文作证据。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "tecnoblog",
+      "name": "Tecnoblog（巴西科技 / eSIM 动态）",
+      "url": "https://tecnoblog.net/",
+      "categories": [
+        "esim",
+        "bank",
+        "software"
+      ],
+      "lang": "pt",
+      "entry_url": "https://tecnoblog.net/sobre/esim/",
+      "note": "Zov 于 2026-11-30 指定 /sobre/esim/ 接入 P0（#25623）。巴西头部科技站的 eSIM 专题页（200 / 181KB，SSR 直读、无需浏览器）：先给 eSIM 定义与兼容说明，再按时间倒序列约 50 篇相关稿，最新几条正是本库要的——WhatsApp 推出旅行 eSIM 数据包、Nubank 开放 NuCel 免费试用期、Airalo 推出跨行程单张 eSIM、Opera for Android 免费 eSIM 3GB、Claro 改善国际漫游、Vivo 下调漫游价、TIM 允许 Android↔iPhone 转移 eSIM。**抓取坑**：/tag/esim/ 与 /sobre/esim/feed/ 都不给 feed（回落到专题页本身）；全站 /feed/ 1.5MB、/noticias/feed/ 627KB 都是全站流水（front 页只留 8~10 条），不宜每轮拉；故按专题页前 10~15 条的 URL 集合做增量，需要更多新稿时再读 /noticias/feed/。robots 200，禁 /wp-admin/、/wp-json/、/search 类参数、/date/、/loja/、/descontos-*、/curso/ 等；/publieditoriais 未禁但全是软文，只当线索。**口径**：葡语巴西区，运营商活动多限 CPF/本地号码，条目必须写清「是否需巴西税号」；Nubank/NuCel 这类同时是 bank 类线索，按银行规则补官方来源 + 独立 DP。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "milesopedia",
+      "name": "Milesopedia（加拿大法语里程与信用卡优惠）",
+      "url": "https://milesopedia.com/",
+      "categories": [
+        "bank"
+      ],
+      "lang": "fr",
+      "entry_url": "https://milesopedia.com/feed/",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。加拿大法语里程/积分社区站。**入口实测**：/feed/ 直连 200 / 17.9KB / 20 条，最新 2026-11-29（加拿大各忠诚计划的积分过期规则、Aéroplan 不活跃期延长至 36 个月、Aegean 兑换 Air Canada 新表自 12-01 起、Avios 购买时机；11-27 AAdvantage 买里程最高 5 折至 12-02、黑五刷哪张卡）。**抓取**：robots 200、`Allow: /`（禁 /api/ 与 /go/ 联盟跳转），并显式 Allow GPTBot / ClaudeBot / PerplexityBot / CCBot / Google-Extended 等；sitemap.xml 200；站内搜索不可用（/?s=esim 直接回落首页），因此只走 feed。**口径**：以「买里程 / 积分转点促销」与「信用卡开卡礼」为主，归 bank 类；金额为 CAD，须写清限加拿大居民、需本地信用记录或 Aeroplan 账号；纯积分使用攻略不收，只收有明确折扣率、奖励额与截止日的活动，并回发卡行或里程计划官方页核。"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "ispreview",
+      "name": "ISPreview UK（英国宽带 / 移动资费与优惠）",
+      "url": "https://www.ispreview.co.uk/",
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "entry_url": "https://www.ispreview.co.uk/index.php/feed/",
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。英国老牌 ISP/移动通信新闻站。**抓取坑（2026-11-30 实测）**：全站 HTML 在 Cloudflare 之后——裸 curl 返回 503「temporarily unavailable」，浏览器打开是「보안 확인 수행 중」人机验证页、45 秒内未放行，**页面正文本轮未能读到，不要靠反复请求硬闯，也不要点验证码**。但 robots.txt 200（13KB）自己列出了可用入口，实测 **/index.php/feed/ 与 /index.php/feed/gn 均 200**（21KB / 42KB，各 8 条，内容是同一批），最新 2026-11-30 09:09（Poverty Alliance 警告 2027 年 1 月或现大规模宽带/电话断网）、11-27（SMARTY 黑五手机套餐折扣、Virgin Media 送 £50 O2 Gaming 券、CommunityFibre 把无限 5G 套餐降到 £10），正是英区移动资费的现行价。**口径**：只取移动/SIM/eSIM 的免费或明显低价套餐与赠品；宽带工程、并购、裁员、监管处罚类新闻不收（与六类无关）。金额 £ 含 VAT，须写清合约期与是否限新客。**若某轮 feed 也返回 5xx，直接 --mark-done 隔轮再试，必要时用 web_search site:ispreview.co.uk 兜底。**"
+    },
+    {
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "status": "active",
+      "added_at": "2026-11-30T17:45:00+08:00",
+      "zero_streak": 0,
+      "id": "travel-dealz",
+      "name": "Travel-Dealz（欧洲旅行优惠，eSIM 标签）",
+      "url": "https://travel-dealz.com/",
+      "categories": [
+        "esim"
+      ],
+      "lang": "en",
+      "entry_url": "https://travel-dealz.com/tag/esim/feed/",
+      "note": "Zov 于 2026-11-30 指定 /blog/free-esim/ 接入 P0（#25623）。Travel-Dealz 英文站（德语母站 travel-dealz.de 的英文版）。**实测入口改用 eSIM 标签 feed**：/tag/esim/feed/ 200 / 20 条，全是本库最想要的现行码——Airalo Black Week 25%OFF（省最高 $20，11-20）、eSIM for U 全球 10%（11-17）、Yesim 新客 20%（11-02）、ETravelSim 25%（10-16，举例以色列 5GB €5）、Global YO 10%、Roamic 10%、GigSky 20%、Red Bull Mobile 新客 1GB 免费（100+ 国）。用户指定的 /blog/free-esim/（200 / 150KB）是免费 eSIM 汇总长文，作对照与「免费档」核对。**抓取**：robots 200，禁 */?s=、*/?*&s=$、/search/、/wp-admin/、ep_filter 参数；标签页与标签 feed 均可抓；全站 /feed/ 也是 200 / 20 条但以机票、酒店、火车为主（黑五酒店、Norse 破产、Cathay 里程贬值），**只挑 eSIM 标签里的码与折扣，机票酒店价不收**。**口径**：码多为联盟推广，必须在下单前于服务商结算页实测可用性与折扣上限；同一品牌与 discountesim / technovice 常有重复码，按 dedup_key 合并后保留可信度最高的来源。"
+    }
+  ],
+  "paused_sources": [
+    {
+      "id": "mymuwu",
+      "name": "MyMuwu",
+      "url": "https://www.mymuwu.net/",
+      "tier_before_pause": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "ai",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-18T10:30:00Z",
+      "last_hit_at": "2026-11-15T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；站点长期连不通（curl 000）",
+      "search_domains": [
+        "www.mymuwu.net"
+      ]
+    },
+    {
+      "id": "1a2x",
+      "name": "1A2X",
+      "url": "https://1a2x.com/",
+      "tier_before_pause": "P2",
+      "entry_type": "search",
+      "cadence_h": 168,
+      "categories": [
+        "cloud",
+        "ai"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-19T10:30:00Z",
+      "last_hit_at": "2026-11-16T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；小社区，与 SB.SB 同类",
+      "search_domains": [
+        "1a2x.com"
+      ]
+    },
+    {
+      "id": "personalagentatlas",
+      "name": "Personal Agent Atlas",
+      "url": "https://personalagentatlas.com/",
+      "tier_before_pause": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-14T10:30:00Z",
+      "last_hit_at": "2026-11-11T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；AI 代理对比站，非优惠源"
+    },
+    {
+      "id": "agenttipsheet",
+      "name": "Agent Tip Sheet",
+      "url": "https://agenttipsheet.com/",
+      "tier_before_pause": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "ai"
+      ],
+      "lang": "en",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-13T10:30:00Z",
+      "last_hit_at": "2026-11-10T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；AI 代理资讯站，非优惠源"
+    },
+    {
+      "id": "gh-miyi23",
+      "name": "Geekhub 资源频道",
+      "url": "https://gh.miyi23.top/",
+      "tier_before_pause": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-15T10:30:00Z",
+      "last_hit_at": "2026-11-12T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；资源分享为主，优惠产出低",
+      "entry_url": "https://gh.miyi23.top/rss.json"
+    },
+    {
+      "id": "youhui-xiaobaoto",
+      "name": "小白兔优惠频道",
+      "url": "https://youhui.xiaobaoto.com/",
+      "tier_before_pause": "P2",
+      "entry_type": "rss",
+      "cadence_h": 168,
+      "categories": [
+        "software",
+        "bank"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-12T10:30:00Z",
+      "last_hit_at": "2026-11-09T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；RSS 长期停更，需搜索兜底",
+      "entry_url": "https://youhui.xiaobaoto.com/rss.json"
+    },
+    {
+      "id": "reddit-referralcodes",
+      "name": "r/referralcodes",
+      "url": "https://www.reddit.com/r/referralcodes/new/",
+      "tier_before_pause": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-11T10:30:00Z",
+      "last_hit_at": "2026-11-08T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；纯推荐码堆帖，个人码不可直接收录"
+    },
+    {
+      "id": "reddit-ukreferralcodes",
+      "name": "r/UK_Referral_Codes",
+      "url": "https://www.reddit.com/r/UK_Referral_Codes/new/",
+      "tier_before_pause": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-10T10:30:00Z",
+      "last_hit_at": "2026-11-07T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；纯推荐码堆帖，与上一条重复"
+    },
+    {
+      "id": "reddit-saudiarabia",
+      "name": "r/saudiarabia",
+      "url": "https://www.reddit.com/r/saudiarabia/new/",
+      "tier_before_pause": "P2",
+      "entry_type": "list",
+      "cadence_h": 168,
+      "categories": [
+        "bank"
+      ],
+      "lang": "en",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-09T10:30:00Z",
+      "last_hit_at": "2026-11-06T10:30:00Z",
+      "paused_at": "2026-11-21T04:30:00Z",
+      "paused_reason": "P2 配额已满；中东分区优惠密度低（r/dubai 已覆盖）"
+    },
+    {
+      "id": "tg-docofcard",
+      "name": "DocOfCard 银行·卡粉优惠频道",
+      "url": "https://tg.docofcard.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 1,
+      "categories": [
+        "bank",
+        "esim"
+      ],
+      "lang": "zh",
+      "status": "paused",
+      "added_at": "2026-11-21T10:30:00Z",
+      "last_crawled_at": "2026-11-26T09:02:04Z",
+      "last_hit_at": "2026-11-25T19:46:44Z",
+      "entry_url": "https://tg.docofcard.com/rss.json",
+      "zero_streak": 0,
+      "tier_before_pause": "P0",
+      "paused_at": "2026-11-26T11:22:07Z",
+      "paused_reason": "2026-11-26 起 /rss.json 与 latest.rss 全部返回 Discourse JS 登录壳（time.fly），直抓不到内容，先暂停待换端点"
+    }
+  ],
+  "term_sets": {
+    "topup": {
+      "label": "数字充值/礼品卡/游戏·通信合作活动词（search_group 专用）",
+      "rotation": "按一年第几天 mod 2 选 T0 / T1，不参与 round_index % 6，也不增加搜索次数；零结果后下次走 fallback",
+      "T0": [
+        "bonus",
+        "promo",
+        "promotion",
+        "top up bonus",
+        "bonus diamonds",
+        "free game credits",
+        "partnership"
+      ],
+      "T1": [
+        "bonus",
+        "promo",
+        "offer",
+        "welcome bonus",
+        "first order discount",
+        "gift card bonus",
+        "cashback",
+        "app exclusive"
+      ],
+      "fallback": [
+        "bonus",
+        "promo",
+        "promotion",
+        "offer"
+      ]
+    },
+    "ota_airline": {
+      "label": "OTA / 航司联名 free eSIM 词集（search_group 专用）",
+      "rotation": "按一年第几天 mod 2 选 T0 / T1，不参与 round_index % 6；零结果后下次走 fallback",
+      "T0": [
+        "free eSIM",
+        "free data",
+        "member eSIM",
+        "loyalty eSIM",
+        "partner offer",
+        "eSIM perk"
+      ],
+      "T1": [
+        "free eSIM",
+        "complimentary eSIM",
+        "travel eSIM offer",
+        "perks",
+        "giveaway",
+        "1GB free"
+      ],
+      "fallback": [
+        "free eSIM",
+        "eSIM offer",
+        "free data"
+      ]
+    },
+    "airline_esim": {
+      "label": "航司 × eSIM 联名词集（search_group 专用）",
+      "rotation": "按一年第几天 mod 2 选 T0 / T1，不参与 round_index % 6；零结果后下次走 fallback",
+      "T0": [
+        "free eSIM",
+        "complimentary data",
+        "Kolet",
+        "1GB free",
+        "onboard data"
+      ],
+      "T1": [
+        "free data",
+        "eSIM partner",
+        "loyalty eSIM",
+        "complimentary eSIM",
+        "inflight data"
+      ],
+      "fallback": [
+        "free eSIM",
+        "free data",
+        "eSIM"
+      ]
+    },
+    "media_event": {
+      "label": "科技媒体 / 音乐节 / 活动方 × eSIM 与运营商词集（search_group 专用）",
+      "rotation": "按一年第几天 mod 2 选 T0 / T1，不参与 round_index % 6；零结果后下次走 fallback",
+      "T0": [
+        "VOXI festival",
+        "CNET Ubigi",
+        "media partner free eSIM",
+        "festival eSIM",
+        "free eSIM",
+        "reader offer"
+      ],
+      "T1": [
+        "VOXI Drop",
+        "festival data",
+        "media partner eSIM",
+        "tech media eSIM",
+        "free data pass",
+        "giveaway eSIM"
+      ],
+      "fallback": [
+        "VOXI festival",
+        "CNET Ubigi",
+        "media partner free eSIM"
+      ]
+    }
+  }
+}

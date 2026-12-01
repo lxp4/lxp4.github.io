@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="优惠星图 PerkAtlas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7766FF"/><stop offset="1" stop-color="#4633C4"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+  <path d="M512.0 163.8 Q549.6 469.3 855.0 506.9 Q549.6 544.5 512.0 849.9 Q474.4 544.5 169.0 506.9 Q474.4 469.3 512.0 163.8 Z" fill="url(#star)"/>
+  <circle cx="729" cy="723" r="53" fill="#F0885C"/>
+</svg>

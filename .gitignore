@@ -1,0 +1,19 @@
+# 本地 / CI 产生的临时文件
+__pycache__/
+scripts/__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 构建产物 / 本地预览
+build/
+tmp/
+
+# 内部回测表（build_site.py 每次构建重写；只给本地 / 提交前对比用，不上线）
+reports/

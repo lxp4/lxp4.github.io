@@ -1,0 +1,61 @@
+/* ==========================================================================
+   PerkAtlas · 优惠星图 — consent sheet（仅 CONSENT_REQUIRED=1 时随页加载）
+   ========================================================================== */
+.pa-consent{
+  position:fixed; inset:0; z-index:300; display:none;
+}
+.pa-consent.is-open{ display:block; }
+.pa-consent__scrim{ position:absolute; inset:0; background:rgba(17,19,22,.52); backdrop-filter:blur(2px); }
+.pa-consent__card{
+  position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:640px;
+  background:var(--pa-card,#FBF9F3); color:var(--pa-ink,#14171B);
+  border:1px solid var(--pa-line-2,#C2B9A3); border-bottom:0; border-radius:4px 4px 0 0;
+  box-shadow:0 -10px 40px rgba(20,23,27,.25);
+  padding:20px 22px calc(18px + env(safe-area-inset-bottom));
+  font-family:var(--pa-sans,system-ui,sans-serif);
+}
+.pa-consent__head{ display:flex; align-items:center; gap:12px; }
+.pa-consent__title{ margin:0; font-family:var(--pa-serif,Georgia,serif); font-size:19px; flex:1 1 auto; }
+.pa-consent__x{
+  width:30px; height:30px; display:grid; place-items:center; cursor:pointer;
+  border:1px solid var(--pa-line-2,#C2B9A3); border-radius:2px; background:transparent; color:inherit;
+}
+.pa-consent__x svg{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.pa-consent__lead{ margin:10px 0 0; font-size:13px; line-height:1.7; color:var(--pa-ink-2,#3B4148); }
+.pa-consent__list{ margin:14px 0 0; padding:0; list-style:none; border-top:1px solid var(--pa-line,#D8D1BF); }
+.pa-consent__row{
+  display:flex; align-items:center; gap:14px; padding:11px 0;
+  border-bottom:1px solid var(--pa-line,#D8D1BF);
+}
+.pa-consent__copy{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.pa-consent__copy b{ font-size:13.5px; font-weight:600; }
+.pa-consent__copy small{ font-size:12px; line-height:1.55; color:var(--pa-ink-3,#6A7077); }
+.pa-consent__always{ font:600 10.5px/1.6 var(--pa-mono,monospace); letter-spacing:.08em; color:var(--pa-green,#1D6B52); }
+.pa-consent__sw{ position:relative; flex:none; display:inline-flex; cursor:pointer; }
+.pa-consent__sw input{ position:absolute; opacity:0; width:1px; height:1px; }
+.pa-consent__track{
+  width:38px; height:21px; border:1px solid var(--pa-line-2,#C2B9A3); border-radius:999px;
+  background:#EDE7DA; position:relative; transition:background .16s ease;
+}
+.pa-consent__track i{
+  position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%;
+  background:var(--pa-ink-3,#6A7077); transition:transform .16s ease,background .16s ease;
+}
+.pa-consent__sw input:checked + .pa-consent__track{ background:var(--pa-ink,#14171B); border-color:var(--pa-ink,#14171B); }
+.pa-consent__sw input:checked + .pa-consent__track i{ transform:translateX(17px); background:#FBF7EC; }
+.pa-consent__sw input:focus-visible + .pa-consent__track{ outline:2px solid var(--pa-accent,#BF4227); outline-offset:2px; }
+.pa-consent__actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.pa-consent__btn{
+  flex:1 1 auto; min-width:110px; height:38px; cursor:pointer;
+  border:1px solid var(--pa-line-2,#C2B9A3); border-radius:2px; background:transparent;
+  font-size:13px; font-weight:500; color:inherit;
+}
+.pa-consent__btn:hover{ border-color:var(--pa-ink,#14171B); }
+.pa-consent__btn.is-solid{ background:var(--pa-ink,#14171B); border-color:var(--pa-ink,#14171B); color:#FBF7EC; font-weight:600; }
+.pa-consent__btn.is-solid:hover{ background:var(--pa-accent,#BF4227); border-color:var(--pa-accent,#BF4227); }
+.pa-consent__foot{ margin:12px 0 0; font-size:11.5px; color:var(--pa-ink-3,#6A7077); }
+.pa-consent__foot a{ color:inherit; text-decoration:underline; }
+@media (max-width:560px){
+  .pa-consent__card{ padding:16px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .pa-consent__btn{ flex:1 1 100%; }
+}
