@@ -111,7 +111,7 @@ def write_svg() -> None:
             f"Q{ctrl['se'][0]:.1f} {ctrl['se'][1]:.1f} {tips['s'][0]:.1f} {tips['s'][1]:.1f} "
             f"Q{ctrl['sw'][0]:.1f} {ctrl['sw'][1]:.1f} {tips['w'][0]:.1f} {tips['w'][1]:.1f} "
             f"Q{ctrl['nw'][0]:.1f} {ctrl['nw'][1]:.1f} {tips['n'][0]:.1f} {tips['n'][1]:.1f} Z")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="优惠星图 PerkAtlas">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="nyl星图">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7766FF"/><stop offset="1" stop-color="#4633C4"/>

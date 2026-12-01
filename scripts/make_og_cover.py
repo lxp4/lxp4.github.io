@@ -151,8 +151,8 @@ def compose_zh() -> Image.Image:
     d = ImageDraw.Draw(img)
 
     # 主标题
-    text(d, (74, 158), "优惠星图", 104, INK, bold=2)
-    text(d, (80, 300), "全球免费资源与优惠情报", 40, INK2)
+    text(d, (74, 146), "nyl星图", 104, INK, bold=2)
+    text(d, (80, 316), "全球免费资源与优惠情报", 40, INK2)
 
     # 五个分类胶囊（与首页分区一致，勿改字序）
     chips(d, ["AI免费额度", "Crypto 空投", "eSIM 流量", "云服务体验金", "返现奖励"], y=392)
@@ -171,9 +171,10 @@ def compose_en() -> Image.Image:
     brand_row(img, d, en=True)
     d = ImageDraw.Draw(img)
 
-    title = "PerkAtlas"
-    t_size = fit_size(d, title, 100, 660, en=True)
-    text(d, (74, 144), title, t_size, INK, bold=3, en=True)
+    # 品牌名含汉字，用 CJK 字体渲染（Liberation 没有汉字字形，会出豆腐块）
+    title = "nyl星图"
+    t_size = fit_size(d, title, 100, 660, en=False)
+    text(d, (74, 120), title, t_size, INK, bold=2, en=False)
 
     line1 = "Verified free credits, eSIM trials"
     line2 = "& bank bonuses · source-checked"

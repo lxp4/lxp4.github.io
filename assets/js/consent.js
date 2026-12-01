@@ -1,4 +1,4 @@
-/* 优惠星图 — Cookie 同意（Consent）管理
+/* nyl星图 — Cookie 同意（Consent）管理
    全站共用的一份轻量脚本：首页 / 分类页 / 详情页 / 合规页都加载它。
    1. 把选择存进 localStorage["pat_consent_v1"]（necessary / analytics / ads / ts）；
    2. 暴露 window.__patConsent（get / has / allows / set / open）与 pat:consent-changed 事件，

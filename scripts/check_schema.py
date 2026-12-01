@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""优惠星图 — 结构化数据体检（JSON-LD）。
+"""nyl星图 — 结构化数据体检（JSON-LD）。
 
 构建产物里每一段 `<script type="application/ld+json">` 都必须是合法 JSON，
 而且关键类型的字段要齐：

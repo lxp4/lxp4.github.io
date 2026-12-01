@@ -1,4 +1,4 @@
-# 优惠星图 / PerkAtlas
+# nyl星图
 
 全球优惠情报导航：AI 工具大全、Crypto 空投与积分、海外银行·U卡·跨境汇款、全球 VPS 与云资源、全球 eSIM 指南、软件与数字服务。
 每个条目都带价值、门槛与截止时间，点击直达官方活动页。
@@ -9,7 +9,7 @@
 - English：<https://lxp4.github.io/en/>（`https://lxp4.github.io/?lang=en` 也可直接进英文版）
 - 仓库：<https://github.com/lxp4/lxp4.github.io>（`main` 分支由 GitHub Pages 直接发布，仓库 Issues 就是投稿收件箱）
 
-品牌与视觉：中文名「优惠星图」、英文名「PerkAtlas」，副标「全球优惠 · 逐条核源 / Global perks · source-checked」；
+品牌与视觉：中文名「nyl星图」、英文名「nyl星图」，副标「全球优惠 · 逐条核源 / Global perks · source-checked」；
 配色是冷白纸底 + 星紫主色（`--amber` 系列实值为 `#5B4BE0` 一族）+ 青绿副色（`--mint` 系列为 `#0E7C6B` 一族）+ 陶橘告警色。
 旧品牌、旧配色与旧站长的外链、统计 ID、投稿接口都不在仓库里，构建产物里也搜不到。
 

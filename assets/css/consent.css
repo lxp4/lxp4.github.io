@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PerkAtlas · 优惠星图 — consent sheet（仅 CONSENT_REQUIRED=1 时随页加载）
+   nyl星图 — consent sheet（仅 CONSENT_REQUIRED=1 时随页加载）
    ========================================================================== */
 .pa-consent{
   position:fixed; inset:0; z-index:300; display:none;

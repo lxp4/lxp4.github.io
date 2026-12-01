@@ -1,4 +1,4 @@
-# ads.txt — 优惠星图 / PerkAtlas (https://lxp4.github.io/)
+# ads.txt — nyl星图 (https://lxp4.github.io/)
 #
 # 用法：在 Google AdSense 后台拿到自己的发布商 ID（形如 pub-0000000000000000，
 # 也就是 ca-pub-… 去掉 ca- 前缀）后，把下面「示例行」开头的 # 去掉并替换 ID 即可。

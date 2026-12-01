@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""优惠星图 — 共享常量与工具。
+"""nyl星图 — 共享常量与工具。
 
 所有与时间、日期、类别、状态有关的规则都放在这里，
 maintain_deals.py 与 build_site.py 共用，避免两处口径不一致。

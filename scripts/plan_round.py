@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""优惠星图采集调度器：按轮次挑源、轮转关键词、排重核队列、回写抓取时间。
+"""nyl星图采集调度器：按轮次挑源、轮转关键词、排重核队列、回写抓取时间。
 
 用法（在仓库根目录）：
 
@@ -1032,7 +1032,7 @@ def cmd_status(doc: dict, now: datetime) -> int:
 # --------------------------------------------------------------------------- #
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="优惠星图采集调度器")
+    ap = argparse.ArgumentParser(description="nyl星图采集调度器")
     ap.add_argument("--sources", default=str(SOURCES_PATH), help="sources.json 路径")
     ap.add_argument("--now", help="假装现在是这个时间（ISO 8601，默认取系统时间）")
     ap.add_argument("--dry-run", action="store_true", help="只出计划，不写文件（默认行为）")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""优惠星图 — 静态页面生成器。
+"""nyl星图 — 静态页面生成器。
 
 读取 data/deals.json 与 data/meta.json，生成纯静态 index.html
 （卡片全部是真实 HTML，方便搜索引擎抓取；筛选 / 手风琴 / 折叠由 app.js 增强）。
@@ -144,14 +144,14 @@ CONSENT_REQUIRED = "0"
 # Google 每个 hostname（域或子域）只认一个站点名，而且不支持子目录级：/en/ 是子目录，
 # 只能沿用根域的名字。所以两个首页共用同一个 WebSite 节点——@id 固定在根域 #website，
 # name 用中文主名，alternateName 依次给出英文名与其他写法，让 Google 自己挑。
-# /en/ 不再单独声明 "PerkAtlas" 版 WebSite（那会跟根域的站点名互相打架，
+# /en/ 不再单独声明 "nyl星图" 版 WebSite（那会跟根域的站点名互相打架，
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
-SITE_WEB_NAME = "优惠星图"
+SITE_WEB_NAME = "nyl星图"
 # 备用名：英文名在前；最后一条是 Google 站点名文档 troubleshooting 里建议的
 # 「把子域名当备用名」兜底（必须全小写）。宁可显示 lxp4.github.io，
 # 也比被回退成平台名 GitHub 好。
-SITE_WEB_ALT = ["PerkAtlas", "优惠星图 · 全球优惠情报", "lxp4.github.io"]
+SITE_WEB_ALT = ["nyl星图 · 全球优惠情报", "lxp4.github.io"]
 
 # ------------------------------------------------ 首页瘦身（2026-11-21 第七轮定稿）
 # 分类区只内联按 S 分排序的前 N 条，其余全部交给分类目录页 /category/<slug>/ 承接；
@@ -524,7 +524,7 @@ KW_BY_CAT = {
     "software": "免费软件,免费域名,学生免费计划,开发者礼包,订阅折扣,福利羊毛",
     "archive": "已结束活动,历史优惠查档,往期羊毛,已结束返现,过期活动,福利羊毛",
 }
-KW_LEGAL = "福利羊毛,全球优惠,免费资源,优惠星图"
+KW_LEGAL = "福利羊毛,全球优惠,免费资源,nyl星图"
 
 
 def kw_meta(kind: str, is_en: bool) -> str:
@@ -557,12 +557,12 @@ COST_CLASS = {
 
 
 ZH_DESC = (
-    "优惠星图是一本人工核验的全球优惠目录：AI 额度、加密奖励、开户与汇款优惠、主机与云资源、"
+    "nyl星图是一本人工核验的全球优惠目录：AI 额度、加密奖励、开户与汇款优惠、主机与云资源、"
     "eSIM 流量、软件订阅，六类分区。每条都写清价值、门槛、区服与截止日，并直达官方页面。"
 )
-EN_TITLE = "PerkAtlas · A field guide to global perks, credits and bonuses"
+EN_TITLE = "nyl星图 · A field guide to global perks, credits and bonuses"
 EN_DESC = (
-    "PerkAtlas is a hand-checked field guide to global offers: AI credits, crypto rewards, bank and transfer bonuses, "
+    "nyl星图 is a hand-checked field guide to global offers: AI credits, crypto rewards, bank and transfer bonuses, "
     "hosting and cloud, eSIM data and software. Value, requirements, region and deadline on every line, straight to the official page."
 )
 EN_OG_DESC = (
@@ -1592,7 +1592,7 @@ def pa_head(*, lang: str, title: str, desc: str, canonical: str, alt_zh: str, al
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {kw_meta(keywords, is_en)}
-<meta name="author" content="{'PerkAtlas' if is_en else '优惠星图'}">
+<meta name="author" content="nyl星图">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#14171B">
 <link rel="canonical" href="{canonical}">
@@ -1601,7 +1601,7 @@ def pa_head(*, lang: str, title: str, desc: str, canonical: str, alt_zh: str, al
 <link rel="alternate" hreflang="x-default" href="{alt_zh}">
 
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="{'PerkAtlas' if is_en else '优惠星图'}">
+<meta property="og:site_name" content="nyl星图">
 <meta property="og:locale" content="{'en_US' if is_en else 'zh_CN'}">
 <meta property="og:locale:alternate" content="{'zh_CN' if is_en else 'en_US'}">
 <meta property="og:title" content="{e(og_title)}">
@@ -2452,7 +2452,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
     canon = deal_url(deal_id, lang)
-    site_name = "PerkAtlas" if is_en else "优惠星图"
+    site_name = "nyl星图"
     seo_title = f"{title_text} · {site_name}"
 
     desc = seo_description(highlight, content, conditions, strip_region_bracket(regions))
@@ -3557,7 +3557,7 @@ def render_category_page(
     lead = meta["lead"][pick]
     desc = meta["desc"][pick]
 
-    site_name = "PerkAtlas" if is_en else "优惠星图"
+    site_name = "nyl星图"
     home = "/en/" if is_en else "/"
     canon = cat_url(slug, lang)
     other_lang = "zh" if is_en else "en"
@@ -3877,6 +3877,18 @@ def write_archive_pages(deals: list[dict], en_map: dict, today) -> int:
 _EN_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _EN_FW_RE = re.compile(r"[\uff00-\uffef\u3000-\u303f]")
 
+# 英文页里唯一放行的两个词：
+#   · 品牌名 nyl星图 —— 中英两版共用同一个写法（用户 2026-12-01 定的站名），不是漏翻；
+#   · 语言切换徽标「中文」—— 那是给英文用户回中文站的入口。
+_EN_ALLOWED = ("nyl星图", "中文")
+
+
+def _blank_allowed(text: str) -> str:
+    """扫描前把放行词抹掉，位置对不上无所谓（只用于报错片段）。"""
+    for token in _EN_ALLOWED:
+        text = text.replace(token, "")
+    return text
+
 
 def _json_strings(node: object, path: str = "") -> list[tuple[str, str]]:
     """把一段 JSON-LD 里的所有字符串连同它的路径摊平，方便定位到具体字段。"""
@@ -3899,7 +3911,8 @@ def check_en_pages(paths: list[Path]) -> None:
     把中文原文直接漏到英文页上（上一轮 Hark 复查点名了 8 页）。JSON-LD 里的机构名
     （seller.name）和英文页里的「（ ）」这类全角标点也是同一类漏网，所以这里连
     ld+json 一起解析、按字段路径报错。
-    唯一的白名单是语言切换徽标「中文」：那是给英文用户回中文站的入口，必须保留。
+    白名单只有两个：站名「nyl星图」（中英共用同一写法，是专有名词不是漏翻）和
+    语言切换徽标「中文」（给英文用户回中文站的入口，必须保留）。
     """
     hits: list[str] = []
     for path in paths:
@@ -3913,6 +3926,7 @@ def check_en_pages(paths: list[Path]) -> None:
             except json.JSONDecodeError:
                 continue
             for field, value in _json_strings(parsed):
+                value = _blank_allowed(value)
                 for needle, kind in ((_EN_CJK_RE, "中文"), (_EN_FW_RE, "全角标点")):
                     m = needle.search(value)
                     if m:
@@ -3922,7 +3936,7 @@ def check_en_pages(paths: list[Path]) -> None:
         body = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
         body = re.sub(r"<script\b.*?</script>|<svg\b.*?</svg>", " ", body, flags=re.S)
         body = re.sub(r"\sdata-[a-zA-Z0-9-]+=\"[^\"]*\"", " ", body)
-        body = body.replace("中文", "")
+        body = _blank_allowed(body)
         # 「官方活动链接」按钮里的网址不是待翻译文案：工行那类中文页面地址，按 Jun 的要求
         # 解码后显示成原字（不再是 %E7%89%A1… 乱码），网址里带汉字是链接本身的事实。
         # 只摘掉这一个按钮的文本，其余可见正文仍是零容忍。
@@ -4318,11 +4332,11 @@ def main() -> None:
         switch_lang = "zh-CN" if is_en else "en"
         switch_aria = U["lang_switch_aria"][1] if is_en else U["lang_switch_aria"][0]
         canonical = SITE_URL + ("en/" if is_en else "")
-        site_name = "PerkAtlas" if is_en else "优惠星图"
+        site_name = "nyl星图"
 
-        title = EN_TITLE if is_en else "优惠星图 · 全球优惠田野指南｜AI 额度、VPS、eSIM 与开户奖励"
+        title = EN_TITLE if is_en else "nyl星图 · 全球优惠田野指南｜AI 额度、VPS、eSIM 与开户奖励"
         desc = EN_DESC if is_en else ZH_DESC
-        og_title = "PerkAtlas · A field guide to global perks" if is_en else "优惠星图 · 把全球优惠摊成一张星图"
+        og_title = "nyl星图 · A field guide to global perks" if is_en else "nyl星图 · 把全球优惠摊成一张星图"
         og_desc = EN_OG_DESC if is_en else "六类分区、人工核验的全球优惠：AI 额度、加密奖励、开户与汇款、主机与云、eSIM、软件。价值、门槛、区服与截止日，一条一行看清。"
 
         # 搜索索引：只存当前语言；首页已内联的条目不出结果行，标题直接从 DOM 取。

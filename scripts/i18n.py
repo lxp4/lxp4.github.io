@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""优惠星图 / PerkAtlas — 全站界面文案与合规页正文。
+"""nyl星图 — 全站界面文案与合规页正文。
 
 一条文案维护成 (中文, English)；构建时按页面语言只取一侧，页面里不留双语。
 键名按用途分组：顶栏 / 刊头 / 检索台 / 精选 / 分区 / 条目 / 弹层 / 详情页 /
@@ -16,9 +16,9 @@ EN_DATA = ROOT / "data" / "deals_en.json"
 
 U: dict[str, tuple[str, str]] = {
     # ---- 品牌 / 顶栏 -------------------------------------------------------
-    "brand": ("优惠星图", "PerkAtlas"),
+    "brand": ("nyl星图", "nyl星图"),
     "brand_sub": ("全球优惠田野指南", "A field guide to global perks"),
-    "brand_aria": ("回到优惠星图首页", "Back to the PerkAtlas home page"),
+    "brand_aria": ("回到 nyl星图首页", "Back to the nyl星图 home page"),
     "skip_link": ("跳到主要内容", "Skip to content"),
     "nav_aria": ("分区导航", "Section navigation"),
     "nav_featured": ("本期精选", "This edition"),
@@ -215,7 +215,7 @@ U: dict[str, tuple[str, str]] = {
 
     # ---- 详情页 -----------------------------------------------------------
     "dp_back": ("回到目录", "Back to the index"),
-    "dp_back_aria": ("返回优惠星图首页", "Back to the PerkAtlas home page"),
+    "dp_back_aria": ("返回 nyl星图首页", "Back to the nyl星图 home page"),
     "dp_crumb_aria": ("面包屑", "Breadcrumb"),
     "dp_crumb_home": ("首页", "Home"),
     "dp_switch": ("English", "中文"),
@@ -269,9 +269,9 @@ U: dict[str, tuple[str, str]] = {
     "cat_latest_note": ("这个分区最近入库的三条。", "The three newest entries here."),
 
     # ---- 归档页 -----------------------------------------------------------
-    "archive_title": ("已结束的优惠 · 优惠星图", "Closed offers · PerkAtlas"),
+    "archive_title": ("已结束的优惠 · nyl星图", "Closed offers · nyl星图"),
     "archive_desc": (
-        "优惠星图的已结束活动档案：保留链接、条款与最后核验日期，用来对照价格、判断活动是否会再来。",
+        "nyl星图的已结束活动档案：保留链接、条款与最后核验日期，用来对照价格、判断活动是否会再来。",
         "The closed-offer archive: links, terms and last check dates kept for price comparison and for judging whether an offer returns.",
     ),
     "archive_h1": ("已结束", "Closed"),
@@ -290,7 +290,7 @@ U: dict[str, tuple[str, str]] = {
     "archive_kicker": ("档案", "Archive"),
 
     # ---- 页脚与合规 -------------------------------------------------------
-    "foot_brand": ("© {y} 优惠星图 · PerkAtlas", "© {y} PerkAtlas"),
+    "foot_brand": ("© {y} nyl星图", "© {y} nyl星图"),
     "foot_updated": ("数据截至 {t}", "Data as of {t}"),
     "foot_top": ("回到顶部", "Back to top"),
     "foot_statement": (
@@ -335,8 +335,8 @@ CAT_EN = {
 CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "ai": {
         "h1": ("AI 工具与模型额度", "AI tools and model credits"),
-        "title": ("AI 工具与模型额度：免费 token、credits 与试用 · 优惠星图",
-                  "AI tools and model credits: free tokens, credits and trials · PerkAtlas"),
+        "title": ("AI 工具与模型额度：免费 token、credits 与试用 · nyl星图",
+                  "AI tools and model credits: free tokens, credits and trials · nyl星图"),
         "lead": (
             "从大模型 API 到写代码、做图、做语音的应用：这里按「注册就能拿到的额度」排序，"
             "每条写清要不要绑卡、额度怎么用、到期后会不会自动扣费。",
@@ -352,7 +352,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     },
     "crypto": {
         "h1": ("加密空投与交易奖励", "Crypto airdrops and trading rewards"),
-        "title": ("加密空投与交易所新人奖励 · 优惠星图", "Crypto airdrops and exchange sign-up rewards · PerkAtlas"),
+        "title": ("加密空投与交易所新人奖励 · nyl星图", "Crypto airdrops and exchange sign-up rewards · nyl星图"),
         "lead": (
             "交易所、钱包与链上任务给新用户的奖励。金额与交易量门槛写在前面，"
             "锁仓、提现与地区限制写在后面，避免只看到大字标题就开号。",
@@ -368,8 +368,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     },
     "bank": {
         "h1": ("银行、卡与跨境汇款", "Banks, cards and cross-border transfers"),
-        "title": ("海外银行开户奖励、虚拟卡与汇款优惠 · 优惠星图",
-                  "Overseas bank bonuses, virtual cards and transfer deals · PerkAtlas"),
+        "title": ("海外银行开户奖励、虚拟卡与汇款优惠 · nyl星图",
+                  "Overseas bank bonuses, virtual cards and transfer deals · nyl星图"),
         "lead": (
             "开户奖励、刷卡返现与汇款免手续费。这里的条目几乎都带身份门槛："
             "居民身份、税号、最低存款与直接入账要求，逐条写在卡片上。",
@@ -385,8 +385,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     },
     "cloud": {
         "h1": ("主机、VPS 与云资源", "Hosting, VPS and cloud resources"),
-        "title": ("免费 VPS、永久免费云主机与黑五折扣 · 优惠星图",
-                  "Free VPS, always-free cloud and Black Friday hosting · PerkAtlas"),
+        "title": ("免费 VPS、永久免费云主机与黑五折扣 · nyl星图",
+                  "Free VPS, always-free cloud and Black Friday hosting · nyl星图"),
         "lead": (
             "永久免费实例、试用额度、学生包与节日特价。规格（CPU / 内存 / 流量）、"
             "机房位置、端口限制与续期方式一律写全，方便直接横向比较。",
@@ -402,7 +402,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     },
     "esim": {
         "h1": ("eSIM 与漫游流量", "eSIM and roaming data"),
-        "title": ("免费 eSIM 流量与旅行套餐 · 优惠星图", "Free eSIM data and travel plans · PerkAtlas"),
+        "title": ("免费 eSIM 流量与旅行套餐 · nyl星图", "Free eSIM data and travel plans · nyl星图"),
         "lead": (
             "免费试用流量、旅行套餐与带本地号码的卡。覆盖地区、有效期、"
             "是否含号码、能否开热点分别列出，选卡时不用再翻三遍官网。",
@@ -418,8 +418,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     },
     "software": {
         "h1": ("软件、订阅与数字服务", "Software, subscriptions and digital services"),
-        "title": ("学生软件、开发者礼包与订阅折扣 · 优惠星图",
-                  "Student software, developer packs and subscription deals · PerkAtlas"),
+        "title": ("学生软件、开发者礼包与订阅折扣 · nyl星图",
+                  "Student software, developer packs and subscription deals · nyl星图"),
         "lead": (
             "学生包、开发者计划、订阅折扣与终身授权。平台、设备数、"
             "续费价格和毕业后是否失效写在同一条里，不把关键条件藏进小字。",
@@ -674,13 +674,13 @@ LEGAL_UPDATED = "2026-12-01"
 LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "about": {
         "zh": {
-            "title": "关于优惠星图 · 一个人工核验的优惠目录",
-            "desc": "优惠星图的编辑口径：只收能追到官方条款的优惠，六类分区、核验方式、更新节奏与投稿渠道。",
-            "h1": "关于这本优惠星图",
+            "title": "关于 nyl星图 · 一个人工核验的优惠目录",
+            "desc": "nyl星图的编辑口径：只收能追到官方条款的优惠，六类分区、核验方式、更新节奏与投稿渠道。",
+            "h1": "关于这本 nyl星图",
             "lead": "我们把全球优惠当成一张需要不断校正的地图：每一条都要能回到官方条款，每个数字都要能说清出处。",
             "sections": [
                 ("这是什么", [
-                    "优惠星图是一个人工核验的全球优惠目录，分六个分区：AI 与模型额度、加密空投与交易奖励、银行·卡·跨境汇款、主机与云资源、eSIM 与漫游流量、软件与数字服务。",
+                    "nyl星图是一个人工核验的全球优惠目录，分六个分区：AI 与模型额度、加密空投与交易奖励、银行·卡·跨境汇款、主机与云资源、eSIM 与漫游流量、软件与数字服务。",
                     "页面上不写「史上最强」这类形容词，只放能核对的事实：到手价值、参与门槛、可用地区、截止日期，以及领取需要的步骤。",
                 ]),
                 ("一条优惠怎么进来", [
@@ -702,13 +702,13 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "About PerkAtlas · a hand-checked offer directory",
-            "desc": "How PerkAtlas is edited: only offers traceable to official terms, six sections, verification, update rhythm and how to submit.",
+            "title": "About nyl星图 · a hand-checked offer directory",
+            "desc": "How nyl星图 is edited: only offers traceable to official terms, six sections, verification, update rhythm and how to submit.",
             "h1": "About this atlas",
             "lead": "We treat global offers as a map that needs constant correction: every entry must trace back to official terms, and every number must have a source.",
             "sections": [
                 ("What this is", [
-                    "PerkAtlas is a hand-checked directory of global offers in six sections: AI and model credits, crypto airdrops and trading rewards, banking, cards and transfers, hosting and cloud, eSIM and roaming data, and software and digital services.",
+                    "nyl星图 is a hand-checked directory of global offers in six sections: AI and model credits, crypto airdrops and trading rewards, banking, cards and transfers, hosting and cloud, eSIM and roaming data, and software and digital services.",
                     "The pages avoid superlatives. They carry facts you can check: realistic value, requirements, available regions, deadline, and the steps needed to claim.",
                 ]),
                 ("How an offer gets in", [
@@ -732,8 +732,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
     },
     "privacy": {
         "zh": {
-            "title": "隐私政策 · 优惠星图",
-            "desc": "优惠星图的隐私政策：纯静态站点、没有账号与后端存储、当前不加载统计或广告脚本，以及 Cookie 同意与你的权利。",
+            "title": "隐私政策 · nyl星图",
+            "desc": "nyl星图的隐私政策：纯静态站点、没有账号与后端存储、当前不加载统计或广告脚本，以及 Cookie 同意与你的权利。",
             "h1": "隐私政策",
             "lead": "这是一份纯静态站点：没有账号、没有后端数据库，也没有在你不知情时运行的追踪脚本。下面写清现在实际用了什么、以后可能用什么。",
             "sections": [
@@ -785,8 +785,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "Privacy policy · PerkAtlas",
-            "desc": "PerkAtlas privacy: a static site with no accounts or backend, no analytics or ad scripts today, plus cookie consent and your rights.",
+            "title": "Privacy policy · nyl星图",
+            "desc": "nyl星图 privacy: a static site with no accounts or backend, no analytics or ad scripts today, plus cookie consent and your rights.",
             "h1": "Privacy policy",
             "lead": "This is a static site: no accounts, no backend database, and no tracking script running without your knowledge. Here is what is actually used now and what might be used later.",
             "sections": [
@@ -840,8 +840,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
     },
     "disclosure": {
         "zh": {
-            "title": "链接与收录披露 · 优惠星图",
-            "desc": "优惠星图的链接披露：主链接为官方页面直链，当前无推广参数或返佣，未来接入会标注「推广」并加 rel=sponsored。",
+            "title": "链接与收录披露 · nyl星图",
+            "desc": "nyl星图的链接披露：主链接为官方页面直链，当前无推广参数或返佣，未来接入会标注「推广」并加 rel=sponsored。",
             "h1": "链接与收录披露",
             "lead": "主按钮指向官方活动页；站内目前没有任何推广、返佣或邀请参数。如果以后接入，会逐条标注「推广」并加 rel=sponsored。",
             "sections": [
@@ -870,8 +870,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "Links and listing disclosure · PerkAtlas",
-            "desc": "PerkAtlas disclosure: primary links go straight to official pages, no affiliate parameters today, and any future sponsored link will be labelled and marked rel=sponsored.",
+            "title": "Links and listing disclosure · nyl星图",
+            "desc": "nyl星图 disclosure: primary links go straight to official pages, no affiliate parameters today, and any future sponsored link will be labelled and marked rel=sponsored.",
             "h1": "Links and listing disclosure",
             "lead": "Primary buttons point at official offer pages. There are no affiliate, referral or invite parameters today; if that changes, each affected entry will be labelled and marked rel=sponsored.",
             "sections": [

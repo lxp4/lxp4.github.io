@@ -1,6 +1,6 @@
-# AGENTS.md — 优惠星图（公开接手入口）
+# AGENTS.md — nyl星图（公开接手入口）
 
-本仓库是「优惠星图」的全部源码与已发布产物：中文站 <https://lxp4.github.io/>，英文站 `/en/`。
+本仓库是「nyl星图」的全部源码与已发布产物：中文站 <https://lxp4.github.io/>，英文站 `/en/`。
 纯静态、零后端，`main` 分支直接由 GitHub Pages 发布。
 
 ## 目录
