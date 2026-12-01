@@ -1,0 +1,680 @@
+{
+ "version": 1,
+ "active": false,
+ "updated": "2026-12-01",
+ "note": "本站联盟项目注册表。active 为总开关，默认关闭：关闭时构建只输出官方直链，与未接入时完全一致。每个项目拿到真实邀请链接或优惠码后，把 aff_url / coupon_code 填上、该项目 active 与顶层 active 都设为 true，再重跑 build_site.py。严禁填入他人邀请码、虚构链接或推广参数。",
+ "policy": {
+  "secondary": [
+   "bank",
+   "crypto"
+  ],
+  "link": [
+   "esim",
+   "cloud",
+   "ai",
+   "software"
+  ],
+  "rules": {
+   "secondary": "银行与加密条目：主按钮永远是官方活动页直链（不加任何参数）；邀请链接 / 邀请码只出现在详情页的次级说明块，并标「推广」。",
+   "link": "eSIM / 云 / AI / 软件条目：主按钮可用含佣链接，必须带 rel=\"sponsored noopener noreferrer\"、卡片与详情页「推广」标、以及「不增加你的费用」披露。",
+   "expired": "已归档条目一律不挂佣，仍指向官方页面。"
+  }
+ },
+ "programs": [
+  {
+   "id": "saily",
+   "name": "Saily",
+   "domains": [
+    "saily.com"
+   ],
+   "categories": [
+    "esim"
+   ],
+   "network": "direct",
+   "commission": "15% of each new user's purchase",
+   "cookie_days": 30,
+   "payout": "monthly",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://saily.com/affiliate/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://saily.com/affiliate/",
+   "notes": "官网 FAQ：不需要网站或博客也可申请；30 天 Cookie；Nord Security 旗下。",
+   "policy": "link",
+   "priority": 1,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "writesonic",
+   "name": "Writesonic",
+   "domains": [
+    "writesonic.com"
+   ],
+   "categories": [
+    "ai"
+   ],
+   "network": "firstpromoter",
+   "commission": "20% recurring for 12 months",
+   "cookie_days": 30,
+   "payout": "monthly via FirstPromoter, from $50",
+   "min_payout": 50,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://writesonic.com/affiliate",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接订阅，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you subscribe through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://writesonic.com/affiliate",
+   "notes": "官方：无流量最低要求、多数 24 小时审批、30 天 Cookie。",
+   "policy": "link",
+   "priority": 2,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "racknerd",
+   "name": "RackNerd",
+   "domains": [
+    "racknerd.com"
+   ],
+   "categories": [
+    "cloud"
+   ],
+   "network": "direct",
+   "commission": "recurring revenue share (rate not published)",
+   "cookie_days": null,
+   "payout": "PayPal or account credit; commissions available 30 days after signup",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.racknerd.com/affiliates/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.racknerd.com/affiliates/",
+   "notes": "客户区内点 Affiliates 激活；循环分成；结佣 30 天后可提。",
+   "policy": "link",
+   "priority": 3,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "appsumo",
+   "name": "AppSumo",
+   "domains": [
+    "appsumo.com"
+   ],
+   "categories": [
+    "software",
+    "ai"
+   ],
+   "network": "impact",
+   "commission": "100% of sale up to $50 for new customers; 0-15% for returning",
+   "cookie_days": 7,
+   "payout": "Impact; commission calculated 60 days after month end",
+   "min_payout": 100,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://appsumo.com/p/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://appsumo.com/p/affiliates",
+   "notes": "全球可申请、2 个工作日审批；7 天 Cookie 为第三方目录值，官方页未列；$100 付款门槛（合同）。",
+   "policy": "link",
+   "priority": 4,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "airalo",
+   "name": "Airalo",
+   "domains": [
+    "airalo.com"
+   ],
+   "categories": [
+    "esim"
+   ],
+   "network": "impact",
+   "commission": "10% per sale (standard rate)",
+   "cookie_days": 30,
+   "payout": "monthly via Impact",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.airalo.com/m/resources/airalo-affiliate-program",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.airalo.com/m/resources/airalo-affiliate-program",
+   "notes": "官方页明确欢迎 comparison sites、deal websites、cashback/loyalty；30 天 Cookie；付款经 Impact（银行或 PayPal）。",
+   "policy": "link",
+   "priority": 5,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "digitalocean",
+   "name": "DigitalOcean",
+   "domains": [
+    "digitalocean.com"
+   ],
+   "categories": [
+    "cloud"
+   ],
+   "network": "cj",
+   "commission": "10% of monthly spend for 12 months per new paying user",
+   "cookie_days": null,
+   "payout": "via CJ",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.digitalocean.com/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接注册，本站可能获得佣金，你的费用不变。",
+   "disclosure_en": "We may earn a commission if you sign up through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.digitalocean.com/affiliates",
+   "notes": "官方：Anyone can join，经 CJ 申请；10% 连续 12 个月。",
+   "policy": "link",
+   "priority": 6,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "cloudways",
+   "name": "Cloudways",
+   "domains": [
+    "cloudways.com"
+   ],
+   "categories": [
+    "cloud"
+   ],
+   "network": "direct",
+   "commission": "up to $125/sale; or $30/sale + 7% lifetime; 7% sub-affiliate",
+   "cookie_days": 90,
+   "payout": "monthly",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.cloudways.com/en/affiliate-program.php",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.cloudways.com/en/affiliate-program.php",
+   "notes": "官方：No long forms / No approval delays；90 天 Cookie；可选阶梯或混合模式。",
+   "policy": "link",
+   "priority": 7,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "hostinger",
+   "name": "Hostinger",
+   "domains": [
+    "hostinger.com"
+   ],
+   "categories": [
+    "cloud"
+   ],
+   "network": "direct",
+   "commission": "starts at 40%, grows with sales volume",
+   "cookie_days": null,
+   "payout": "via Hostinger affiliate platform",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.hostinger.com/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.hostinger.com/affiliates",
+   "notes": "官方：免费注册、分钟级审核；40% 起。",
+   "policy": "link",
+   "priority": 8,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "binance",
+   "name": "Binance",
+   "domains": [
+    "binance.com"
+   ],
+   "categories": [
+    "crypto"
+   ],
+   "network": "direct",
+   "commission": "Spot 20/30/41/50%; Futures 10/30/40/50% of trading fees",
+   "cookie_days": null,
+   "payout": "into Binance account",
+   "min_payout": null,
+   "regions": "restricted regions excluded",
+   "requires_company": false,
+   "requires_kyc": true,
+   "trust_level": "A",
+   "apply_url": "https://www.binance.info/en/support/faq/detail/6233094e540b4ea4ac50387d1518911b",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接注册，本站可能获得交易手续费返佣，你的费率不变。",
+   "disclosure_en": "We may earn a trading-fee rebate if you register through this link; your fee rate is unchanged.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.binance.info/en/support/faq/detail/6233094e540b4ea4ac50387d1518911b",
+   "notes": "季度考核；净手续费口径；受限地区不适用。",
+   "policy": "secondary",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "domains": [
+    "elevenlabs.io"
+   ],
+   "categories": [
+    "ai"
+   ],
+   "network": "partnerstack",
+   "commission": "22% of all payments for first 12 months",
+   "cookie_days": null,
+   "payout": "via PartnerStack",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://elevenlabs.io/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接订阅，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you subscribe through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://elevenlabs.io/affiliates",
+   "notes": "官方：22%、前 12 个月、无上限。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "grammarly",
+   "name": "Grammarly",
+   "domains": [
+    "grammarly.com"
+   ],
+   "categories": [
+    "ai",
+    "software"
+   ],
+   "network": "direct",
+   "commission": "not published; activation bonus + performance tiers",
+   "cookie_days": 90,
+   "payout": "via affiliate platform",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.grammarly.com/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接订阅，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you subscribe through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.grammarly.com/affiliates",
+   "notes": "90 天 Cookie；比例未公布，需加入后确认。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "holafly",
+   "name": "Holafly",
+   "domains": [
+    "holafly.com"
+   ],
+   "categories": [
+    "esim"
+   ],
+   "network": "direct",
+   "commission": "not published; coupon-based (third-party reports 10% base, up to 20%)",
+   "cookie_days": null,
+   "payout": "via affiliate platform",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://esim.holafly.com/affiliate-program/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "使用本站专属折扣码购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission when you use our code, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://esim.holafly.com/affiliate-program/",
+   "notes": "按专属折扣码归因，不依赖 Cookie；比例官网未公布，10% 为第三方复核值，需加入后确认。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper",
+   "domains": [
+    "jasper.ai"
+   ],
+   "categories": [
+    "ai"
+   ],
+   "network": "firstpromoter",
+   "commission": "25% of subscription price (Creator/Teams)",
+   "cookie_days": null,
+   "payout": "via FirstPromoter",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.jasper.ai/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接订阅，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you subscribe through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.jasper.ai/affiliates",
+   "notes": "合同原文 25%；仅 Creator/Teams 等非企业订阅。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "moomoo-us",
+   "name": "Moomoo (US)",
+   "domains": [
+    "moomoo.com"
+   ],
+   "categories": [
+    "bank"
+   ],
+   "network": "direct",
+   "commission": "$100 trading coupons per $100 deposit referral (max 20); $100 NVDA + $100 coupons at $500",
+   "cookie_days": 30,
+   "payout": "in-app rewards",
+   "min_payout": null,
+   "regions": "US only (SSN required)",
+   "requires_company": false,
+   "requires_kyc": true,
+   "trust_level": "B",
+   "apply_url": "https://www.moomoo.com/us/support/topic4_448",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过本站邀请链接开户，双方可能获得奖励，本站可能获得推荐奖励。",
+   "disclosure_en": "If you open an account via our invite link, both sides may receive rewards and we may receive a referral reward.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.moomoo.com/us/support/topic4_448",
+   "notes": "仅美国居民 + SSN；30 天关系有效；不是开放联盟。",
+   "policy": "secondary",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "namecheap",
+   "name": "Namecheap",
+   "domains": [
+    "namecheap.com"
+   ],
+   "categories": [
+    "cloud",
+    "software"
+   ],
+   "network": "impact",
+   "commission": "not published; commission on new customer's first purchase",
+   "cookie_days": null,
+   "payout": "Impact (ETF/PayPal, $10 min) or CJ",
+   "min_payout": 10,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.namecheap.com/affiliates/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.namecheap.com/affiliates/",
+   "notes": "官方未公布比例；Impact 最低 $10、CJ 最低 $50。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "nomad-esim",
+   "name": "Nomad eSIM",
+   "domains": [
+    "nomadesim.com",
+    "getnomad.app"
+   ],
+   "categories": [
+    "esim"
+   ],
+   "network": "impact",
+   "commission": "from 10% per successful purchase (tiers by partner type)",
+   "cookie_days": 30,
+   "payout": "monthly via Impact",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.nomadesim.com/about/partner",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接购买，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you buy through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.nomadesim.com/about/partner",
+   "notes": "官方伙伴页欢迎创作者/博客/比价站；10% 起为第三方复核与页面 FAQ 指向，加入后以 Impact 后台为准。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "okx",
+   "name": "OKX",
+   "domains": [
+    "okx.com"
+   ],
+   "categories": [
+    "crypto"
+   ],
+   "network": "direct",
+   "commission": "default 30%, up to 50% of trading fees",
+   "cookie_days": null,
+   "payout": "into OKX account (USDT)",
+   "min_payout": null,
+   "regions": "approved markets only",
+   "requires_company": false,
+   "requires_kyc": true,
+   "trust_level": "A",
+   "apply_url": "https://www.okx.com/en-us/help/okx-affiliate-program-rules",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接注册，本站可能获得交易手续费返佣，你的费率不变。",
+   "disclosure_en": "We may earn a trading-fee rebate if you register through this link; your fee rate is unchanged.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.okx.com/en-us/help/okx-affiliate-program-rules",
+   "notes": "需 10 个有效新用户解锁；需 KYC；5 个月等级保护；中国区联盟不能赚中国用户返佣。",
+   "policy": "secondary",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "revolut",
+   "name": "Revolut",
+   "domains": [
+    "revolut.com"
+   ],
+   "categories": [
+    "bank"
+   ],
+   "network": "direct",
+   "commission": "in-app referral reward; amount varies by country/campaign",
+   "cookie_days": null,
+   "payout": "in-app",
+   "min_payout": null,
+   "regions": "varies",
+   "requires_company": false,
+   "requires_kyc": true,
+   "trust_level": "B",
+   "apply_url": "https://www.revolut.com/legal/referrals-terms/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过本站邀请链接注册，双方可能获得奖励，本站可能获得推荐奖励。",
+   "disclosure_en": "If you sign up via our invite link, both sides may receive a reward and we may receive a referral reward.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.revolut.com/legal/referrals-terms/",
+   "notes": "仅收到官方邀请的现有客户可参与；每活动最多 5 人；不是开放联盟。",
+   "policy": "secondary",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "synthesia",
+   "name": "Synthesia",
+   "domains": [
+    "synthesia.io"
+   ],
+   "categories": [
+    "ai"
+   ],
+   "network": "direct",
+   "commission": "not published",
+   "cookie_days": null,
+   "payout": "via program",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.synthesia.io/affiliates",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接订阅，本站可能获得佣金，你的价格不变。",
+   "disclosure_en": "We may earn a commission if you subscribe through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.synthesia.io/affiliates",
+   "notes": "有 affiliate/推荐伙伴计划；比例未公布。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "vultr",
+   "name": "Vultr",
+   "domains": [
+    "vultr.com"
+   ],
+   "categories": [
+    "cloud"
+   ],
+   "network": "direct",
+   "commission": "not published on official page; third-party reports up to $100/referral",
+   "cookie_days": null,
+   "payout": "business day after 1st and 15th",
+   "min_payout": null,
+   "regions": "global",
+   "requires_company": false,
+   "requires_kyc": false,
+   "trust_level": "C",
+   "apply_url": "https://www.vultr.com/company/referral-program/",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接注册，本站可能获得佣金，你的费用不变。",
+   "disclosure_en": "We may earn a commission if you sign up through this link, at no extra cost to you.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://www.vultr.com/company/referral-program/",
+   "notes": "被推荐用户需活跃 30+ 天；官方未列比例，需登录门户确认。",
+   "policy": "link",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "domains": [
+    "wise.com"
+   ],
+   "categories": [
+    "bank"
+   ],
+   "network": "partnerize",
+   "commission": "website: negotiated via Partnerize; influencer: £10 per qualifying referral",
+   "cookie_days": null,
+   "payout": "Partnerize / Wise GBP account",
+   "min_payout": null,
+   "regions": "global (product availability varies)",
+   "requires_company": false,
+   "requires_kyc": true,
+   "trust_level": "B",
+   "apply_url": "https://wise.com/gb/partnerwise",
+   "aff_url": "",
+   "coupon_code": "",
+   "disclosure_zh": "通过此链接注册，本站可能获得佣金；你的汇率与费用不变。",
+   "disclosure_en": "We may earn a commission if you sign up through this link; your rates and fees are unchanged.",
+   "verified_at": "2026-12-01",
+   "source_url": "https://wise.com/help/articles/6hmyCEpnZKN7W3Fc0J93g8/influencer-referral-program-at-wise",
+   "notes": "£10/人需被推荐人累计转账或消费 ≥£200 等值；禁止品牌词投放、禁止宣传免手续费券。",
+   "policy": "secondary",
+   "priority": null,
+   "active": false,
+   "status": "verified"
+  }
+ ]
+}

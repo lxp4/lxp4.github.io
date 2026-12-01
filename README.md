@@ -24,6 +24,13 @@ category/<slug>/index.html     # 6 大类的中文静态目录页（banner 面�
 en/category/<slug>/index.html  # 同上，纯英文；slug 取 ai / crypto / bank / cloud / esim / software
 archive/index.html             # 归档列表页：全部已结束条目按截止时间倒序，可展开卡片 / 翻页 / 进详情页
 en/archive/index.html          # 同上，纯英文（与 /archive/ 的 hreflang 互指）
+collections/index.html         # 场景专辑索引：12 个按处境筛选的入口
+collections/<slug>/index.html  # 单个专辑（零门槛 / 中国可办 / ≥$100 / 30 天内截止 / 免费 eSIM / 永久免费云 / AI 额度 / 学生 / 不绑卡 / 加密新人 / 开户奖 / 本周新收录）
+en/collections/…               # 同上，纯英文
+compare/index.html             # 六个分区的横向对比表（价值 / 门槛 / 地区 / 截止 / 直达）
+en/compare/index.html          # 同上，纯英文
+feed.xml · feed.json           # 中文订阅源（RSS 2.0 / JSON Feed 1.1，各取最新 50 条在效条目）
+en/feed.xml · en/feed.json     # 英文订阅源
 about|privacy|disclosure/index.html     # 合规页（中英各一份，页脚只有一行「关于 · 隐私 · 披露」文字链接）
 en/about|privacy|disclosure/index.html  # 同上，纯英文；给 AdSense 审核与投稿说明用
 assets/css/style.css        # 手写样式：公共骨架 + 首页（刊头 / 检索台 / 精选 / 目录 / 条目行 / 弹层）
@@ -37,16 +44,18 @@ assets/fav/<domain>.webp # 构建时缓存到本地的站点图标（48×48 WebP
 assets/og-cover.png     # 1200×630 中文社交分享封面（scripts/make_og_cover.py 生成）
 assets/og-cover-en.png  # 1200×630 英文社交分享封面（/en/ 的 og:image，同一脚本 `en` 参数生成）
 data/deals.json         # 优惠条目（中文 12 项标准字段；抽奖 / 阶梯类另有 value_expected）
+data/affiliates.json    # 联盟项目注册表（总开关 + 每项目 active / aff_url / coupon_code；默认全关）
 data/deals_en.json      # 全部条目的英文翻译，按 id 对应 deals.json（title / highlight / regions / value / content / conditions / steps / risk / source）
 data/meta.json          # 统计与最后更新时间
 data/sources.json       # 信源分层调度表（P0/P1/P2 + 暂停源 + 关键词组），plan_round.py 读它、回写各源的抓取时间
 scripts/common.py          # 共用常量与函数（北京时间、类别、状态、value_expected）
 scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英文标签、英文日期格式
 scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（索引 + 分片，含 /en/ 与 hreflang）
-scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片）+ sitemap-plain.xml（精简诊断版）
+scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页、24 个专辑页、2 个对比页、4 个订阅源，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片）+ sitemap-plain.xml（精简诊断版）
 scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer / HowTo 字段齐全（构建时自动跑，也可单独跑）
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
+scripts/affiliates.py      # 联盟注册表的读取、域名匹配、分区策略（secondary / link）与配置体检
 scripts/eligibility.py     # 参与资格 6 个字段的枚举、默认值、双语标签与 JSON-LD（eligibleRegion / ineligibleRegion）取数
 scripts/label_eligibility.py # Bank / eSIM 的 6 个资格字段逐条标定（幂等，漏标直接报错）
 scripts/label_deals.py     # kyc_level / vowifi / utility（U）逐条标定（幂等，漏标直接报错）
@@ -157,15 +166,84 @@ CLS **0**、零横向溢出、展开 / 复制 / 浮层全部正常；归档卡�
 
 ## 推广 / 返佣链接（affiliate）
 
-默认不带推广字段，渲染与以前完全一样。要给某条接推广：
+钱路由 `data/affiliates.json` + `scripts/affiliates.py` 统一控制，**默认全关**（顶层 `active: false`）：
+构建产物与未接入时逐字一致，不会出现任何推广参数。
 
-- `data/deals.json` 里加 `"affiliate": true`（或直接加 `"aff_url"`）：有 `aff_url` 时主按钮用它的地址，
-  只标 `affiliate` 时退回官方 `url`；
-- 卡片主按钮与详情页「前往官方活动页」自动加 `rel="sponsored noopener noreferrer"`，卡片第二行、
-  分类目录行与详情页徽标行显示「推广 / Aff（全称 Affiliate link）」小标，详情页按钮下多一行
-  「不增加你的费用」披露；
-- `aff_url` 同样过 http(s) 白名单，`javascript:` 这类值会让构建直接失败；
-- 对读者的口径同步写在 `/disclosure/` 与 `/en/disclosure/`。
+- **注册表**：每个项目一条，含 `id / name / domains / categories / network / commission / cookie_days /
+payout / trust_level / apply_url / aff_url / coupon_code / disclosure_zh / disclosure_en / notes`，
+  外加本站字段 `policy`（`secondary` 或 `link`）、`active`、`status`（`verified` / `paused` / `rejected`）、`priority`。
+- **分区策略**：`bank` / `crypto` 走 `secondary`——主按钮永远是官方直链（不加任何参数），邀请链接与邀请码
+  只出现在详情页的次级说明块；`esim` / `cloud` / `ai` / `software` 走 `link`——主按钮可用含佣链接。
+- **启用条件**：总开关 `active: true` + 该项目 `active: true` + `status: "verified"` + 有真实 `aff_url`
+  （secondary 项目至少要 `aff_url` 或 `coupon_code`）。缺一项就不挂；已归档条目与 `aff_ok: false` 的条目一律不挂。
+- **渲染**：含佣主按钮与链接自动加 `rel="sponsored noopener noreferrer"`，卡片第二行、分类目录行与
+  详情页徽标行显示「推广」小标，详情页按钮下多一行「不增加你的费用」披露；次级邀请块同样带 `sponsored` 与「推广」标。
+- **披露页自动生成**：`/disclosure/` 与 `/en/disclosure/` 的第二段由 `disclosure_page_data()` 按注册表实时生成——
+  总开关关闭时写明「站内零推广参数」并公开已核验但未启用的项目数；启用后逐条列出项目、分区、佣金口径、
+  Cookie 天数、结算方式与挂链策略。不要手改这两页的项目清单。
+- **校验**：`affiliates.validate()` 在每次构建时跑；id 重复、域名解析不了、已启用却缺链接、strategy 与分区
+  不自洽，都会直接拒绝构建。
+- **旧字段兜底**：`data/deals.json` 里的 `"affiliate": true` / `"aff_url"` 仍可用（手工单条挂链），同样过
+  http(s) 白名单并加 `sponsored`；新接入一律走注册表。
+
+## 详情页结论卡与历史最高
+
+- **四行结论卡**：标题下方的 `<section class="pa-vd">`，用 `<dl>` 成对输出「能拿多少 / 谁能办 / 何时截止 /
+  最后核验」。四行全部来自既有字段：价值取展示口径，门槛由 `kyc_level` + 身份 / 居住 / 入金拼短句，地区取
+  `regions` 第一个分号前的地理范围（过长的收尾），截止取 `end`，核验取 `last_verified`。不新增判断、不估算。
+- **历史最高**：数据里写 `"is_ath": true` 才会出「历史最高」标；有 `value_hist`
+  （`[{"date": "2025-08", "value_num": 300}]`）时自动写成「历史最高 $300（2025-08）」，`ath_note` / `ath_note_en`
+  可覆盖这句说明。**严禁无依据地标历史最高。**
+- **同品牌在册最高**：构建时另算一种标注——同一品牌在站内有 ≥2 条在效条目、这条可预期价值最高且 ≥$100，
+  详情页出「同品牌在册最高」标并注明「在本站收录的同品牌条目里额度最高」。它只陈述本站收录范围，
+  不冒充品牌的历史最高。
+
+## 场景专辑（collections）
+
+- `/collections/` 索引 + 12 个专辑（`/collections/<slug>/`），中英各一套，共 24 页 + 2 个索引页。
+- 文案（标题 / 导语 / description）在 `scripts/i18n.py` 的 `COLLECTIONS`；筛选规则在 `build_site.collection_match()`，
+  **只靠 `deals.json` 既有字段**：
+
+  | slug | 口径 |
+  | --- | --- |
+  | `free-zero` | 真正免费 + 免 KYC + 无入金 / 居住 / 手机 / 证件要求 |
+  | `china-ok` | `kyc_level` 为 `cn_ok` 或 `cn_ok_extra` |
+  | `high-value` | `value_expected ≥ 100` |
+  | `closing-30d` | 30 天内截止，按截止日升序 |
+  | `esim-free` | eSIM 分区 + 真正免费 / 免费试用 |
+  | `cloud-always-free` | 云分区 + 真正免费 |
+  | `ai-credits` | AI 分区 + 免费 / 试用 + 价值 > 0 |
+  | `student` | 学生身份，或标题 / 正文含「学生 / 教育 / edu / student」 |
+  | `no-card` | 真正免费 + 无入金要求 |
+  | `crypto-signup` | 加密分区 + 价值 > 0 |
+  | `bank-bonus` | 银行分区 + 需要充值 + 价值 ≥ 100 |
+  | `new-week` | 最近 7 天入库，按入库时间倒序 |
+
+- 专辑不内联在首页，首页只放 12 个入口 chips（含条数）与「全部专辑 / 对比表」两个链接；专辑页用分类页那套
+  `pa-cat__*` 行卡，保证与全站同一套读屏语义。
+
+## 分区横向对比（compare）
+
+- `/compare/` 与 `/en/compare/`：六个分区各一张表，取该分区在效条目里可预期价值最高的 12 条。
+- 表格是真 `<table>`：`<caption>`（读屏可读，视觉隐藏）+ `<thead>` + 每列 `<th scope="col">` + 每行首格
+  `<th scope="row">`；列为「条目 / 价值 / 门槛（KYC / 身份）/ 地区 / 截止 / 直达」。
+- 截止列写具体日期 + 剩余天数；地区列取 `regions` 的地理范围短句；直达列永远指向官方 `url`（不挂佣），
+  用 `rel="noopener nofollow"`。
+- 分类页标题行有「这个分区的对比表 →」直达对应锚点（`#cmp-<slug>`），锚点带 `scroll-margin-top`，不被吸顶导航盖住。
+
+## 订阅源（RSS / JSON Feed）
+
+- `feed.xml`（RSS 2.0，带 `atom:link rel=self`）与 `feed.json`（JSON Feed 1.1），中英各一份，取最新 50 条在效条目，
+  按 `added_at` 倒序；条目字段只用数据里已有的事实：标题、链接、highlight（附价值）、分类、入库时间。
+- 全站 `<head>` 用两个 `<link rel="alternate">`（`application/rss+xml` / `application/feed+json`）做自动发现，
+  语言跟着页面走（英文页指向 `/en/feed.*`）；页脚「订阅」列有 RSS 与 JSON Feed 两个文字链接。
+- 订阅源不进 sitemap；条目链接都是 `/d/<id>/` 详情页，带 canonical 与结构化数据。
+
+## 站内链接与 sitemap（新增页面）
+
+`scripts/common.py` 的 `_sitemap_groups()` 已把 `/collections/`、12 个专辑、`/compare/` 与中英成对写进分片，
+`check_schema.py` 也会扫专辑页与对比页（要求 `CollectionPage` + `ItemList` + `BreadcrumbList`），
+`check_en_pages()` 的英文 CJK 体检覆盖 `/en/collections/**` 与 `/en/compare/`。
 
 ## 第三方 / 风控小徽标（caution）
 

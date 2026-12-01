@@ -255,6 +255,7 @@ U: dict[str, tuple[str, str]] = {
     "cat_kicker": ("分区目录", "Section index"),
     "cat_count": ("{n} 条在册", "{n} entries"),
     "cat_sort_note": ("按综合分排序", "Ordered by our score"),
+    "cat_compare_link": ("这个分区的对比表", "Comparison table for this section"),
     "cat_other": ("其他分区", "Other sections"),
     "cat_aria": ("分区导航", "Section navigation"),
     "cat_all_home": ("回总目录", "Back to the index"),
@@ -311,6 +312,114 @@ U: dict[str, tuple[str, str]] = {
     "legal_nav_aria": ("页面内导航", "On this page"),
     "cookie_settings": ("Cookie 设置", "Cookie settings"),
     "cookie_settings_aria": ("打开 Cookie 同意设置", "Open cookie settings"),
+
+    # ---- 专辑 / 对比 / 订阅源 ---------------------------------------------
+    "nav_collections": ("专辑", "Collections"),
+    "nav_compare": ("对比", "Compare"),
+    "foot_h_feeds": ("订阅", "Feeds"),
+    "foot_rss": ("RSS 订阅", "RSS feed"),
+    "foot_json": ("JSON Feed", "JSON Feed"),
+    "home_coll_kicker": ("场景专辑", "Collections"),
+    "home_coll_h2": ("按处境挑，不按品牌挑", "Pick by your situation, not by brand"),
+    "home_coll_note": (
+        "十二个入口：零门槛、中国可办、高价值、即将截止、免费 eSIM 与永久免费云……",
+        "Twelve ways in: no strings, mainland-friendly, high value, closing soon, free eSIM, always-free cloud and more.",
+    ),
+    "home_coll_all": ("全部专辑", "All collections"),
+    "home_coll_aria": ("场景专辑入口", "Collection shortcuts"),
+    "home_cmp_link": ("分区横向对比表", "Comparison tables"),
+    "home_cmp_note": ("六个分区同屏比价值、门槛与截止", "Compare value, gate and deadline across all six sections"),
+
+    # ---- 详情页结论卡 -----------------------------------------------------
+    "verdict_h": ("四行结论", "At a glance"),
+    "verdict_value": ("能拿多少", "What you get"),
+    "verdict_who": ("谁能办", "Who can apply"),
+    "verdict_deadline": ("何时截止", "Deadline"),
+    "verdict_checked": ("最后核验", "Last checked"),
+    "verdict_who_none": ("无需 KYC，地区不限", "No KYC, no region limit"),
+    "ath_badge": ("历史最高", "All-time high"),
+    "ath_site_badge": ("同品牌在册最高", "Brand high, listed"),
+    "ath_note_site": (
+        "在本站收录的同品牌条目里，这一条的额度最高（按可预期价值）。",
+        "Highest expected value among this brand's entries listed here.",
+    ),
+    "ath_note_hist": ("历史最高 {v}（{d}）", "All-time high {v} ({d})"),
+    "invite_head": ("邀请链接与邀请码", "Invite link and code"),
+    "invite_link": ("用本站邀请链接", "Use our invite link"),
+    "invite_code": ("邀请码", "Invite code"),
+    "invite_copy_aria": ("复制邀请码 {c}", "Copy invite code {c}"),
+    "invite_note": (
+        "通过邀请链接或邀请码注册，双方可能获得奖励，本站可能获得推荐奖励；你的费用不变。",
+        "Registering through the invite link or code may reward both sides and we may receive a referral reward; your cost is unchanged.",
+    ),
+    "invite_official": (
+        "上方的官方按钮不经过任何邀请参数，两边都用同一条条款。",
+        "The official button above carries no invite parameters; both paths use the same terms.",
+    ),
+
+    # ---- 专辑页 -----------------------------------------------------------
+    "coll_kicker": ("场景专辑", "Collection"),
+    "coll_count": ("{n} 条在册", "{n} entries"),
+    "coll_sort_value": ("按可预期价值排序", "Ordered by expected value"),
+    "coll_sort_end": ("按截止时间从近到远", "Soonest deadline first"),
+    "coll_sort_new": ("按收录时间倒序", "Newest first"),
+    "coll_other": ("其他专辑", "Other collections"),
+    "coll_home": ("回总目录", "Back to the index"),
+    "coll_compare": ("看分区横向对比表", "See the comparison tables"),
+    "coll_index_h1": ("场景专辑：按你的处境挑", "Collections: pick by your situation"),
+    "coll_index_title": ("场景专辑：零门槛、中国可办、高价值与即将截止 · nyl星图",
+                         "Collections: free, China-friendly, high value and closing soon · nyl星图"),
+    "coll_index_lead": (
+        "同一个库，换十二种问法：不绑卡能拿什么、大陆证件能办什么、哪几条快截止、免费 eSIM 与永久免费云分别有哪些。",
+        "One library, twelve questions: what needs no card, what a mainland ID can claim, what closes soon, and where the free eSIM and always-free cloud offers are.",
+    ),
+    "coll_index_desc": (
+        "nyl星图的场景专辑入口：零门槛免费、中国大陆身份可办、≥$100 高价值、30 天内截止、免费 eSIM、永久免费云、AI 额度、学生优惠等十二个主题，逐条附门槛与截止时间。",
+        "Twelve themed collections from nyl星图: no-strings free offers, mainland-ID friendly, $100+, closing within 30 days, free eSIM, always-free cloud, AI credits and student deals, each with gate and deadline.",
+    ),
+    "coll_index_kicker": ("场景索引", "Collection index"),
+    "coll_switch_aria": ("读这一页的英文版", "Read this page in English"),
+    "coll_switch_aria_zh": ("读这一页的中文版", "Read this page in Chinese"),
+    "coll_deals_in": ("本专辑共 {n} 条", "{n} entries in this collection"),
+
+    # ---- 对比页 -----------------------------------------------------------
+    "cmp_kicker": ("横向对比", "Comparison"),
+    "cmp_h1": ("分区横向对比：价值、门槛、截止一览", "Side by side: value, gate and deadline by section"),
+    "cmp_title": ("AI、eSIM、云主机、银行优惠横向对比表 · nyl星图",
+                  "Comparison tables for AI, eSIM, cloud and banking offers · nyl星图"),
+    "cmp_lead": (
+        "每个分区取可预期价值最高的 {n} 条排成一张表。第一列是条目名，后面依次是价值、门槛、地区、截止与官方直达；读屏按行朗读，表头带列范围。",
+        "The top {n} entries by expected value in each section, one table each: offer name first, then value, gate, region, deadline and a direct official link. Screen readers announce row by row with column scopes.",
+    ),
+    "cmp_desc": (
+        "AI、eSIM、云主机、银行、加密与软件六个分区的横向对比表：可预期价值、KYC 与身份门槛、可用地区、截止时间与官方直达链接。",
+        "Comparison tables for all six sections — AI, eSIM, cloud, banking, crypto and software — with expected value, KYC and identity gates, regions, deadlines and direct official links.",
+    ),
+    "cmp_jump": ("跳到分区", "Jump to a section"),
+    "cmp_col_item": ("条目", "Offer"),
+    "cmp_col_value": ("价值", "Value"),
+    "cmp_col_gate": ("门槛（KYC / 身份）", "Gate (KYC / ID)"),
+    "cmp_col_region": ("地区", "Region"),
+    "cmp_col_end": ("截止", "Deadline"),
+    "cmp_col_link": ("直达", "Direct"),
+    "cmp_link_text": ("官方页", "Official"),
+    "cmp_link_text_src": ("原帖", "Source post"),
+    "cmp_link_aria": ("在新标签页打开「{t}」的官方页面", "Open the official page for {t} in a new tab"),
+    "cmp_caption": ("{c}：按可预期价值取前 {n} 条（{d} 更新）",
+                    "{c}: top {n} by expected value (updated {d})"),
+    "cmp_empty": ("这个分区暂时没有可对比的在效条目。", "No live entries to compare in this section yet."),
+    "cmp_method": ("怎么读这张表", "How to read this table"),
+    "cmp_method_note": (
+        "「价值」是按官网条款折算的可预期到手价值，不是保证；「门槛」先看 KYC 一级，再对照条目详情里的身份、入金与居住要求；「截止」为活动结束日期，长期有效的写「长期」。",
+        "Value is the realistic amount implied by the official terms, not a promise. Gate starts with the KYC level; identity, funding and residency requirements sit on each entry. Deadline is the offer's end date; open-ended offers say so.",
+    ),
+
+    # ---- 订阅源 -----------------------------------------------------------
+    "feed_title": ("nyl星图 · 最新优惠", "nyl星图 · Latest offers"),
+    "feed_desc": (
+        "nyl星图最新收录的全球优惠：价值、门槛、地区与截止时间，逐条回到官方页面。",
+        "The newest offers listed on nyl星图, with value, gate, region and deadline, each linking to its official page.",
+    ),
 }
 
 # 花费类型的中英对照（数据里存中文枚举，英文页翻译）
@@ -330,6 +439,190 @@ CAT_EN = {
     "esim": ("eSIM", "eSIM"),
     "software": ("Software", "Apps"),
 }
+
+# ---------------------------------------------------------------- 场景专辑
+# 每条专辑只靠 deals.json 的既有字段筛选（见 build_site.collection_match），不手工点名条目：
+# 数据变了，专辑跟着变，不会出现「页面写着 8 条、库里只剩 3 条」的错位。
+COLLECTIONS: list[dict] = [
+    {
+        "slug": "free-zero",
+        "short": ("零门槛", "No strings"),
+        "h1": ("零门槛免费：不用绑卡、不用 KYC", "No strings: free with no card and no KYC"),
+        "title": ("零门槛免费：不绑卡、不用 KYC 的优惠清单 · nyl星图",
+                  "Free with no card and no KYC · nyl星图"),
+        "lead": (
+            "只要一个邮箱就能开始：不绑卡、不交证件、不押金。按可预期价值排序，每条的领取步骤与暗坑都在详情页里。",
+            "Start with nothing but an email: no card, no ID documents, no deposit. Sorted by expected value, with the steps and caveats on each entry's own page.",
+        ),
+        "desc": (
+            "nyl星图零门槛专辑：不收卡、不做 KYC 的免费额度、免费流量与免费软件，逐条标明领取条件、地区限制与截止时间。",
+            "Free offers with no card and no KYC: credits, data and software you can claim with just an email, with requirements, regions and deadlines on every entry.",
+        ),
+    },
+    {
+        "slug": "china-ok",
+        "short": ("中国可办", "China-friendly"),
+        "h1": ("中国大陆身份或护照能办", "Claimable with a mainland Chinese ID or passport"),
+        "title": ("中国大陆身份或护照能办的海外优惠 · nyl星图",
+                  "Overseas offers a mainland Chinese ID or passport can claim · nyl星图"),
+        "lead": (
+            "把「大陆证件可 KYC」与「大陆证件 + 海外条件」放在一起：护照、身份证、地址证明分别要哪一样，条目里写清楚；要海外地址或税号的也照实标出。",
+            "Two groups in one place: offers that accept mainland documents for KYC, and those that accept them plus an overseas condition. Each entry says whether it needs a passport, an ID card or proof of address, and flags any overseas address or tax number.",
+        ),
+        "desc": (
+            "大陆身份能办的海外银行、券商、交易所与 eSIM 优惠：标明护照、身份证、地址证明与海外税号要求，附截止时间与领取步骤。",
+            "Overseas banking, brokerage, exchange and eSIM offers a mainland Chinese identity can claim, with passport, ID, address and foreign tax-number requirements plus deadlines and steps.",
+        ),
+    },
+    {
+        "slug": "high-value",
+        "short": ("≥$100", "$100+"),
+        "h1": ("单笔价值 ≥$100 的高价值条目", "Entries worth $100 or more"),
+        "title": ("单笔价值 ≥$100 的高价值优惠 · nyl星图", "Offers worth $100 or more · nyl星图"),
+        "lead": (
+            "按可预期到手价值排序。金额是官网条款折算出的大致上限或期望值，不是保证；门槛、锁定期与到账方式都写在卡片上，别只看大字。",
+            "Ordered by realistic expected value. Amounts are the upper bound or expected value implied by the official terms, not a promise; gates, lock-ups and payout timing are on every card.",
+        ),
+        "desc": (
+            "nyl星图高价值专辑：单笔可预期价值不低于 100 美元的银行开户奖、券商奖励、云额度与 AI 抵扣，标明门槛、锁定期与到账时间。",
+            "High-value offers on nyl星图: bank bonuses, brokerage rewards, cloud credits and AI allowances worth $100 or more, with gates, lock-ups and payout timing.",
+        ),
+    },
+    {
+        "slug": "closing-30d",
+        "short": ("快截止", "Closing soon"),
+        "h1": ("30 天内截止：先处理快过期的", "Closing within 30 days: handle these first"),
+        "title": ("30 天内截止的优惠：按截止日期排 · nyl星图",
+                  "Offers closing within 30 days, soonest first · nyl星图"),
+        "lead": (
+            "按截止日期从近到远排，剩几天写在每一行；已经结束的条目不在这里，去归档页查。",
+            "Sorted by end date, soonest first, with the days left on every row. Closed offers are not listed here; they live in the archive.",
+        ),
+        "desc": (
+            "30 天内截止的全球优惠清单：按剩余天数排序，逐条写明价值、门槛与截止日，避免错过开户奖、免费额度与 eSIM 试用。",
+            "Offers closing within 30 days, sorted by days remaining, with value, gate and end date on each so no bonus or trial is missed.",
+        ),
+    },
+    {
+        "slug": "esim-free",
+        "short": ("免费 eSIM", "Free eSIM"),
+        "h1": ("免费 eSIM 流量与试用卡", "Free eSIM data and trial cards"),
+        "title": ("免费 eSIM 流量与试用卡合集 · nyl星图", "Free eSIM data and trial cards · nyl星图"),
+        "lead": (
+            "落地就能用的试用流量、免费漫游包与带号码的 eSIM；覆盖地区、有效期、是否含号码与热点支持逐条列出。",
+            "Trial data, free roaming packs and eSIMs that come with a number. Coverage, validity, whether a number is included and hotspot support each get a line.",
+        ),
+        "desc": (
+            "免费 eSIM 与试用流量合集：旅行试用卡、免费漫游包与带号码的 eSIM，标明覆盖地区、有效期、号码与热点支持。",
+            "Free eSIM offers and trial data: travel trial cards, free roaming packs and eSIMs with a number, with coverage, validity, number and hotspot support.",
+        ),
+    },
+    {
+        "slug": "cloud-always-free",
+        "short": ("永久免费云", "Always-free cloud"),
+        "h1": ("永久免费云主机与 VPS", "Always-free cloud hosts and VPS"),
+        "title": ("永久免费云主机与免费 VPS 合集 · nyl星图", "Always-free cloud hosts and free VPS · nyl星图"),
+        "lead": (
+            "真正长期免费（不是 30 天试用）的实例与额度：CPU、内存、流量、机房与续期条件都写全，方便直接横向比。",
+            "Instances and allowances that stay free (not a 30-day trial): CPU, RAM, transfer, location and renewal terms are spelled out for direct comparison.",
+        ),
+        "desc": (
+            "永久免费云主机与免费 VPS 清单：长期免费实例、免费额度与开发者套餐，附 CPU、内存、流量、机房位置与续期条件。",
+            "Always-free cloud hosts and free VPS: long-term free instances, allowances and developer tiers, with CPU, RAM, transfer, location and renewal terms.",
+        ),
+    },
+    {
+        "slug": "ai-credits",
+        "short": ("AI 额度", "AI credits"),
+        "h1": ("AI 工具免费额度", "Free AI credits"),
+        "title": ("AI 工具免费额度：token、credits 与试用 · nyl星图",
+                  "Free AI credits: tokens, credits and trials · nyl星图"),
+        "lead": (
+            "注册就能拿的 token、credit 与免费套餐；要不要绑卡、额度多久过期、会不会自动扣费，逐条写明。",
+            "Tokens, credits and free plans you can claim at sign-up, with a note on card requirements, how long the credit lasts and whether billing starts automatically.",
+        ),
+        "desc": (
+            "AI 工具免费额度合集：模型 API、编程助手、图像与语音服务的免费 token、credits 和学生套餐，附绑卡要求与截止时间。",
+            "Free AI credits: tokens, credits and student plans for model APIs, coding assistants, image and voice tools, with card requirements and deadlines.",
+        ),
+    },
+    {
+        "slug": "student",
+        "short": ("学生", "Students"),
+        "h1": ("学生与教育优惠", "Student and education offers"),
+        "title": ("学生与教育优惠：软件、云额度与订阅折扣 · nyl星图",
+                  "Student offers: software, cloud credits and subscriptions · nyl星图"),
+        "lead": (
+            "教育邮箱、学生认证能拿的软件授权、云额度与订阅折扣；毕业之后还能不能用，也写在条目里。",
+            "Software licences, cloud credits and subscription discounts available with an education email or student verification, including whether they survive graduation.",
+        ),
+        "desc": (
+            "学生与教育优惠合集：教育邮箱可领的软件授权、云额度与订阅折扣，标明认证方式、毕业后的有效期与截止时间。",
+            "Student and education offers: software licences, cloud credits and subscription discounts for education emails, with verification, post-graduation validity and deadlines.",
+        ),
+    },
+    {
+        "slug": "no-card",
+        "short": ("不绑卡", "No card"),
+        "h1": ("不用绑卡的免费条目", "Free offers that never ask for a card"),
+        "title": ("不用绑卡的免费优惠：不押金、不入金 · nyl星图",
+                  "Free offers with no card, no deposit · nyl星图"),
+        "lead": (
+            "不要求信用卡、不要求押金的免费条目；需要入金、先消费或订购付费套餐的都不在这一页。",
+            "Free entries that ask for neither a credit card nor a deposit. Anything needing a top-up, a purchase or a paid plan stays out of this list.",
+        ),
+        "desc": (
+            "不用绑卡的免费优惠清单：不押金、不入金、不订购付费套餐的免费额度与试用，逐条附领取条件与截止时间。",
+            "Free offers that never ask for a card: credits and trials with no deposit, no top-up and no paid plan, each with its requirements and deadline.",
+        ),
+    },
+    {
+        "slug": "crypto-signup",
+        "short": ("加密新人", "Crypto sign-up"),
+        "h1": ("加密交易所新人奖励", "Crypto exchange sign-up rewards"),
+        "title": ("加密交易所与钱包新人奖励合集 · nyl星图",
+                  "Crypto exchange and wallet sign-up rewards · nyl星图"),
+        "lead": (
+            "注册、入金或完成首笔交易能拿的奖励；交易量门槛、锁仓、提现与地区限制写在前面。",
+            "Rewards for registering, depositing or making a first trade. Volume thresholds, lock-ups, withdrawal rules and regional limits come first.",
+        ),
+        "desc": (
+            "加密交易所与钱包的新人奖励：注册赠金、首笔交易奖励与积分计划，标明交易量、锁仓、提现与地区限制。",
+            "Crypto exchange and wallet sign-up rewards: registration bonuses, first-trade rewards and points programmes, with volume, lock-up, withdrawal and regional terms.",
+        ),
+    },
+    {
+        "slug": "bank-bonus",
+        "short": ("开户奖", "Bank bonus"),
+        "h1": ("银行开户奖励 ≥$100", "Bank account bonuses of $100 or more"),
+        "title": ("银行开户奖励 ≥$100：直存与锁定期一览 · nyl星图",
+                  "Bank account bonuses of $100 or more, with direct-deposit and lock-up terms · nyl星图"),
+        "lead": (
+            "开户、直存或刷卡能拿的现金奖励；居民身份、税号、最低存款与到账时间都标在每一行。",
+            "Cash bonuses for opening an account, setting up direct deposit or spending on a card, with residency, tax number, minimum deposit and payout timing on every row.",
+        ),
+        "desc": (
+            "银行开户奖励合集：100 美元以上的开户、直存与刷卡奖励，标明居民身份、税号、最低存款、锁定期与到账时间。",
+            "Bank account bonuses of $100 or more for opening, direct deposit or card spend, with residency, tax number, minimum deposit, lock-up and payout timing.",
+        ),
+    },
+    {
+        "slug": "new-week",
+        "short": ("本周新收录", "New this week"),
+        "h1": ("本周新收录", "New this week"),
+        "title": ("本周新收录的优惠：最近 7 天 · nyl星图", "Offers added in the last 7 days · nyl星图"),
+        "lead": (
+            "最近 7 天进目录的条目，按入库时间倒序；先看有没有刚好赶上截止的。",
+            "Everything added to the directory in the last seven days, newest first. Check first for anything about to close.",
+        ),
+        "desc": (
+            "nyl星图本周新收录：最近 7 天新增的全球优惠，按入库时间排序，附价值、门槛、地区与截止时间。",
+            "New on nyl星图: offers added in the last seven days, newest first, with value, gate, region and deadline.",
+        ),
+    },
+]
+
+COLLECTION_BY_SLUG = {item["slug"]: item for item in COLLECTIONS}
 
 # ---------------------------------------------------------------- 分类页文案
 CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {

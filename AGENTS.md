@@ -10,12 +10,16 @@ index.html / en/index.html          中英首页（由脚本生成，卡片是�
 d/<id>/ · en/d/<id>/                每条优惠的中英独立详情页（含归档条目）
 category/<slug>/ · en/category/<slug>/  6 类目页（ai / crypto / bank / cloud / esim / software）
 archive/ · en/archive/              归档列表页（全部已结束条目，按截止时间倒序）
-about|privacy|disclosure/ · en/…    合规页（中英各一份）
+collections/ · en/collections/      场景专辑索引 + 12 个专辑页（零门槛、中国可办、≥$100、即将截止等）
+compare/ · en/compare/              六个分区的横向对比表（真 <table>，带 caption 与 th scope）
+feed.xml · feed.json · en/feed.*    订阅源（RSS 2.0 / JSON Feed 1.1，最新 50 条在效条目）
+about|privacy|disclosure/ · en/…    合规页（中英各一份；披露页的项目清单由 affiliates.json 生成）
 data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）
+data/affiliates.json                联盟项目注册表（总开关默认关；启用后按分区策略自动挂链与披露）
 data/deals_en.json                  英文翻译，按 id 一一对应
 data/meta.json                      统计与最后更新时间
 data/sources.json                   信源分层调度表（P0/P1/P2，含暂停与手动源）
-scripts/                            common / i18n / maintain_deals / build_site / check_schema / plan_round 等
+scripts/                            common / i18n / maintain_deals / build_site / check_schema / plan_round / affiliates 等
 docs/                               规则文档：scoring、dedup-key、eligibility-fields
 assets/                             css / js / 本地品牌图标（48×48 WebP）
 ```
@@ -28,7 +32,7 @@ python3 scripts/build_site.py       # 生成全部页面；任一校验不过就
 ```
 
 - `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（120–156 字）与结构化数据体检，失败即中止。
-- 产物（`index.html`、`en/`、`d/`、`en/d/`、`category/`、`en/category/`、`archive/`、`en/archive/`、合规页、`data/meta.json`、`data/search-index.zh.json`、`data/search-index.en.json`、`sitemap.xml`、`sitemap-N.xml`、`sitemap-plain.xml`）都提交进仓库，`main` 推送即上线。搜索索引这两份 JSON 是首页搜索弹窗按需 fetch 的数据源（首页只挂 `/data/search-index.<lang>.json?v=<内容哈希>`），漏提交会让页面请求到旧索引。
+- 产物（`index.html`、`en/`、`d/`、`en/d/`、`category/`、`en/category/`、`archive/`、`en/archive/`、`collections/`、`en/collections/`、`compare/`、`en/compare/`、`feed.xml`、`feed.json`、`en/feed.*`、合规页、`data/meta.json`、`data/search-index.zh.json`、`data/search-index.en.json`、`sitemap.xml`、`sitemap-N.xml`、`sitemap-plain.xml`）都提交进仓库，`main` 推送即上线。搜索索引这两份 JSON 是首页搜索弹窗按需 fetch 的数据源（首页只挂 `/data/search-index.<lang>.json?v=<内容哈希>`），漏提交会让页面请求到旧索引。
 - 巡检取本轮计划：`python3 scripts/plan_round.py --json`；结束时用 `--mark-hit` / `--mark-done` / `--mark-zero` 回写 `data/sources.json`。
 - 根目录不放任何第三方站长验证文件；需要验证 Search Console / IndexNow 时，用自己账号重新生成后再放进仓库，并在本文件里补一行说明。
 - 不要提交 `reports/`（内部回测表）与 `scripts/__pycache__/`。
@@ -62,4 +66,10 @@ python3 scripts/build_site.py       # 生成全部页面；任一校验不过就
 
 - 本仓库就是这套站点的全部：源码、数据、生成产物与规则文档都在里面，不依赖任何外部私有仓库或第三方后台。
 - 投稿收件箱是仓库 Issues（`SUBMIT_ISSUES_URL`），站点没有任何自有服务端、统计脚本或广告脚本。
-- 站内所有链接都是官方活动页直链，不放推广、返佣或邀请参数；要接入合作推广时，先按 `disclosure/` 的口径加上标注再上。
+- 站内所有链接默认都是官方活动页直链；要接入合作推广，只改 `data/affiliates.json`（总开关 + 该项目 active + 真实
+  aff_url / coupon_code），构建会自动加「推广」标与 `rel="sponsored"`，并同步重写 `/disclosure/`。不要手工往 `deals.json`
+  里塞第三方邀请码，也不要直接改披露页的项目清单。
+- 场景专辑只靠 `deals.json` 既有字段筛（`collection_match()`），不手工点名条目；新增专辑要同时补 `i18n.COLLECTIONS`
+  的中英文案，改筛选口径要同步改本文件与 README 的口径表。
+- `is_ath` / `value_hist` / `ath_note` 只在有官方依据时填写；没有任何依据就不标「历史最高」（构建另算的「同品牌在册最高」
+  只陈述本站收录范围，不是品牌历史最高）。

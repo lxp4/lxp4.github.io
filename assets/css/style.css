@@ -533,7 +533,7 @@ li{ list-style:none; }
 /* ---------------------------------------------------------------- 09 页脚 */
 .pa-foot{ margin-top:20px; background:var(--pa-dark); color:#D9D2C4; border-top:3px solid var(--pa-accent); }
 .pa-foot__grid{
-  display:grid; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:34px;
+  display:grid; grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr)); gap:30px;
   padding:44px 0 30px;
 }
 .pa-foot__brand .pa-brand__name{ font-size:22px; color:#F4F0E6; }
@@ -759,3 +759,26 @@ li{ list-style:none; }
   .pa-brand__mark{ width:30px; height:30px; }
   .pa-lang{ min-width:38px; padding:0 8px; }
 }
+
+/* ---------------------------------------------------------------- 13 场景专辑（首页入口） */
+.pa-colls{ margin:46px 0 10px; }
+.pa-colls__grid--home{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:16px; }
+.pa-colls__grid--home li{ list-style:none; }
+.pa-colls__chip{
+  display:flex; align-items:center; gap:9px; height:100%; padding:11px 12px;
+  border:1px solid var(--pa-line-2); background:var(--pa-card); border-radius:var(--pa-r);
+  text-decoration:none; font-size:13.5px; color:var(--pa-ink);
+}
+.pa-colls__chip:hover{ border-color:var(--pa-ink); }
+.pa-colls__chip .n{ font:600 10px/1 var(--pa-mono); color:var(--pa-ink-4); }
+.pa-colls__chip .t{ flex:1; min-width:0; }
+.pa-colls__chip .c{ font:600 11px/1 var(--pa-mono); color:var(--pa-ink-3); }
+.pa-colls__more{
+  margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:baseline;
+  font-size:13px; color:var(--pa-ink-3);
+}
+.pa-colls__more a{ color:var(--pa-ink); border-bottom:1px solid var(--pa-line-2); text-decoration:none; }
+.pa-colls__more a:hover{ color:var(--pa-accent); border-bottom-color:var(--pa-accent); }
+.pa-colls__morenote{ color:var(--pa-ink-4); }
+@media (max-width:980px){ .pa-colls__grid--home{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:640px){ .pa-colls__grid--home{ grid-template-columns:repeat(2,minmax(0,1fr)); } .pa-colls__morenote{ display:none; } }

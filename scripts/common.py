@@ -83,6 +83,33 @@ def archive_url(lang: str = "zh") -> str:
     return SITE_URL + archive_path(lang)
 
 
+def collections_path(lang: str = "zh") -> str:
+    """场景专辑索引页：`collections/` 或 `en/collections/`。"""
+    return ("en/" if lang == "en" else "") + "collections/"
+
+
+def collections_url(lang: str = "zh") -> str:
+    return SITE_URL + collections_path(lang)
+
+
+def collection_path(slug: str, lang: str = "zh") -> str:
+    """单个专辑页：`collections/<slug>/` 或 `en/collections/<slug>/`。"""
+    return ("en/" if lang == "en" else "") + f"collections/{slug}/"
+
+
+def collection_url(slug: str, lang: str = "zh") -> str:
+    return SITE_URL + collection_path(slug, lang)
+
+
+def compare_path(lang: str = "zh") -> str:
+    """分区横向对比页：`compare/` 或 `en/compare/`。"""
+    return ("en/" if lang == "en" else "") + "compare/"
+
+
+def compare_url(lang: str = "zh") -> str:
+    return SITE_URL + compare_path(lang)
+
+
 def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
     """把全站 URL 按「互为 hreflang 变体的一组」分组。
 
@@ -116,6 +143,23 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         default=today_iso,
     )
     add_pair(archive_url("zh"), archive_url("en"), archive_last, "weekly", "0.5", "0.4")
+
+    # 场景专辑：索引页 + 每个专辑，中英成对；lastmod 取全库最新核验日
+    # （专辑只由数据筛出来，条目的核验日就是页面的核验日）。
+    coll_last = max((lastmod_of(d, today_iso) for d in deals), default=today_iso)
+    add_pair(collections_url("zh"), collections_url("en"), coll_last, "daily", "0.8", "0.6")
+    try:
+        from i18n import COLLECTIONS  # 延迟导入：common 不反向依赖 i18n 的其它常量
+    except Exception:
+        COLLECTIONS = []  # type: ignore[assignment]
+    for item in COLLECTIONS:
+        slug = str(item.get("slug") or "")
+        if slug:
+            add_pair(collection_url(slug, "zh"), collection_url(slug, "en"),
+                     coll_last, "daily", "0.7", "0.5")
+
+    # 分区横向对比页：/compare/ 与 /en/compare/
+    add_pair(compare_url("zh"), compare_url("en"), coll_last, "daily", "0.8", "0.6")
 
     # 合规页：about / privacy / disclosure 中英各一份，lastmod 用相同的更新日
     for slug in LEGAL_SLUGS:

@@ -146,6 +146,258 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://lxp4.github.io/collections/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/free-zero/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/free-zero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/free-zero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/free-zero/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/free-zero/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/free-zero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/free-zero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/free-zero/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/china-ok/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/china-ok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/china-ok/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/china-ok/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/china-ok/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/china-ok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/china-ok/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/china-ok/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/high-value/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/high-value/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/high-value/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/high-value/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/high-value/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/high-value/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/high-value/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/high-value/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/closing-30d/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/closing-30d/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/closing-30d/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/closing-30d/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/closing-30d/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/closing-30d/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/closing-30d/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/closing-30d/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/esim-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/esim-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/esim-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/esim-free/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/esim-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/esim-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/esim-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/esim-free/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/cloud-always-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/cloud-always-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/cloud-always-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/cloud-always-free/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/cloud-always-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/cloud-always-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/cloud-always-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/cloud-always-free/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/ai-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/ai-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/ai-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/ai-credits/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/ai-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/ai-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/ai-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/ai-credits/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/student/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/student/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/student/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/student/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/student/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/student/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/student/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/student/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/no-card/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/no-card/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/no-card/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/no-card/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/no-card/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/no-card/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/no-card/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/no-card/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/crypto-signup/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/crypto-signup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/crypto-signup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/crypto-signup/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/crypto-signup/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/crypto-signup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/crypto-signup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/crypto-signup/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/bank-bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/bank-bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/bank-bonus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/bank-bonus/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/bank-bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/bank-bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/bank-bonus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/bank-bonus/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/collections/new-week/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/new-week/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/new-week/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/new-week/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/collections/new-week/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/collections/new-week/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/collections/new-week/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/collections/new-week/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/compare/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lxp4.github.io/en/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/compare/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://lxp4.github.io/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/about/"/>
@@ -3796,258 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/airvoice-us-free-trial-10gb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/airvoice-us-free-trial-10gb/"/>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/play-pl-prepaid-esim-rwk/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/play-pl-prepaid-esim-rwk/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/mufg-emutoku-4000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/mufg-emutoku-4000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/mufg-emutoku-4000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/mufg-emutoku-4000/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/mufg-emutoku-4000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/mufg-emutoku-4000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/mufg-emutoku-4000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/mufg-emutoku-4000/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/voxi-friends-with-benefits-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/voxi-friends-with-benefits-20/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/voxi-friends-with-benefits-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/voxi-friends-with-benefits-20/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/zopa-biscuit-20-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/zopa-biscuit-20-referral/"/>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/zopa-biscuit-20-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/zopa-biscuit-20-referral/"/>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/airtel-postpaid-free-roaming/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/airtel-postpaid-free-roaming/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/airtel-postpaid-free-roaming/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/airtel-postpaid-free-roaming/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/airtel-postpaid-free-roaming/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/airtel-postpaid-free-roaming/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/airtel-postpaid-free-roaming/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/airtel-postpaid-free-roaming/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/gigsky-visa-complimentary-data/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/gigsky-visa-complimentary-data/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/gigsky-visa-complimentary-data/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/gigsky-visa-complimentary-data/"/>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/gigsky-visa-complimentary-data/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/gigsky-visa-complimentary-data/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/gigsky-visa-complimentary-data/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/gigsky-visa-complimentary-data/"/>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/telnyx-pretrial-25-ai/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/telnyx-pretrial-25-ai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/telnyx-pretrial-25-ai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/telnyx-pretrial-25-ai/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/telnyx-pretrial-25-ai/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/telnyx-pretrial-25-ai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/telnyx-pretrial-25-ai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/telnyx-pretrial-25-ai/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/caffeine-blackfriday-studio-1m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/caffeine-blackfriday-studio-1m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/caffeine-blackfriday-studio-1m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/caffeine-blackfriday-studio-1m/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/caffeine-blackfriday-studio-1m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/caffeine-blackfriday-studio-1m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/caffeine-blackfriday-studio-1m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/caffeine-blackfriday-studio-1m/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/aws-quick-free-plus-trial/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/aws-quick-free-plus-trial/"/>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/aws-quick-free-plus-trial/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/aws-quick-free-plus-trial/"/>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/atom-flexi-friday-100gb-spin/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/atom-flexi-friday-100gb-spin/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/atom-flexi-friday-100gb-spin/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/atom-flexi-friday-100gb-spin/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/atom-flexi-friday-100gb-spin/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/atom-flexi-friday-100gb-spin/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/atom-flexi-friday-100gb-spin/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/atom-flexi-friday-100gb-spin/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/voyage-ai-200m-free-embedding-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/voyage-ai-200m-free-embedding-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/voyage-ai-200m-free-embedding-tokens/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/unicom-cloud-free-ai-desktop/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/unicom-cloud-free-ai-desktop/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/unicom-cloud-free-ai-desktop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/unicom-cloud-free-ai-desktop/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/unicom-cloud-free-ai-desktop/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/unicom-cloud-free-ai-desktop/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/unicom-cloud-free-ai-desktop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/unicom-cloud-free-ai-desktop/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/iijmio-gigaplan-half-price/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/iijmio-gigaplan-half-price/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/iijmio-gigaplan-half-price/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/iijmio-gigaplan-half-price/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/iijmio-gigaplan-half-price/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/iijmio-gigaplan-half-price/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/iijmio-gigaplan-half-price/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/iijmio-gigaplan-half-price/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/d/talkmobile-150gb-half-price-3m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/talkmobile-150gb-half-price-3m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/talkmobile-150gb-half-price-3m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/talkmobile-150gb-half-price-3m/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://lxp4.github.io/en/d/talkmobile-150gb-half-price-3m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lxp4.github.io/d/talkmobile-150gb-half-price-3m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lxp4.github.io/en/d/talkmobile-150gb-half-price-3m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lxp4.github.io/d/talkmobile-150gb-half-price-3m/"/>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

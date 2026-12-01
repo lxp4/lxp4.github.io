@@ -134,6 +134,13 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             pages.append(p)
     for pattern in ("d/*/index.html", "en/d/*/index.html", "category/*/index.html", "en/category/*/index.html"):
         pages += sorted(root.glob(pattern))
+    # 场景专辑（索引 + 每个专辑）与分区横向对比：两种语言各一套
+    for pattern in (
+        "collections/index.html", "en/collections/index.html",
+        "collections/*/index.html", "en/collections/*/index.html",
+        "compare/index.html", "en/compare/index.html",
+    ):
+        pages += sorted(root.glob(pattern))
     # 归档列表页：/archive/ 与 /en/archive/
     for rel in ("archive/index.html", "en/archive/index.html"):
         p = root / rel
@@ -192,8 +199,10 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             for wanted in ("WebPage", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
-        elif "/category/" in rel or rel.startswith("category/") or rel in (
-            "archive/index.html", "en/archive/index.html"
+        elif (
+            "/category/" in rel or rel.startswith("category/")
+            or "collections/" in rel or rel.startswith("compare/")
+            or rel in ("archive/index.html", "en/archive/index.html")
         ):
             for wanted in ("CollectionPage", "ItemList", "BreadcrumbList"):
                 if wanted not in types:
@@ -244,7 +253,12 @@ def main() -> None:
         raise SystemExit(1)
     total = len(list(ROOT.glob("d/*/index.html"))) + len(list(ROOT.glob("en/d/*/index.html")))
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
-    print(f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、2 个归档列表页、2 个首页")
+    colls = len(list(ROOT.glob("collections/*/index.html"))) + len(list(ROOT.glob("en/collections/*/index.html")))
+    cmps = len(list(ROOT.glob("compare/index.html"))) + len(list(ROOT.glob("en/compare/index.html")))
+    print(
+        f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、"
+        f"{colls} 个专辑页、{cmps} 个对比页、2 个归档列表页、2 个首页"
+    )
 
 
 if __name__ == "__main__":

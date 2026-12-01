@@ -68,6 +68,12 @@ from common import (  # noqa: E402
     archive_url,
     cat_path,
     cat_url,
+    collection_path,
+    collection_url,
+    collections_path,
+    collections_url,
+    compare_path,
+    compare_url,
     compute_status,
     deal_path,
     deal_url,
@@ -85,6 +91,8 @@ from i18n import (  # noqa: E402
     CATEGORY_PAGE,
     CAT_FAQ,
     CAT_SECTIONS,
+    COLLECTION_BY_SLUG,
+    COLLECTIONS,
     ascii_punct,
     CAT_EN,
     COST_EN,
@@ -96,6 +104,7 @@ from i18n import (  # noqa: E402
     short_date_en,
     upair,
 )
+import affiliates  # noqa: E402
 from check_schema import check_jsonld, expected_howto  # noqa: E402
 from eligibility import eligibility_entries, geo_ld  # noqa: E402
 
@@ -1599,6 +1608,8 @@ def pa_head(*, lang: str, title: str, desc: str, canonical: str, alt_zh: str, al
 <link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="alternate" hreflang="x-default" href="{alt_zh}">
+<link rel="alternate" type="application/rss+xml" title="{e(U['feed_title'][1 if is_en else 0])}" href="{'/en/feed.xml' if is_en else '/feed.xml'}">
+<link rel="alternate" type="application/feed+json" title="{e(U['feed_title'][1 if is_en else 0])} (JSON)" href="{'/en/feed.json' if is_en else '/feed.json'}">
 
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="nyl星图">
@@ -1643,6 +1654,8 @@ def pa_header(lang: str, home: str, switch_href: str, switch_lang: str, switch_a
         ("/" + cat_path("cloud", lang), ui("nav_cloud")),
         ("/" + cat_path("esim", lang), ui("nav_esim")),
         ("/" + cat_path("software", lang), ui("nav_software")),
+        ("/" + collections_path(lang), ui("nav_collections")),
+        ("/" + compare_path(lang), ui("nav_compare")),
         ("/" + archive_path(lang), ui("nav_archive")),
     ]
     nav = "".join(f'<a href="{e(href)}">{e(label)}</a>' for href, label in items)
@@ -1718,8 +1731,15 @@ def pa_footer(lang: str, today, updated: str = "") -> str:
       <div class="pa-foot__col">
         <p class="pa-foot__h">{ui('foot_h_site')}</p>
         <a href="{home}">{ui('foot_index')}</a>
+        <a href="/{e(collections_path(lang))}">{ui('nav_collections')}</a>
+        <a href="/{e(compare_path(lang))}">{ui('nav_compare')}</a>
         <a href="/{e(archive_path(lang))}">{ui('foot_archive')}</a>
         <a href="{SUBMIT_ISSUES_URL}" target="_blank" rel="noopener">{ui('foot_submit')}</a>
+      </div>
+      <div class="pa-foot__col">
+        <p class="pa-foot__h">{ui('foot_h_feeds')}</p>
+        <a href="/{'en/' if is_en else ''}feed.xml">{ui('foot_rss')}</a>
+        <a href="/{'en/' if is_en else ''}feed.json">{ui('foot_json')}</a>
       </div>
       <div class="pa-foot__col">
         <p class="pa-foot__h">{ui('foot_h_about')}</p>
@@ -2006,16 +2026,54 @@ def main_link(deal: dict) -> str:
 def deal_affiliate(deal: dict) -> tuple[bool, str]:
     """推广 / 返佣条目的主链接：(是否推广条目, 实际跳转地址)。
 
-    `aff_url` 存在时优先用它，只标了 `affiliate: true` 的条目退回官方 `url`；
-    两个字段都没有就返回 (False, "")，现有 236 条数据不会有任何渲染变化。
+    先查 data/affiliates.json 的注册表（scripts/affiliates.py）：总开关关闭、项目未启用、
+    条目已归档、或项目走 secondary 策略（银行 / 加密，主按钮必须官方直链）时都返回 None，
+    再把 `aff_url` / `affiliate` 两个旧字段当作手工兜底。两者都没有就是 (False, "")。
     跳转地址同样过 safe_url() 白名单，`javascript:` 这类值不会变成可点链接。
     """
+    hit = affiliates.resolve(deal)
+    if hit and hit["kind"] == "link":
+        return True, safe_url(hit["href"])
     aff_url = safe_url(deal.get("aff_url"))
     if aff_url:
         return True, aff_url
     if deal.get("affiliate"):
         return True, safe_url(deal.get("url"))
     return False, ""
+
+
+def aff_secondary_html(deal: dict, is_en: bool) -> str:
+    """银行 / 加密条目的次级说明：邀请链接与邀请码，主按钮仍是官方直链。
+
+    只在该项目已启用且拿到真实链接 / 码时出现；没有就返回空串，详情页结构与以前一致。
+    链接一律 rel="sponsored noopener noreferrer"，并明确写出「主按钮仍是官方页面」。
+    """
+    hit = affiliates.resolve(deal)
+    if not hit or hit["kind"] != "secondary":
+        return ""
+    prog = hit["program"]
+    bits: list[str] = []
+    if hit["href"]:
+        bits.append(
+            f'<a class="pa-d__invite-link" href="{e(copy_url(hit["href"]))}" target="_blank" '
+            f'rel="sponsored noopener noreferrer">{ui("invite_link")}{icon("external")}</a>'
+        )
+    if hit["coupon"]:
+        code = e(hit["coupon"])
+        bits.append(
+            f'<span class="pa-d__invite-code"><span>{ui("invite_code")}</span>'
+            f'<button class="url-copy" type="button" data-copy="{code}" '
+            f'aria-label="{e(ui("invite_copy_aria", c=hit["coupon"]))}">{code}</button></span>'
+        )
+    note = prog.get("disclosure_en" if is_en else "disclosure_zh") or ui("invite_note")
+    return (
+        f'<div class="pa-d__invite">'
+        f'<p class="pa-d__invite-h">{icon("send")}<span>{ui("invite_head")}</span>'
+        f'<span class="pa-aff">{e(ui("aff_badge"))}</span></p>'
+        f'<p class="pa-d__invite-row">{" ".join(bits)}</p>'
+        f'<p class="pa-d__invite-note">{e(note)} {e(ui("invite_official"))}</p>'
+        f'</div>'
+    )
 
 
 def link_rel(aff: bool) -> str:
@@ -2307,6 +2365,94 @@ def dp_period(deal: dict) -> str:
     return period_block(deal)
 
 
+# ---------------------------------------------------------------- 历史最高
+# `is_ath` 只认数据里的明确标注；`value_hist` 是官网 / 归档里查到的历史高点
+# （[{"date": "2025-08", "value_num": 300}]），有它就能把「历史最高」写成带日期的句子。
+# 另一种「在册最高」由构建时算出来：同一品牌在站内有 ≥2 条在效条目、这条的可预期
+# 价值最高且 ≥$100。它只陈述「本站收录范围内最高」，不冒充品牌的历史最高。
+ATH_SITE: dict[str, dict] = {}
+
+
+def build_ath_index(deals: list[dict]) -> dict[str, dict]:
+    """算出「同品牌在册最高」的条目：只做事实陈述，不虚构任何历史高点。"""
+    by_brand: dict[str, list[dict]] = {}
+    for deal in deals:
+        if deal.get("status") == "expired" or deal.get("is_ath"):
+            continue
+        brand = str(deal.get("brand") or "").strip()
+        if brand:
+            by_brand.setdefault(brand, []).append(deal)
+    index: dict[str, dict] = {}
+    for brand, items in by_brand.items():
+        if len(items) < 2:
+            continue
+        top = max(items, key=lambda d: (value_expected(d), str(d.get("id"))))
+        if value_expected(top) >= 100:
+            index[top["id"]] = {"kind": "site", "brand": brand}
+    return index
+
+
+def ath_info(deal: dict, is_en: bool) -> tuple[str, str] | None:
+    """(徽标文字, 说明) —— 没有可核实的标注就返回 None。"""
+    if deal.get("is_ath"):
+        label = U["ath_badge"][1 if is_en else 0]
+        note = (deal.get("ath_note_en") if is_en else deal.get("ath_note")) or ""
+        hist = deal.get("value_hist")
+        if isinstance(hist, list) and hist:
+            rows = [h for h in hist if isinstance(h, dict) and h.get("value_num")]
+            if rows:
+                top = max(rows, key=lambda h: float(h.get("value_num") or 0))
+                amount = f"${float(top['value_num']):,.0f}"
+                note = note or ui("ath_note_hist", v=amount, d=str(top.get("date") or ""))
+        return label, note
+    hit = ATH_SITE.get(str(deal.get("id")))
+    if not hit:
+        return None
+    return U["ath_site_badge"][1 if is_en else 0], ui("ath_note_site")
+
+
+def ath_tag_html(deal: dict, is_en: bool, cls: str = "pa-tag is-ath") -> str:
+    info = ath_info(deal, is_en)
+    if not info:
+        return ""
+    label, note = info
+    title = f' title="{e(note)}"' if note else ""
+    return f'<span class="{cls}"{title}>{e(label)}</span>'
+
+
+def verdict_card(deal: dict, en: dict, is_en: bool, today) -> str:
+    """详情页标题下的四行结论卡：能拿多少 / 谁能办 / 何时截止 / 最后核验。
+
+    四行都是数据里已有的事实，不新增判断：价值取展示口径，门槛由 kyc_level +
+    identity/residency 拼短句，截止取 end，核验取 last_verified。行是 <dt>/<dd>，
+    读屏按「术语 — 说明」成对朗读。
+    """
+    value = value_pair(deal, en)[1 if is_en else 0]
+    who = gate_fact(deal, is_en)
+    region = region_brief(deal, en, is_en)
+    if region:
+        who = f"{who} · {region}" if who else region
+    checked = str(deal.get("last_verified") or "").strip() or ui("unverified")
+    ath = ath_info(deal, is_en)
+    ath_html = ""
+    if ath:
+        ath_html = f'<span class="pa-vd__ath">{e(ath[0])}</span>'
+        if ath[1]:
+            ath_html += f'<span class="pa-vd__note">{e(ath[1])}</span>'
+    rows = [
+        (ui("verdict_value"), f'<b class="pa-vd__v">{e(_tight_value(value, CUR_LANG))}</b>' + ath_html),
+        (ui("verdict_who"), e(who)),
+        (ui("verdict_deadline"), e(dp_deadline(deal, today))),
+        (ui("verdict_checked"), e(checked)),
+    ]
+    body = "".join(f'<div class="pa-vd__row"><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in rows)
+    return (
+        f'<section class="pa-vd" aria-labelledby="pa-vd-h">'
+        f'<h2 class="pa-sr" id="pa-vd-h">{ui("verdict_h")}</h2>'
+        f'<dl class="pa-vd__grid">{body}</dl></section>'
+    )
+
+
 def dp_status(deal: dict) -> tuple[str, str]:
     """状态胶囊文案与配色：[进行中 / 即将截止 / 已结束]。"""
     state = deal.get("status")
@@ -2444,6 +2590,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     aff_badge_html = f'<span class="pa-tag">{e(ui("aff_badge_full"))}</span>' if aff else ""
     aff_note_html = f'<p class="pa-d__aff">{e(ui("aff_note"))}</p>' if aff else ""
+    # 银行 / 加密条目：邀请链接与邀请码只进这块次级说明，主按钮仍是官方直链。
+    # （未启用任何推广项目时 affiliates.resolve() 返回 None，这块整段不渲染。）
+    invite_html = aff_secondary_html(deal, is_en)
+    verdict_html = verdict_card(deal, en, is_en, today)
 
     home = "/en/" if is_en else "/"
     cat_href = "/" + cat_path(cat, lang) if cat in CAT_META else home + "#pa-cat-" + cat
@@ -2557,7 +2707,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     badges = (
         f'<span class="pa-tag is-cat">{cat_label}</span>'
         f'<span class="pa-d__st pa-d__st--{st_cls}">{e(st_label)}</span>'
-        f'{aff_badge_html}{caut_html(deal, "pa-tag")}'
+        f'{ath_tag_html(deal, is_en)}{aff_badge_html}{caut_html(deal, "pa-tag")}'
     )
     icons = ("external", "archive", "chevron", "check", "copy", "warn", "search")
 
@@ -2586,9 +2736,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
           <div class="pa-d__badges">{badges}</div>
         </div>
       </div>
+      {verdict_html}
       <ul class="pa-d__facts">{''.join(facts)}</ul>
       <div class="pa-d__actions">{''.join(acts)}</div>
       {aff_note_html}
+      {invite_html}
       {url_copy_html}
     </article>
     {alt_html}
@@ -2870,11 +3022,98 @@ def legal_footer(lang: str) -> str:
     )
 
 
+def disclosure_page_data(lang: str) -> dict:
+    """披露页的正文由 data/affiliates.json 在构建时生成，不手写项目清单。
+
+    · 总开关关闭（默认）：逐字说明「站内零推广参数」，并公开注册表里已核验但未启用的项目数；
+    · 总开关打开：列出每个已启用项目的分区、佣金口径、Cookie、结算与挂链策略；
+    · 无论开关如何，「编辑独立性」「纠错」等口径段落原样保留。
+    """
+    is_en = lang == "en"
+    base = dict(LEGAL_PAGES["disclosure"][lang])
+    active = affiliates.enabled()
+    total = len(affiliates.programs())
+    date = LEGAL_UPDATED
+    if active:
+        base["lead"] = (
+            "主按钮一般指向官方活动页；部分分区使用含佣链接，逐条标「推广」并加 rel=sponsored。"
+            "佣金不改变你的价格，也不影响收录标准。"
+            if not is_en else
+            "Primary buttons point at official offer pages; some sections use commissioned links, "
+            "labelled “Ad” and marked rel=sponsored. Commission never changes your price or what gets listed."
+        )
+        base["desc"] = (
+            "nyl星图的链接披露：哪些分区使用含佣链接、rel=sponsored 怎么标、编辑独立性口径，以及当前启用的全部合作项目。"
+            if not is_en else
+            "nyl星图 disclosure: which sections use commissioned links, how rel=sponsored is applied, "
+            "editorial independence, and every programme currently enabled."
+        )
+    sections: list[tuple[str, list[str]]] = []
+    for heading, paras in base["sections"]:
+        if heading in ("推广与返佣链接（当前为无）", "Sponsored links (currently none)"):
+            if active:
+                heading = (f"推广与返佣链接（{len(active)} 个项目）" if not is_en
+                           else f"Sponsored links ({len(active)} programmes)")
+                paras = []
+                for prog in active:
+                    cats = [CAT_META.get(c, {}).get("label", c) if not is_en else CAT_EN.get(c, (c, ""))[0]
+                            for c in (prog.get("categories") or [])]
+                    cats_txt = " / ".join(cats)
+                    policy = affiliates.policy_of(prog)
+                    cookie = prog.get("cookie_days")
+                    cookie_zh = f"Cookie {cookie} 天" if cookie else "Cookie 未公布"
+                    cookie_en = f"cookie {cookie} days" if cookie else "cookie window not published"
+                    if not is_en:
+                        where = "主按钮含佣（已标「推广」）" if policy == "link" else "主按钮为官方直链，邀请链接 / 邀请码只进次级说明"
+                        paras.append(
+                            f"{prog.get('name')}（{cats_txt}）：{prog.get('commission') or '比例未公布'}"
+                            f"；{cookie_zh}；{prog.get('payout') or '结算方式未公布'}。{where}。"
+                        )
+                    else:
+                        where = ("commissioned primary link, labelled Ad" if policy == "link"
+                                 else "official primary link; invite link or code only in a secondary note")
+                        paras.append(
+                            f"{prog.get('name')} ({cats_txt}): {prog.get('commission') or 'rate not published'}; "
+                            f"{cookie_en}; {prog.get('payout') or 'payout not published'}. {where}."
+                        )
+                paras.append(
+                    ("这份清单与 data/affiliates.json 在构建时同步生成：项目、佣金口径与启用状态都取自该文件；条目本身的价值与风险仍以官方条款为准。"
+                     if not is_en else
+                     "This list is generated from data/affiliates.json at build time: programmes, commission terms and status come from that file. Value and risk on each entry still follow the official terms.")
+                )
+            else:
+                paras = [
+                    (f"截至 {date}，站内没有生效的推广、返佣或邀请参数：全部链接都是官方活动页与条款页的直链，本站不从你的注册或下单里获得报酬。"
+                     if not is_en else
+                     f"As of {date}, no affiliate, referral or invite parameters are live: every link goes straight to an official offer or terms page, and we earn nothing from your registration or purchase."),
+                    (f"注册表里已核实 {total} 个联盟项目的条款（佣金比例、Cookie 有效期、结算方式），但都还没拿到本站专属链接，因此一个也没有启用；拿到后由 data/affiliates.json 控制，构建时才会自动加「推广」标与 rel=sponsored。"
+                     if not is_en else
+                     f"The registry holds verified terms for {total} affiliate programmes (commission, cookie window, payout), but none has our own link yet, so none is enabled. When one is, data/affiliates.json drives it and the build adds the Ad label and rel=sponsored automatically."),
+                ]
+            sections.append((heading, paras))
+            continue
+        if heading in ("编辑独立性", "Editorial independence"):
+            sections.append((heading, paras))
+            sections.append((
+                ("推广链接长什么样" if not is_en else "What a sponsored link looks like"),
+                [(
+                    "含佣条目的卡片与详情页会显示「推广」小标，链接属性为 rel=\"sponsored noopener noreferrer\"，按钮下方另有一行「这个按钮是推广链接……不增加你的费用」；银行与加密条目的主按钮永远不加任何参数。"
+                    if not is_en else
+                    "On a commissioned entry, the card and detail page carry an “Ad” tag, the link uses rel=\"sponsored noopener noreferrer\" and the button is followed by a line saying it is a sponsored link at no extra cost. Banking and crypto entries never put parameters on the primary button."
+                )],
+            ))
+            continue
+        sections.append((heading, paras))
+    base["sections"] = sections
+    return base
+
+
 def render_legal_page(kind: str, lang: str, today) -> str:
     """合规页（关于 / 隐私 / 披露）：同一套编辑风排版，正文来自 i18n.LEGAL_PAGES。"""
     set_lang(lang)
     is_en = lang == "en"
-    page = LEGAL_PAGES[kind][lang]
+    # 披露页的项目清单与「当前有没有推广」都由 affiliates.json 生成，其余合规页照旧。
+    page = disclosure_page_data(lang) if kind == "disclosure" else LEGAL_PAGES[kind][lang]
     home = "/en/" if is_en else "/"
     canon = SITE_URL + legal_path(kind, lang)
     other_lang = "zh" if is_en else "en"
@@ -3363,6 +3602,74 @@ def kyc_fact(deal: dict, is_en: bool) -> str:
     return text
 
 
+def kyc_short(deal: dict, is_en: bool) -> str:
+    """KYC 一级门槛的短标签（不带 kyc_note 括号，供表格与结论卡用）。"""
+    labels = {
+        "none": ("免 KYC", "No KYC"),
+        "cn_ok": ("大陆证件可 KYC", "Mainland ID accepted"),
+        "cn_ok_extra": ("大陆证件 + 海外条件", "Mainland ID + overseas condition"),
+        "foreign_only": ("需当地身份/居留", "Local ID or residence"),
+    }
+    zh, en = labels.get(deal.get("kyc_level"), ("未标定", "Not labelled"))
+    return en if is_en else zh
+
+
+def gate_fact(deal: dict, is_en: bool) -> str:
+    """「谁能办」一句话：KYC 一级 + 身份资料 + 居住要求（+ 入金要求）。
+
+    与详情页「参与资格」同一批字段，只是压成一行：先用 kyc_level，再把非默认的
+    identity / residency / funding 接在后面；「无需身份资料 / 无居住要求」这类空值
+    不占位（只留 KYC 一级就够读）。
+    """
+    from eligibility import FUNDING_LABELS, IDENTITY_LABELS, RESIDENCY_LABELS, DEFAULTS
+
+    bits = [kyc_short(deal, is_en)]
+    identity = deal.get("identity_requirement") or DEFAULTS["identity_requirement"]
+    if identity not in ("email", "none", DEFAULTS["identity_requirement"]):
+        zh, en = IDENTITY_LABELS.get(identity, (identity, identity))
+        bits.append(en if is_en else zh)
+    residency = deal.get("residency_requirement") or DEFAULTS["residency_requirement"]
+    if residency not in ("none", DEFAULTS["residency_requirement"]):
+        zh, en = RESIDENCY_LABELS.get(residency, (residency, residency))
+        bits.append(en if is_en else zh)
+    funding = deal.get("funding_requirement") or DEFAULTS["funding_requirement"]
+    if funding not in ("none", DEFAULTS["funding_requirement"]):
+        zh, en = FUNDING_LABELS.get(funding, (funding, funding))
+        bits.append(en if is_en else zh)
+    return " · ".join(x for x in bits if x)
+
+
+def region_brief(deal: dict, en: dict, is_en: bool, limit: int = 34) -> str:
+    """地区字段的短句：只取第一个分号前的地理范围，太长就收尾（结论卡用）。
+
+    `regions` 里允许带一句开户 / 参与条件；结论卡只要「哪个区、限什么」，
+    整段条件留给下面的「参与资格」与「活动说明」。
+    """
+    text = str(((en.get("regions") if is_en else deal.get("regions")) or "")).strip()
+    if not text:
+        return ""
+    text = re.split(r"[；;]", text)[0].strip()
+    if len(text) > limit:
+        text = text[:limit].rstrip(" ，,、：:") + "…"
+    return text
+
+
+def deadline_brief(deal: dict, today, is_en: bool) -> str:
+    """对比表用：具体的截止日 + 剩余天数（而不是只有「剩 N 天」）。"""
+    end = parse_date(deal.get("end"))
+    if not end:
+        return ui("ongoing")
+    day = short_date_en(end) if is_en else short_date(deal["end"])
+    left = (end - today).days
+    if left < 0:
+        return ui("dp_deadline_ended", d=day)
+    if left == 0:
+        return ui("ends_today")
+    if left == 1:
+        return ui("ends_tomorrow")
+    return f"{day}（{ui('dp_deadline_left', n=left)}）" if not is_en else f"{day} ({ui('dp_deadline_left', n=left)})"
+
+
 def _yn3(value: object, is_en: bool) -> str:
     """三态：True / False / unknown（缺省也算 unknown）。"""
     if value is True:
@@ -3694,7 +4001,7 @@ def render_category_page(
     <header class="pa-cat__head">
       <p class="pa-cat__kicker">{ui('cat_kicker')}</p>
       <h1 class="pa-cat__h1">{e(h1)}</h1>
-      <p class="pa-cat__meta"><span>{ui('cat_count', n=len(cat_deals))}</span><span aria-hidden="true">·</span><span>{ui('cat_sort_note')}</span></p>
+      <p class="pa-cat__meta"><span>{ui('cat_count', n=len(cat_deals))}</span><span aria-hidden="true">·</span><span>{ui('cat_sort_note')}</span><span aria-hidden="true">·</span><a class="pa-cat__cmp" href="/{e(compare_path(lang))}#cmp-{e(slug)}">{ui('cat_compare_link')} →</a></p>
       <p class="pa-cat__lead">{e(lead)}</p>
     </header>
     {''.join(sections_html)}
@@ -3871,6 +4178,539 @@ def write_archive_pages(deals: list[dict], en_map: dict, today) -> int:
         )
         count += 1
     return count
+
+
+# ---------------------------------------------------------------- 场景专辑
+# 每条专辑只靠 deals.json 的既有字段筛（规则 = collection_match），不手工点名条目。
+# 数据变了专辑跟着变，页面上的「N 条」永远等于列表长度。
+COLLECTION_DIR = ROOT / "collections"
+COLLECTION_DIR_EN = ROOT / "en" / "collections"
+COMPARE_DIR = ROOT / "compare"
+COMPARE_DIR_EN = ROOT / "en" / "compare"
+COMPARE_ROWS = 12          # 每个分区对比表取可预期价值最高的前 12 条
+FEED_ITEMS = 50            # 订阅源条数
+
+
+def _deal_blob(deal: dict) -> str:
+    return " ".join(str(deal.get(k) or "") for k in ("title", "content", "conditions", "highlight", "url", "source"))
+
+
+def collection_match(slug: str, deal: dict, today) -> bool:
+    """专辑筛选：只认真实字段，不做人工白名单。已归档条目一律不进专辑。"""
+    if deal.get("status") == "expired":
+        return False
+    cat = deal.get("category")
+    cost = deal.get("cost")
+    val = value_expected(deal)
+    if slug == "free-zero":
+        return (
+            cost == "真正免费"
+            and deal.get("kyc_level") == "none"
+            and deal.get("funding_requirement") in (None, "none")
+            and deal.get("residency_requirement") in (None, "none")
+            and deal.get("phone_requirement") in (None, "none")
+            and deal.get("identity_requirement") in (None, "none", "email")
+        )
+    if slug == "china-ok":
+        return deal.get("kyc_level") in ("cn_ok", "cn_ok_extra")
+    if slug == "high-value":
+        return val >= 100
+    if slug == "closing-30d":
+        end = parse_date(deal.get("end"))
+        return bool(end) and 0 <= (end - today).days <= CLOSING_WINDOW_DAYS
+    if slug == "esim-free":
+        return cat == "esim" and cost in ("真正免费", "免费试用")
+    if slug == "cloud-always-free":
+        return cat == "cloud" and cost == "真正免费"
+    if slug == "ai-credits":
+        return cat == "ai" and cost in ("真正免费", "免费试用") and val > 0
+    if slug == "student":
+        blob = _deal_blob(deal).lower()
+        return (
+            deal.get("identity_requirement") == "student"
+            or "学生" in blob or "教育" in blob
+            or "edu" in blob or "student" in blob
+        )
+    if slug == "no-card":
+        return cost == "真正免费" and deal.get("funding_requirement") in (None, "none")
+    if slug == "crypto-signup":
+        return cat == "crypto" and val > 0
+    if slug == "bank-bonus":
+        return cat == "bank" and cost == "需要充值" and val >= 100
+    if slug == "new-week":
+        added = parse_date(added_date(deal))
+        return bool(added) and 0 <= (today - added).days <= 7
+    return False
+
+
+def collection_deals(slug: str, deals: list[dict], today) -> list[dict]:
+    """专辑里的条目与排序：默认按可预期价值，截止专辑按日期，新收录按入库时间。"""
+    pool = [d for d in deals if collection_match(slug, d, today)]
+    if slug == "closing-30d":
+        pool.sort(key=lambda d: (str(d.get("end") or ""), -value_expected(d)))
+    elif slug == "new-week":
+        pool.sort(key=lambda d: str(d.get("added_at") or d.get("added") or ""), reverse=True)
+    else:
+        pool.sort(key=lambda d: (-value_expected(d), str(d.get("added_at") or ""), str(d.get("id"))))
+    return pool
+
+
+def collection_sort_note(slug: str) -> str:
+    if slug == "closing-30d":
+        return ui("coll_sort_end")
+    if slug == "new-week":
+        return ui("coll_sort_new")
+    return ui("coll_sort_value")
+
+
+def render_collection_page(slug: str, items: list[dict], en_map: dict, today, lang: str) -> str:
+    """一个场景专辑：刊头 + 全部符合条件的条目 + 其他专辑入口 + 对比页入口。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    pick = 1 if is_en else 0
+    meta = COLLECTION_BY_SLUG[slug]
+    h1 = meta["h1"][pick]
+    seo_title = meta["title"][pick]
+    lead = meta["lead"][pick]
+    desc = meta["desc"][pick]
+    home = "/en/" if is_en else "/"
+    canon = collection_url(slug, lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + collection_path(slug, other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("coll_switch_aria_zh") if is_en else ui("coll_switch_aria")
+
+    rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in items)
+    if not rows:
+        rows = f'<p class="pa-cat__empty">{ui("cat_empty")}</p>'
+
+    chips = []
+    for other in COLLECTIONS:
+        if other["slug"] == slug:
+            continue
+        chips.append(
+            f'<a class="pa-cat__chip" href="/{e(collection_path(other["slug"], lang))}">'
+            f'<span>{e(other["short"][pick])}</span></a>'
+        )
+
+    items_ld = []
+    for i, deal in enumerate(items, start=1):
+        en = en_map.get(deal["id"], {})
+        name = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
+        _, name = title_parts(name)
+        items_ld.append({"@type": "ListItem", "position": i, "name": name,
+                         "url": deal_url(deal["id"], lang)})
+    lastmod = max((lastmod_of(d, today.isoformat()) for d in items), default=today.isoformat())
+    ld = json.dumps([
+        {"@context": "https://schema.org", "@type": "CollectionPage",
+         "@id": canon + "#webpage", "url": canon, "name": seo_title, "description": desc,
+         "inLanguage": "en" if is_en else "zh-CN", "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+         "breadcrumb": {"@id": canon + "#breadcrumb"}, "mainEntity": {"@id": canon + "#itemlist"},
+         "dateModified": lastmod},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": canon + "#breadcrumb",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"),
+              "item": SITE_URL + ("en/" if is_en else "")},
+             {"@type": "ListItem", "position": 2, "name": ui("home_coll_kicker"),
+              "item": collections_url(lang)},
+             {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
+         ]},
+        {"@context": "https://schema.org", "@type": "ItemList", "@id": canon + "#itemlist",
+         "name": h1, "numberOfItems": len(items), "itemListElement": items_ld},
+    ], ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+    icons = ("archive", "chevron", "check", "external", "copy", "warn", "search")
+    return f"""{pa_head(lang=lang, title=seo_title, desc=desc, canonical=canon,
+        alt_zh=collection_url(slug, "zh"), alt_en=collection_url(slug, "en"),
+        keywords="legal", jsonld=ld, image=OG_IMAGE_EN if is_en else OG_IMAGE,
+        image_alt=h1, og_title=seo_title, og_desc=desc, extra_css=True, today=today)}
+<body class="pa-cat">
+<a class="pa-skip" href="#pa-main">{ui('skip_link')}</a>
+{sprite_svg(icons)}
+{pa_header(lang, home, switch_href, switch_lang, switch_aria)}
+<main id="pa-main" tabindex="-1">
+  <div class="pa-cat__wrap">
+    <nav class="pa-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a><span class="pa-crumbs__sep" aria-hidden="true">/</span>
+      <a href="/{e(collections_path(lang))}">{ui('home_coll_kicker')}</a><span class="pa-crumbs__sep" aria-hidden="true">/</span>
+      <span class="pa-crumbs__cur">{e(h1)}</span>
+    </nav>
+    <header class="pa-cat__head">
+      <p class="pa-cat__kicker">{ui('coll_kicker')}</p>
+      <h1 class="pa-cat__h1">{e(h1)}</h1>
+      <p class="pa-cat__meta"><span>{ui('coll_count', n=len(items))}</span><span aria-hidden="true">·</span><span>{e(collection_sort_note(slug))}</span></p>
+      <p class="pa-cat__lead">{e(lead)}</p>
+    </header>
+    <section class="pa-cat__sec">
+      <h2 class="pa-sr">{ui('coll_deals_in', n=len(items))}</h2>
+      <ul class="pa-cat__list">{rows}</ul>
+    </section>
+    <nav class="pa-cat__sw" aria-label="{e(ui('cat_aria'))}">
+      <h2>{ui('coll_other')}</h2>
+      <div class="pa-cat__chips">{''.join(chips)}</div>
+      <a class="pa-cat__home" href="/{e(compare_path(lang))}">{ui('coll_compare')} →</a>
+      <a class="pa-cat__home" href="/{e(collections_path(lang))}">{ui('home_coll_all')} →</a>
+      <a class="pa-cat__home" href="{home}">{ui('coll_home')} →</a>
+    </nav>
+  </div>
+</main>
+{pa_footer(lang, today)}
+{DP_FAV_JS}
+<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def render_collections_index(counts: dict[str, int], today, lang: str) -> str:
+    """专辑索引：十二张卡片，每张写清筛选口径与本专辑条数。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    pick = 1 if is_en else 0
+    home = "/en/" if is_en else "/"
+    canon = collections_url(lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + collections_path(other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("coll_switch_aria_zh") if is_en else ui("coll_switch_aria")
+    h1 = ui("coll_index_h1")
+    seo_title = ui("coll_index_title")
+    lead = ui("coll_index_lead")
+    desc = ui("coll_index_desc")
+
+    cards = []
+    for item in COLLECTIONS:
+        slug = item["slug"]
+        n = counts.get(slug, 0)
+        cards.append(
+            f'<li class="pa-colls__item"><a class="pa-colls__card" href="/{e(collection_path(slug, lang))}">'
+            f'<span class="pa-colls__t">{e(item["h1"][pick])}</span>'
+            f'<span class="pa-colls__d">{e(item["lead"][pick])}</span>'
+            f'<span class="pa-colls__n">{ui("coll_count", n=n)}</span></a></li>'
+        )
+    items_ld = [{"@type": "ListItem", "position": i, "name": item["h1"][pick],
+                 "url": collection_url(item["slug"], lang)} for i, item in enumerate(COLLECTIONS, start=1)]
+    ld = json.dumps([
+        {"@context": "https://schema.org", "@type": "CollectionPage", "@id": canon + "#webpage",
+         "url": canon, "name": seo_title, "description": desc,
+         "inLanguage": "en" if is_en else "zh-CN", "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+         "breadcrumb": {"@id": canon + "#breadcrumb"}, "mainEntity": {"@id": canon + "#itemlist"},
+         "dateModified": today.isoformat()},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": canon + "#breadcrumb",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"),
+              "item": SITE_URL + ("en/" if is_en else "")},
+             {"@type": "ListItem", "position": 2, "name": h1, "item": canon},
+         ]},
+        {"@context": "https://schema.org", "@type": "ItemList", "@id": canon + "#itemlist",
+         "name": h1, "numberOfItems": len(COLLECTIONS), "itemListElement": items_ld},
+    ], ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+    return f"""{pa_head(lang=lang, title=seo_title, desc=desc, canonical=canon,
+        alt_zh=collections_url("zh"), alt_en=collections_url("en"), keywords="legal",
+        jsonld=ld, image=OG_IMAGE_EN if is_en else OG_IMAGE, image_alt=h1,
+        og_title=seo_title, og_desc=desc, extra_css=True, today=today)}
+<body class="pa-cat">
+<a class="pa-skip" href="#pa-main">{ui('skip_link')}</a>
+{sprite_svg(("archive", "chevron", "check", "external", "copy", "warn", "search"))}
+{pa_header(lang, home, switch_href, switch_lang, switch_aria)}
+<main id="pa-main" tabindex="-1">
+  <div class="pa-cat__wrap">
+    <nav class="pa-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a><span class="pa-crumbs__sep" aria-hidden="true">/</span>
+      <span class="pa-crumbs__cur">{ui('home_coll_kicker')}</span>
+    </nav>
+    <header class="pa-cat__head">
+      <p class="pa-cat__kicker">{ui('coll_index_kicker')}</p>
+      <h1 class="pa-cat__h1">{e(h1)}</h1>
+      <p class="pa-cat__meta"><span>{ui('coll_count', n=len(COLLECTIONS))}</span><span aria-hidden="true">·</span><span>{ui('coll_sort_value')}</span></p>
+      <p class="pa-cat__lead">{e(lead)}</p>
+    </header>
+    <ul class="pa-colls__grid">{''.join(cards)}</ul>
+    <nav class="pa-cat__sw" aria-label="{e(ui('cat_aria'))}">
+      <h2>{ui('cmp_kicker')}</h2>
+      <a class="pa-cat__home" href="/{e(compare_path(lang))}">{ui('coll_compare')} →</a>
+      <a class="pa-cat__home" href="{home}">{ui('coll_home')} →</a>
+    </nav>
+  </div>
+</main>
+{pa_footer(lang, today)}
+{DP_FAV_JS}
+<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def write_collection_pages(deals: list[dict], en_map: dict, today) -> int:
+    """写 /collections/、/collections/<slug>/ 与 /en/ 下的对应页；返回页数。"""
+    counts = {item["slug"]: len(collection_deals(item["slug"], deals, today)) for item in COLLECTIONS}
+    count = 0
+    for base in (COLLECTION_DIR, COLLECTION_DIR_EN):
+        if base.exists():
+            shutil.rmtree(base)
+        base.mkdir(parents=True, exist_ok=True)
+    for lang, base in (("zh", COLLECTION_DIR), ("en", COLLECTION_DIR_EN)):
+        index = base / "index.html"
+        index.write_text(compact_html(render_collections_index(counts, today, lang)), encoding="utf-8")
+        count += 1
+        for item in COLLECTIONS:
+            slug = item["slug"]
+            items = collection_deals(slug, deals, today)
+            out = base / slug / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(compact_html(render_collection_page(slug, items, en_map, today, lang)),
+                           encoding="utf-8")
+            count += 1
+    return count
+
+
+# ---------------------------------------------------------------- 分区横向对比
+def compare_rows(slug: str, deals: list[dict], today) -> list[dict]:
+    pool = [d for d in deals if d.get("category") == slug and d.get("status") != "expired"]
+    pool.sort(key=lambda d: (-value_expected(d), str(d.get("end") or "9999"), str(d.get("id"))))
+    return pool[:COMPARE_ROWS]
+
+
+def render_compare_page(deals: list[dict], en_map: dict, today, lang: str) -> str:
+    """六个分区同屏的横向对比表：<table> + thead + th scope，读屏按行朗读。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    pick = 1 if is_en else 0
+    home = "/en/" if is_en else "/"
+    canon = compare_url(lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + compare_path(other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("coll_switch_aria_zh") if is_en else ui("coll_switch_aria")
+    h1 = ui("cmp_h1")
+    seo_title = ui("cmp_title")
+    lead = ui("cmp_lead", n=COMPARE_ROWS)
+    desc = ui("cmp_desc")
+
+    jump = "".join(
+        f'<a class="pa-cat__chip" href="#cmp-{slug}">{e(CAT_META[slug]["label"] if not is_en else CAT_EN[slug][0])}</a>'
+        for slug in CAT_META
+    )
+    sections = []
+    all_items = []
+    pos = 0
+    for slug in CAT_META:
+        rows = compare_rows(slug, deals, today)
+        label = CAT_META[slug]["label"] if not is_en else CAT_EN[slug][0]
+        body = []
+        for deal in rows:
+            en = en_map.get(deal["id"], {})
+            raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
+            rtag, name = title_parts(raw)
+            val = value_pair(deal, en)[1 if is_en else 0]
+            gate = gate_fact(deal, is_en)
+            region = region_brief(deal, en, is_en, limit=42)
+            end = deadline_brief(deal, today, is_en)
+            kind, href = main_link_kind(deal)
+            href = href or official_link(deal)
+            link_text = ui("cmp_link_text_src") if kind == "source" else ui("cmp_link_text")
+            pos += 1
+            all_items.append({"@type": "ListItem", "position": pos, "name": name,
+                              "url": deal_url(deal["id"], lang)})
+            name_cell = (
+                f'<th scope="row"><a href="/{e(deal_path(deal["id"], lang))}">'
+                f'{f"<i>{e(rtag)}</i>" if rtag else ""}{e(name)}</a></th>'
+            )
+            link_cell = (
+                f'<a href="{e(copy_url(href))}" target="_blank" rel="noopener nofollow" '
+                f'aria-label="{e(ui("cmp_link_aria", t=name))}">{link_text}{icon("external")}</a>'
+                if href else ""
+            )
+            body.append(
+                f'<tr>{name_cell}<td class="is-value">{e(_tight_value(val, CUR_LANG))}</td>'
+                f'<td>{e(gate)}</td><td>{e(region)}</td><td>{e(end)}</td>'
+                f'<td class="pa-cmp__link">{link_cell}</td></tr>'
+            )
+        if body:
+            table = (
+                f'<div class="pa-cmp__scroll"><table class="pa-cmp">'
+                f'<caption class="pa-sr">{e(ui("cmp_caption", c=label, n=len(rows), d=today.isoformat()))}</caption>'
+                '<thead><tr>'
+                f'<th scope="col">{ui("cmp_col_item")}</th>'
+                f'<th scope="col">{ui("cmp_col_value")}</th>'
+                f'<th scope="col">{ui("cmp_col_gate")}</th>'
+                f'<th scope="col">{ui("cmp_col_region")}</th>'
+                f'<th scope="col">{ui("cmp_col_end")}</th>'
+                f'<th scope="col">{ui("cmp_col_link")}</th>'
+                '</tr></thead><tbody>' + "".join(body) + '</tbody></table></div>'
+            )
+        else:
+            table = f'<p class="pa-cat__empty">{ui("cmp_empty")}</p>'
+        sections.append(
+            f'<section class="pa-cat__sec pa-cmp__sec" id="cmp-{slug}">'
+            f'<h2 class="pa-cat__h2">{e(label)}<span class="pa-cat__n" aria-hidden="true">{len(rows)}</span></h2>'
+            f'<p class="pa-cat__h2lead"><a href="/{e(cat_path(slug, lang))}">{ui("dp_more_all")} →</a></p>'
+            f'{table}</section>'
+        )
+
+    ld = json.dumps([
+        {"@context": "https://schema.org", "@type": "CollectionPage", "@id": canon + "#webpage",
+         "url": canon, "name": seo_title, "description": desc,
+         "inLanguage": "en" if is_en else "zh-CN", "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+         "breadcrumb": {"@id": canon + "#breadcrumb"}, "mainEntity": {"@id": canon + "#itemlist"},
+         "dateModified": today.isoformat()},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": canon + "#breadcrumb",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"),
+              "item": SITE_URL + ("en/" if is_en else "")},
+             {"@type": "ListItem", "position": 2, "name": h1, "item": canon},
+         ]},
+        {"@context": "https://schema.org", "@type": "ItemList", "@id": canon + "#itemlist",
+         "name": h1, "numberOfItems": len(all_items), "itemListElement": all_items},
+    ], ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+    return f"""{pa_head(lang=lang, title=seo_title, desc=desc, canonical=canon,
+        alt_zh=compare_url("zh"), alt_en=compare_url("en"), keywords="legal", jsonld=ld,
+        image=OG_IMAGE_EN if is_en else OG_IMAGE, image_alt=h1, og_title=seo_title,
+        og_desc=desc, extra_css=True, today=today)}
+<body class="pa-cat">
+<a class="pa-skip" href="#pa-main">{ui('skip_link')}</a>
+{sprite_svg(("archive", "chevron", "check", "external", "copy", "warn", "search"))}
+{pa_header(lang, home, switch_href, switch_lang, switch_aria)}
+<main id="pa-main" tabindex="-1">
+  <div class="pa-cat__wrap">
+    <nav class="pa-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a><span class="pa-crumbs__sep" aria-hidden="true">/</span>
+      <span class="pa-crumbs__cur">{e(h1)}</span>
+    </nav>
+    <header class="pa-cat__head">
+      <p class="pa-cat__kicker">{ui('cmp_kicker')}</p>
+      <h1 class="pa-cat__h1">{e(h1)}</h1>
+      <p class="pa-cat__meta"><span>{ui('cmp_jump')}</span><span aria-hidden="true">·</span><span>{e(today.isoformat())}</span></p>
+      <p class="pa-cat__lead">{e(lead)}</p>
+    </header>
+    <nav class="pa-cat__sw" aria-label="{e(ui('cmp_jump'))}"><div class="pa-cat__chips">{jump}</div></nav>
+    {''.join(sections)}
+    <section class="pa-cat__faq"><h2>{ui('cmp_method')}</h2><p>{e(ui('cmp_method_note'))}</p></section>
+    <nav class="pa-cat__sw" aria-label="{e(ui('cat_aria'))}">
+      <h2>{ui('coll_other')}</h2>
+      <a class="pa-cat__home" href="/{e(collections_path(lang))}">{ui('home_coll_all')} →</a>
+      <a class="pa-cat__home" href="{home}">{ui('coll_home')} →</a>
+    </nav>
+  </div>
+</main>
+{pa_footer(lang, today)}
+{DP_FAV_JS}
+<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def write_compare_pages(deals: list[dict], en_map: dict, today) -> int:
+    count = 0
+    for lang, base in (("zh", COMPARE_DIR), ("en", COMPARE_DIR_EN)):
+        out = base / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(compact_html(render_compare_page(deals, en_map, today, lang)), encoding="utf-8")
+        count += 1
+    return count
+
+
+# ---------------------------------------------------------------- 订阅源
+def _feed_stamp(deal: dict, fallback) -> datetime:
+    raw = str(deal.get("added_at") or "")
+    try:
+        stamp = datetime.fromisoformat(raw)
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=TZ)
+        return stamp
+    except ValueError:
+        return datetime(fallback.year, fallback.month, fallback.day, tzinfo=TZ)
+
+
+def _feed_items(deals: list[dict], en_map: dict, today, lang: str) -> list[dict]:
+    is_en = lang == "en"
+    pool = [d for d in deals if d.get("status") != "expired"]
+    pool.sort(key=lambda d: str(d.get("added_at") or d.get("added") or ""), reverse=True)
+    out = []
+    for deal in pool[:FEED_ITEMS]:
+        en = en_map.get(deal["id"], {})
+        raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
+        _, name = title_parts(raw)
+        summary = ((en.get("highlight") or deal.get("highlight") or "") if is_en
+                   else (deal.get("highlight") or "")) or ""
+        value = value_pair(deal, en)[1 if is_en else 0]
+        text = summary.strip() or name
+        if value and value not in text:
+            text = f"{text} · {value}" if text else value
+        out.append({
+            "id": deal["id"],
+            "url": deal_url(deal["id"], lang),
+            "title": name,
+            "text": text,
+            "stamp": _feed_stamp(deal, today),
+            "category": (CAT_EN.get(deal.get("category"), (deal.get("category"), ""))[0]
+                         if is_en else CAT_META.get(deal.get("category"), {}).get("label", "")),
+        })
+    return out
+
+
+def write_feeds(deals: list[dict], en_map: dict, today) -> int:
+    """写 /feed.xml、/feed.json 与 /en/ 下两份；字段只取数据里已有的事实。"""
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape as xesc
+
+    for lang, base in (("zh", ROOT), ("en", ROOT / "en")):
+        items = _feed_items(deals, en_map, today, lang)
+        home = SITE_URL + ("en/" if lang == "en" else "")
+        self_url = SITE_URL + ("en/" if lang == "en" else "") + "feed.xml"
+        title = U["feed_title"][1 if lang == "en" else 0]
+        desc = U["feed_desc"][1 if lang == "en" else 0]
+        updated = max((i["stamp"] for i in items), default=datetime(today.year, today.month, today.day, tzinfo=TZ))
+
+        rss = [
+            '<?xml version="1.0" encoding="UTF-8"?>\n',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n',
+            "  <channel>\n",
+            f"    <title>{xesc(title)}</title>\n",
+            f"    <link>{home}</link>\n",
+            f"    <description>{xesc(desc)}</description>\n",
+            f"    <language>{'en' if lang == 'en' else 'zh-cn'}</language>\n",
+            f'    <atom:link href="{self_url}" rel="self" type="application/rss+xml"/>\n',
+            f"    <lastBuildDate>{format_datetime(updated)}</lastBuildDate>\n",
+        ]
+        for item in items:
+            rss.append(
+                "    <item>\n"
+                f"      <title>{xesc(item['title'])}</title>\n"
+                f"      <link>{item['url']}</link>\n"
+                f"      <guid isPermaLink=\"true\">{item['url']}</guid>\n"
+                f"      <pubDate>{format_datetime(item['stamp'])}</pubDate>\n"
+                f"      <category>{xesc(item['category'])}</category>\n"
+                f"      <description>{xesc(item['text'])}</description>\n"
+                "    </item>\n"
+            )
+        rss.append("  </channel>\n</rss>\n")
+        (base / "feed.xml").write_text("".join(rss), encoding="utf-8")
+
+        feed = {
+            "version": "https://jsonfeed.org/version/1.1",
+            "title": title,
+            "home_page_url": home,
+            "feed_url": SITE_URL + ("en/" if lang == "en" else "") + "feed.json",
+            "description": desc,
+            "language": "en" if lang == "en" else "zh-CN",
+            "items": [
+                {
+                    "id": item["url"],
+                    "url": item["url"],
+                    "title": item["title"],
+                    "content_text": item["text"],
+                    "date_published": item["stamp"].isoformat(),
+                    "tags": [item["category"]] if item["category"] else [],
+                }
+                for item in items
+            ],
+        }
+        (base / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 4
 
 
 # 英文页里的中文兜底扫描：CJK 汉字 + 日文假名 + 全角标点（英文页里一律不许出现）
@@ -4077,6 +4917,15 @@ def main() -> None:
 
     # 数据体检：外链协议、必填字段、日期、枚举；不通过直接拒绝构建。
     validate(deals, load_en())
+    # 联盟注册表体检：项目 id / 域名 / 策略与分区自洽；已启用却缺链接的必须拦住
+    aff_errors = affiliates.validate()
+    if aff_errors:
+        print("联盟注册表体检未通过，已停止构建：", file=sys.stderr)
+        for line in aff_errors[:20]:
+            print("  · " + line, file=sys.stderr)
+        raise SystemExit(1)
+    # 「同品牌在册最高」只在构建时算一次：详情页与结论卡共用这张表
+    ATH_SITE.update(build_ath_index(deals))
     # 描述体检：452 个详情页的 meta description 必须 120–156 字、整句收尾
     check_descriptions(deals, load_en())
 
@@ -4443,6 +5292,9 @@ def main() -> None:
         })
         jsonld = json.dumps(ld_nodes, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
+        # 场景专辑的条数：首页只出入口，不内联条目，所以这里只算个数。
+        coll_counts = {c["slug"]: len(collection_deals(c["slug"], deals, today)) for c in COLLECTIONS}
+
         # 刊头
         date_label = today.strftime("%Y.%m.%d")
         hero = f"""
@@ -4495,6 +5347,19 @@ def main() -> None:
     <ol class="pa-feat-list" aria-label="{e(ui('featured_aria'))}">
       {''.join(feat_card(d, en_map.get(d['id'], {}), today, i) for i, d in enumerate(featured, start=1))}
     </ol>
+  </section>
+  <section class="pa-colls" aria-labelledby="pa-colls-h">
+    <div class="pa-head">
+      <div>
+        <p class="pa-kicker">{ui('home_coll_kicker')}</p>
+        <h2 class="pa-h2" id="pa-colls-h">{ui('home_coll_h2')}</h2>
+      </div>
+      <p class="pa-head__note">{ui('home_coll_note')}</p>
+    </div>
+    <ul class="pa-colls__grid pa-colls__grid--home" aria-label="{e(ui('home_coll_aria'))}">
+      {''.join(f'<li><a class="pa-colls__chip" href="/{e(collection_path(c["slug"], lang))}"><span class="n" aria-hidden="true">{i:02d}</span><span class="t">{e(c["short"][1 if is_en else 0])}</span><span class="c"><span class="pa-sr">{e(ui("coll_count", n=coll_counts.get(c["slug"], 0)))}</span><span aria-hidden="true">{coll_counts.get(c["slug"], 0)}</span></span></a></li>' for i, c in enumerate(COLLECTIONS, start=1))}
+    </ul>
+    <p class="pa-colls__more"><a href="/{e(collections_path(lang))}">{ui('home_coll_all')} →</a><span aria-hidden="true"> · </span><a href="/{e(compare_path(lang))}">{ui('home_cmp_link')} →</a><span class="pa-colls__morenote">{ui('home_cmp_note')}</span></p>
   </section>
   <nav class="pa-index" aria-label="{e(ui('nav_aria'))}">
     <div class="pa-index__in">
@@ -4561,12 +5426,20 @@ def main() -> None:
     cat_pages = write_category_pages(deals, en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
+    # 场景专辑：/collections/ 索引 + 12 个专辑，中英各一套
+    coll_pages = write_collection_pages(deals, en_map, today)
+    # 分区横向对比：/compare/ 与 /en/compare/
+    cmp_pages = write_compare_pages(deals, en_map, today)
+    # 订阅源：/feed.xml、/feed.json 与 /en/ 下两份
+    feed_files = write_feeds(deals, en_map, today)
     # 英文产物冒烟：任何中日文残留都要在这里拦住，不带上线
     check_en_pages(
         [EN_OUT]
         + sorted(DEALS_DIR_EN.glob("*/index.html"))
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
         + [ARCHIVE_DIR_EN / "index.html"]
+        + sorted(COLLECTION_DIR_EN.glob("*/index.html"))
+        + [COLLECTION_DIR_EN / "index.html", COMPARE_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
@@ -4582,7 +5455,15 @@ def main() -> None:
     print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片 + sitemap-plain.xml 已同步")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
+    print(f"  场景专辑：{coll_pages} 页（索引 + {len(COLLECTIONS)} 个专辑，中英各一套）")
+    print(f"  横向对比：{cmp_pages} 页（/compare/ 与 /en/compare/，每区前 {COMPARE_ROWS} 条）")
+    print(f"  订阅源：{feed_files} 个（feed.xml / feed.json × 中英）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
+    _enabled = affiliates.enabled()
+    print(
+        "  联盟：总开关" + ("开" if affiliates.load().get("active") else "关")
+        + f"，注册表 {len(affiliates.programs())} 个项目，已启用 {len(_enabled)}"
+    )
     print(
         "  meta description：整句收口 {sentence} 页 · 完整分句收口 {clause} 页 · "
         "英文按词收边补足 {word} 页；零省略号、零半词".format(**_DESC_STATS)
