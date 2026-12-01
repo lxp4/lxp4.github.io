@@ -326,9 +326,9 @@
   border-radius:var(--pa-r); background:var(--pa-card);
 }
 .pa-cmp{ width:100%; border-collapse:collapse; font-size:13px; min-width:980px; table-layout:fixed; }
-.pa-cmp col.c-1{ width:30%; } .pa-cmp col.c-2{ width:16%; } .pa-cmp col.c-3{ width:18%; }
-.pa-cmp col.c-4{ width:20%; } .pa-cmp col.c-5{ width:11%; } .pa-cmp col.c-6{ width:5%; }
-.pa-cmp td:nth-child(5){ white-space:nowrap; }
+.pa-cmp col.c-1{ width:28%; } .pa-cmp col.c-2{ width:16%; } .pa-cmp col.c-3{ width:18%; }
+.pa-cmp col.c-4{ width:20%; } .pa-cmp col.c-5{ width:11%; } .pa-cmp col.c-6{ width:7%; }
+.pa-cmp td:nth-child(5){ font-variant-numeric:tabular-nums; }
 .pa-cmp caption{ caption-side:top; }
 .pa-cmp th,.pa-cmp td{ padding:9px 11px; text-align:left; vertical-align:top; border-bottom:1px solid var(--pa-line); }
 .pa-cmp thead th{
@@ -339,7 +339,7 @@
 .pa-cmp tbody th a{ text-decoration:none; border-bottom:1px solid var(--pa-line-2); }
 .pa-cmp tbody th i{ font-style:normal; color:var(--pa-ink-4); margin-right:4px; font-size:11px; }
 .pa-cmp tbody tr:nth-child(even){ background:var(--pa-card-2); }
-.pa-cmp td.is-value{ white-space:nowrap; font-weight:600; }
+.pa-cmp td.is-value{ font-weight:600; }
 .pa-cmp__link a{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; text-decoration:none; }
 .pa-cmp__link svg{ width:12px; height:12px; }
 @media (max-width:560px){ .pa-cmp{ min-width:640px; font-size:12px; } }
