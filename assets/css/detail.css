@@ -327,7 +327,7 @@
 }
 .pa-cmp{ width:100%; border-collapse:collapse; font-size:13px; min-width:980px; table-layout:fixed; }
 .pa-cmp col.c-1{ width:28%; } .pa-cmp col.c-2{ width:16%; } .pa-cmp col.c-3{ width:18%; }
-.pa-cmp col.c-4{ width:20%; } .pa-cmp col.c-5{ width:11%; } .pa-cmp col.c-6{ width:7%; }
+.pa-cmp col.c-4{ width:18%; } .pa-cmp col.c-5{ width:13%; } .pa-cmp col.c-6{ width:7%; }
 .pa-cmp td:nth-child(5){ font-variant-numeric:tabular-nums; }
 .pa-cmp caption{ caption-side:top; }
 .pa-cmp th,.pa-cmp td{ padding:9px 11px; text-align:left; vertical-align:top; border-bottom:1px solid var(--pa-line); }
